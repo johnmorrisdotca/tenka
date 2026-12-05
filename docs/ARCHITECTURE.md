@@ -19,6 +19,7 @@ src/
 ├── index.ts                   the main entry: the rules, the map, saving and the computer player, with no DOM
 ├── react.tsx                  the "/react" entry: a map to draw in React
 ├── shapes.ts                  the "/shapes" entry: how the world and Europe are drawn, as outlines
+├── strings-fr.data.ts         the French table
 ├── strings.ts                 every word Tenka shows a person, in English, Japanese and French
 ├── tenka.constants.ts         the numbers Tenka is played by: armies, trades, lengths of a game
 ├── tenka.ts                   the rules, nothing else: the classic world-conquest game for two to six players

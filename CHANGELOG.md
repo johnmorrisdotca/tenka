@@ -6,6 +6,8 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-06
+
 ### Added
 
 - The table, the territory and continent names of both maps, the cards and the record of a game in French: `locale: "fr"`, `lang="fr"` on the element and the embed, or a page in French. Listed beside the English in `docs/strings-fr.md`.
@@ -290,7 +292,8 @@ The first release.
   `@johnmorrisdotca/tenka/react`.
 - A static demo for GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tenka/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tenka/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.2.1...v2.3.0
 [2.2.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.1.2...v2.2.0

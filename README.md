@@ -484,7 +484,7 @@ decodeTenka("not a game"); // → null
 
 ### Write a game as text, JSON or CSV
 
-The record of a game is a list of sentences in English, Japanese or French; the JSON is the settings and the moves; the CSV is a row to a move, for a spreadsheet:
+The record of a game is a list of sentences in the table's language; the JSON is the settings and the moves; the CSV is a row to a move, for a spreadsheet:
 
 ```ts
 import { playTenka, startTenka, tenkaToCSV, tenkaToJSON, tenkaToText } from "@johnmorrisdotca/tenka";
@@ -1060,11 +1060,10 @@ English, Japanese and French, chosen by `locale` or by the page's `lang`, and ch
 at any time with `setLocale`. The demo has a chooser of its own, follows the
 browser's language on a first visit, and takes `?lang=ja` or `?lang=en` in the
 address. **Japanese: included; not yet reviewed by a native reader.
-Corrections welcome.** Every Japanese string is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md), and there is an
+Corrections welcome.** Every string is listed beside its English in
+[docs/strings-ja.md](./docs/strings-ja.md) and [fr](./docs/strings-fr.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)
-for fixing one. French: [docs/strings-fr.md](./docs/strings-fr.md), `lang="fr"` on the
-element and the embed (the demo's own chooser stays English and Japanese). Any other language is your own table as `strings` (`tenkaCount` says counts):
+for fixing one. Any other language is your own table as `strings` (`tenkaCount` says counts):
 
 ```ts
 import { TENKA_STRINGS, tenkaSay, tenkaStrings, territoryNameIn } from "@johnmorrisdotca/tenka";
@@ -1234,7 +1233,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make a game,
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 2.5.0, puts the table, the map's names and the record of a game in French.
+The latest release, 2.5.0, adds French.
 
 ## Licence
 
