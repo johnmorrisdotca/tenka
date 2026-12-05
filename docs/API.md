@@ -92,7 +92,7 @@ agrees; Tenka does not need Tane. What a player does with the deal is their own.
 | `tapTerritory(game, choice, territory)` | What a press means now: the next choice, and a move if it is one |
 | `marksFor(game, choice)` | What the map lights up |
 | `choiceNow(game, choice)`, `NO_CHOICE` | A choice read against the game as it now stands; nothing chosen |
-| `TENKA_STRINGS`, `tenkaStrings(locale, own?)` | Every word in English and Japanese; a table for a locale with your own laid over it |
+| `TENKA_STRINGS`, `tenkaStrings(locale, own?)` | Every word in English, Japanese and French; a table for a locale with your own laid over it |
 | `tenkaSay(line, values)` | A line with its braces filled in |
 | `tenkaCount(one, other, n)` | A count said in the singular for one and the plural otherwise: `countLands`, `countArmies`, `countCards` and `loaded` each have a `…One` line beside them |
 | `territoryNameIn(strings, key)`, `continentNameIn(strings, key)` | A territory's or a continent's name in a table of strings |
@@ -121,7 +121,7 @@ plays a whole game in the element, and returns a handle.
 | `colours` | `TENKA_SEAT_COLOURS` | A CSS colour for each seat |
 | `computerDelayMs` | `450` | How long the computer waits before each of its moves |
 | `onChange` | | Called with the game after every move |
-| `locale` | the page's `lang` | `"en"` or `"ja"` |
+| `locale` | the page's `lang` | `"en"`, `"ja"` or `"fr"` |
 | `strings` | | Words of your own, laid over the locale's |
 | `cloth` | none: its own sea | The cloth the table is laid in: `green`, `blue`, `red`, `black` or `wood`, the family's five. `theme` is laid over it |
 | `theme` | | CSS variables set on the table itself |
@@ -165,7 +165,7 @@ record, delay, callbacks and drawings preserve play. Invalid choices show a stat
 | `rounds` | `60` | 10, 20, or 60 for the whole world |
 | `seed` | a new one each game | A whole number to deal from, or `daily` for the day's seed |
 | `map` | `world` | `world` or `europe` |
-| `lang` | the page's | `en` or `ja` |
+| `lang` | the page's | `en`, `ja` or `fr` |
 | `record` | on | `off` leaves the record of the game out |
 | `delay` | `450` | How long the computer waits before each of its moves, in milliseconds |
 | `seats` | `3` | Two to six generic seats when names are omitted |

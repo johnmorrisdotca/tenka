@@ -366,10 +366,13 @@ export class TenkaTable extends ElementBase {
       }
       const lang = this.closest("[lang]")?.getAttribute("lang");
       const locale =
-        lang === "en" || lang === "ja"
+        lang === "en" || lang === "ja" || lang === "fr"
           ? lang
           : (this.#options.locale ??
-            (this.ownerDocument.documentElement.lang.toLowerCase().startsWith("ja") ? "ja" : "en"));
+            (["ja", "fr"] as const).find((code) =>
+              this.ownerDocument.documentElement.lang.toLowerCase().startsWith(code),
+            ) ??
+            "en");
       const record = this.hasAttribute("record") ? !isOff(this.getAttribute("record")) : (this.#options.record ?? true);
       const askedDelay = this.getAttribute("delay");
       const delay =
@@ -428,13 +431,12 @@ export class TenkaTable extends ElementBase {
       const message = error instanceof Error ? error.message : String(error);
       const status = this.ownerDocument.createElement("p");
       status.setAttribute("role", "status");
-      status.textContent = (
+      const tag = (
         this.closest("[lang]")?.getAttribute("lang") ??
         this.#options.locale ??
         this.ownerDocument.documentElement.lang
-      ).startsWith("ja")
-        ? tenkaStrings("ja").embedError
-        : message;
+      ).toLowerCase();
+      status.textContent = tag.startsWith("ja") || tag.startsWith("fr") ? tenkaStrings(tag).embedError : message;
       this.replaceChildren(status);
       this.dispatchEvent(new CustomEvent("tenka-error", { detail: { message }, bubbles: true, composed: true }));
     }

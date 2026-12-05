@@ -186,6 +186,7 @@ function wildCard(language: TenkaLocale): string {
  * (`registerCardDesign(tenkaCardDesign())`) for `<toranpu-card design="tenka">` and the rest of Toranpu's elements to
  * draw Tenka's cards by id.
  *
+ * @param locale - The language of the cards' words, whatever Toranpu asks for; Toranpu's own when left out.
  * @returns Tenka's cards as a Toranpu design: ask Toranpu for `tenkaCardId(map, territory)` in this design and it draws the territory's shape and name with its army's symbol, on its paper and in its frame. Register it (`registerCardDesign(tenkaCardDesign())`) for `<toranpu-card design="tenka">` and the rest of Toranpu's elements to draw Tenka's cards by id.
  * @example
  * ```ts
@@ -194,7 +195,7 @@ function wildCard(language: TenkaLocale): string {
  * console.log(tenkaCardDesign().name);
  * ```
  */
-export function tenkaCardDesign(): CardDesign {
+export function tenkaCardDesign(locale?: TenkaLocale): CardDesign {
   return {
     name: "tenka",
     box: [BOX_WIDTH, BOX_HEIGHT],
@@ -202,12 +203,13 @@ export function tenkaCardDesign(): CardDesign {
     draw: (id, { language }) => {
       const found = tenkaCardOfId(id);
       if (found === null) return null;
-      return "wild" in found ? wildCard(language) : territoryCard(found.map, found.territory, language);
+      const words = locale ?? language;
+      return "wild" in found ? wildCard(words) : territoryCard(found.map, found.territory, words);
     },
     label: (id, language) => {
       const found = tenkaCardOfId(id);
       if (found === null) return null;
-      const words = TENKA_STRINGS[language];
+      const words = TENKA_STRINGS[locale ?? language];
       if ("wild" in found) return words.wild;
       const data = tenkaMapOf(found.map).territories[found.territory]!;
       const kinds = { land: words.kindLand, sea: words.kindSea, air: words.kindAir, wild: words.wild };

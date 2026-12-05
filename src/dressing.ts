@@ -107,6 +107,7 @@ function elementOf(markup: string): Element {
 export function tenkaDressing(options: TenkaDressingOptions = {}): TenkaDressing {
   const tumbleMs = Math.max(0, options.tumbleMs ?? DEFAULT_TUMBLE_MS);
   const design = tenkaCardDesign();
+  const frenchDesign = tenkaCardDesign("fr");
   const back = { ...TENKA_BACK, ...options.back };
   let sound: RollSound | null = null;
 
@@ -167,7 +168,12 @@ export function tenkaDressing(options: TenkaDressingOptions = {}): TenkaDressing
     },
 
     card(how: TenkaCardHow): TenkaDrawn {
-      const svg = cardFaceSvg(tenkaCardId(how.map, how.territory), { design, language: how.locale, title: "" });
+      const svg = cardFaceSvg(
+        tenkaCardId(how.map, how.territory),
+        how.locale === "fr"
+          ? { design: frenchDesign, language: "en", title: "" }
+          : { design, language: how.locale, title: "" },
+      );
       if (svg === null) throw new Error(`Toranpu did not draw card ${how.card}`);
       return { element: elementOf(svg) };
     },

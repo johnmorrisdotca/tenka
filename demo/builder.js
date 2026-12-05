@@ -146,7 +146,7 @@ const options = [
     "choice",
     ["Interface language", "Controls and spoken table information."],
     ["操作の言語", "操作ボタンとテーブル情報の読み上げに使います。"],
-    { choices: ["en", "ja"] },
+    { choices: ["en", "ja", "fr"] },
   ),
   row(
     "label",

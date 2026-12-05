@@ -39,7 +39,7 @@ export type TenkaTableOptions = {
   computerDelayMs?: number;
   /** Told of every game after a move. */
   onChange?: (game: TenkaGame) => void;
-  /** The language of the table: `"en"` or `"ja"`. By default the page's own (`<html lang>`), and English for any other. */
+  /** The language of the table: `"en"`, `"ja"` or `"fr"`. By default the page's own (`<html lang>`), and English for any other. */
   locale?: TenkaLocale;
   /** Words of your own, laid over the locale's: any of `TenkaStrings`. */
   strings?: Partial<TenkaStrings>;
@@ -110,7 +110,9 @@ function freshSeed(): number {
 export function mountTenka(target: HTMLElement, options: TenkaTableOptions = {}): TenkaTableHandle {
   let current = options;
   const pageLocale = (): TenkaLocale =>
-    typeof document !== "undefined" && document.documentElement.lang.toLowerCase().startsWith("ja") ? "ja" : "en";
+    (typeof document !== "undefined" &&
+      (["ja", "fr"] as const).find((code) => document.documentElement.lang.toLowerCase().startsWith(code))) ||
+    "en";
   let locale: TenkaLocale = current.locale ?? pageLocale();
   let own = current.strings ?? {};
   let words = tenkaStrings(locale, own);

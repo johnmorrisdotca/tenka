@@ -11,7 +11,7 @@ The rules as pure, seeded TypeScript, a computer player, a game that saves and r
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/tenka/docs/api/main/index.html"><img alt="15.1 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-15.1%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/tenka/docs/api/main/index.html"><img alt="16.8 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-16.8%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/tenka#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -132,7 +132,7 @@ and the numbers of play the genre shares.
 - **Played from a keyboard.** Arrow keys between territories, Enter or Space to
   tap; see [Accessibility](#accessibility).
 - **Export and import.** JSON that reads back in, plain text, and CSV.
-- **English and Japanese**, and any other language by a table of your own.
+- **English, Japanese and French**, and any other language by a table of your own.
 - **Themeable.** Every colour is a CSS variable, light and dark.
 
 ### What's in it
@@ -484,7 +484,7 @@ decodeTenka("not a game"); // → null
 
 ### Write a game as text, JSON or CSV
 
-The record of a game is a list of sentences in English or Japanese; the JSON is the settings and the moves; the CSV is a row to a move, for a spreadsheet:
+The record of a game is a list of sentences in English, Japanese or French; the JSON is the settings and the moves; the CSV is a row to a move, for a spreadsheet:
 
 ```ts
 import { playTenka, startTenka, tenkaToCSV, tenkaToJSON, tenkaToText } from "@johnmorrisdotca/tenka";
@@ -773,7 +773,7 @@ The JSON, as `tenkaToJSON` writes it:
 {
   "format": 2,
   "game": "tenka",
-  "generator": "tenka 2.4.0",
+  "generator": "tenka 2.5.0",
   "seed": 2026,
   "players": [
     "Ann",
@@ -1056,14 +1056,15 @@ workers, and load by `import` and by `require()`.
 
 ## Languages
 
-English and Japanese, chosen by `locale` or by the page's `lang`, and changed
+English, Japanese and French, chosen by `locale` or by the page's `lang`, and changed
 at any time with `setLocale`. The demo has a chooser of its own, follows the
 browser's language on a first visit, and takes `?lang=ja` or `?lang=en` in the
 address. **Japanese: included; not yet reviewed by a native reader.
 Corrections welcome.** Every Japanese string is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)
-for fixing one. Any other language is your own table as `strings` (`tenkaCount` says counts):
+for fixing one. French: [docs/strings-fr.md](./docs/strings-fr.md), `lang="fr"` on the
+element and the embed (the demo's own chooser stays English and Japanese). Any other language is your own table as `strings` (`tenkaCount` says counts):
 
 ```ts
 import { TENKA_STRINGS, tenkaSay, tenkaStrings, territoryNameIn } from "@johnmorrisdotca/tenka";
@@ -1233,7 +1234,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make a game,
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 2.4.0, says "1 card" for one card, land or army.
+The latest release, 2.5.0, puts the table, the map's names and the record of a game in French.
 
 ## Licence
 

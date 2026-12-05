@@ -6,6 +6,10 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The table, the territory and continent names of both maps, the cards and the record of a game in French: `locale: "fr"`, `lang="fr"` on the element and the embed, or a page in French. Listed beside the English in `docs/strings-fr.md`.
+
 ## [2.4.0] - 2026-11-03
 
 ### Fixed

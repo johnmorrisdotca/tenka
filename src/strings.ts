@@ -1,16 +1,18 @@
 /**
- * EVERY WORD TENKA SHOWS A PERSON, in English and Japanese: the table's
+ * EVERY WORD TENKA SHOWS A PERSON, in English, Japanese and French: the table's
  * buttons and status lines, the names of the territories and continents, and
  * the lines of a game's written record (`tenkaToText`).
  *
  * A page in another language passes its own table, whole or in part:
  * `{ ...TENKA_STRINGS.en, endTurn: "Terminar turno" }`. `{n}`, `{name}` and
  * the other braces are filled in when a line is shown; a table must keep
- * them. `docs/strings-ja.md` lists the two languages side by side and is
- * made from this file.
+ * them. `docs/strings-ja.md` and `docs/strings-fr.md` list each language
+ * beside the English and are made from this file.
  */
 
-/** The languages the package speaks: English and Japanese.
+import { FR } from "./strings-fr.data.ts";
+
+/** The languages the package speaks: English, Japanese and French.
  *
  * @example
  * ```ts
@@ -20,7 +22,7 @@
  * console.log(value);
  * ```
  */
-export type TenkaLocale = "en" | "ja";
+export type TenkaLocale = "en" | "ja" | "fr";
 
 const EN = {
   embedError: "The table could not be shown. Check its settings.",
@@ -437,7 +439,7 @@ const JA: TenkaStrings = {
  * console.log(TENKA_STRINGS);
  * ```
  */
-export const TENKA_STRINGS: Readonly<Record<TenkaLocale, TenkaStrings>> = { en: EN, ja: JA };
+export const TENKA_STRINGS: Readonly<Record<TenkaLocale, TenkaStrings>> = { en: EN, ja: JA, fr: FR };
 
 /** A line from a table of strings with its braces filled in: `tenkaSay(strings.moveIn, { n: 3 })` is "Move 3 in". A brace with no value is left as it is.
  *
@@ -485,7 +487,8 @@ export function tenkaCount(one: string, other: string, n: number): string {
  * ```
  */
 export function tenkaStrings(locale: TenkaLocale | string | undefined, own: Partial<TenkaStrings> = {}): TenkaStrings {
-  const base = typeof locale === "string" && locale.toLowerCase().startsWith("ja") ? JA : EN;
+  const tag = typeof locale === "string" ? locale.toLowerCase() : "";
+  const base = tag.startsWith("ja") ? JA : tag.startsWith("fr") ? FR : EN;
   return { ...base, ...own };
 }
 

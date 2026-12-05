@@ -227,26 +227,30 @@ describe("the README's tables", () => {
 });
 
 describe("the documents made from the source", () => {
-  it("docs/strings-ja.md lists every string in both languages", () => {
-    const cell = (text) => (text === "" ? "*(nothing)*" : text.replace(/\|/g, "\\|").replace(/^ | $/g, "␠"));
-    const rows = Object.keys(TENKA_STRINGS.en).map(
-      (name) => `| \`${name}\` | ${cell(TENKA_STRINGS.en[name])} | ${cell(TENKA_STRINGS.ja[name])} |`,
-    );
-    const made = `# Tenka's words, in English and Japanese
+  for (const [code, name] of [
+    ["ja", "Japanese"],
+    ["fr", "French"],
+  ])
+    it(`docs/strings-${code}.md lists every string beside its English`, () => {
+      const cell = (text) => (text === "" ? "*(nothing)*" : text.replace(/\|/g, "\\|").replace(/^ | $/g, "␠"));
+      const rows = Object.keys(TENKA_STRINGS.en).map(
+        (key) => `| \`${key}\` | ${cell(TENKA_STRINGS.en[key])} | ${cell(TENKA_STRINGS[code][key])} |`,
+      );
+      const made = `# Tenka's words, in English and ${name}
 
 Made from \`src/strings.ts\` by \`pnpm docs:make\`; a test fails if the two differ, so this list is never out of date.
 
-**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
+**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. \`{n}\`, \`{name}\` and the other braces are filled in when
 shown. ␠ marks a space at the start or end of a string.
 
-| Name | English | Japanese |
+| Name | English | ${name} |
 | --- | --- | --- |
 ${rows.join("\n")}
 `;
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
-  });
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
 });
 
 describe("the demo's look", () => {
