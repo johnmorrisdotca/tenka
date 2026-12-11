@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /** The Architecture tree (docs/ARCHITECTURE.md, linked from the README) names every source file, and nothing that is not one, so it cannot fall behind the code. */
@@ -13,4 +14,13 @@ describe("the Architecture tree", () => {
       .sort();
     expect(named).toEqual(files);
   });
+});
+
+it("leaves strict checking on and explains any intentionally expected type error", () => {
+  const files = readdirSync("src", { recursive: true }).filter((path) => /\.(ts|tsx)$/.test(path));
+  for (const file of files) {
+    const text = readFileSync(join("src", file), "utf8");
+    expect(text, file).not.toMatch(/^\s*\/\/\s*@ts-nocheck\b/m);
+    expect(text, file).not.toMatch(/^\s*\/\/\s*@ts-expect-error\s*:?[^\S\n]*$/m);
+  }
 });
