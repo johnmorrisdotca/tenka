@@ -98,12 +98,13 @@ any bug reproducible: attach it if you have it.
 ### Commands and rules
 
 ```sh
-pnpm check            # lint, types and tests: the same as CI
-pnpm test:table       # the demo in real browsers: builds it, then taps it
+pnpm check            # Biome, strict types, build, Vitest coverage, package and size
+pnpm test:coverage    # run Vitest with the V8 coverage floors
+pnpm test:table       # Playwright taps, screenshots and axe
 pnpm test:package     # npm pack, install the tarball, import and require every entry
 pnpm test:frameworks  # the README's examples built in React, Vue, Svelte, Angular and a plain page
 pnpm site             # builds the demo into ./site
-pnpm pictures         # re-takes the README's two pictures from the built demo
+pnpm screenshots:readme  # re-take the README's pictures from the built demo
 ```
 
 - **The rules are pure.** Everything outside `src/ui` and `src/react.tsx` is
@@ -120,7 +121,8 @@ pnpm pictures         # re-takes the README's two pictures from the built demo
   flow they check that nothing is wider than the screen, nothing to tap is
   under 44px, and the page complained of nothing. A change to the table comes
   with a test there. The first time, `pnpm exec playwright install chromium
-  webkit` fetches the browsers.
+  webkit` fetches the browsers. [AGENTS.md](AGENTS.md) gives the command to
+  update the Linux Chromium screenshot baselines.
 - **Words go in `src/strings.ts`**, in English and Japanese, then
   `pnpm docs:make` to bring `docs/strings-ja.md` up to date. Japanese is plain
   and polite, and uses the words players use: 領土, 部隊, 攻撃, 占領, 手番.

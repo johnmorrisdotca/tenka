@@ -32,19 +32,19 @@ test("the address asks for a language, and a device remembers the one chosen", a
   expect(s.views[0]).toBe("世界");
 
   // Chosen by the button, then the page opened again with nothing in the address.
-  await page.goto("http://tenka.test/?seed=7&delay=0");
+  await page.goto("/?seed=7&delay=0");
   await tap(page, '[data-lang="ja"]');
-  await page.goto("http://tenka.test/?seed=7&delay=0");
+  await page.goto("/?seed=7&delay=0");
   await expect(page.locator("#table .tk-zoom button").first()).toHaveText("世界");
   s = await sound(page, errors);
   expect(s.lang).toBe("ja");
   await tap(page, '[data-lang="en"]');
-  await page.goto("http://tenka.test/?seed=7&delay=0");
+  await page.goto("/?seed=7&delay=0");
   await expect(page.locator("#table .tk-zoom button").first()).toHaveText("World");
 });
 
-test("a first visit follows the browser's language", async ({ browser }) => {
-  const context = await browser.newContext({ locale: "ja-JP", viewport: { width: 390, height: 844 } });
+test("a first visit follows the browser's language", async ({ baseURL, browser }) => {
+  const context = await browser.newContext({ baseURL, locale: "ja-JP", viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   const errors = await open(page, "?seed=7&delay=0");
   const s = await sound(page, errors);

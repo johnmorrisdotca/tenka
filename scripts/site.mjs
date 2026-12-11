@@ -1,7 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: the page, written here from the family's
 // shared header and footer, with the family's stylesheet, Tenka's own, the page's script and the
 // compiled library beside it.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 import { API_CSS, apiPage } from "./api.mjs";
@@ -143,6 +143,17 @@ const page = `<!doctype html>
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
+// The docs site also copies this built stylesheet. Keep the shared source intact.
+appendFileSync(
+  "site/family.css",
+  `\n/* Tenka: stronger contrast for secondary text on the light paper. */
+:root { --muted: #595e56; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --muted: #a09d93; }
+}
+:root[data-theme="dark"] { --muted: #a09d93; }
+`,
+);
 cpSync("dist", "site/dist", { recursive: true });
 for (const [from, to] of vendored) {
   mkdirSync(dirname(to), { recursive: true });

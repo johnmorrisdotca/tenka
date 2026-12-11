@@ -22,6 +22,7 @@ main {
 }
 .family-bld-stage tenka-table {
   max-width: 100%;
+  container: tenka-preview / inline-size;
 }
 .family-bld-group {
   margin: 12px 0;

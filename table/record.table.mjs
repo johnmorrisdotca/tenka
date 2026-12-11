@@ -85,7 +85,7 @@ test("a game left half way is on the table again on return", async ({ page }) =>
   const own = (await state(page)).lands.findIndex((land) => land.owner === 0);
   await tapLand(page, own);
   const left = await state(page);
-  await page.goto("http://tenka.test/?delay=0&lang=en");
+  await page.goto("/?delay=0&lang=en");
   await expect(page.locator(`${ROOT} .tk-land`)).toHaveCount(42);
   const back = await sound(page, errors);
   expect(back.lands).toEqual(left.lands);

@@ -252,6 +252,7 @@ for (const [name, project] of Object.entries(projects)) {
 // Open each built page in a browser and play: the table has to mount, the computer has to take its
 // turns, and a tap on one of your own territories has to place an army and hand the game back.
 if (process.env.TENKA_BROWSER !== undefined) {
+  const origin = `http://check.test:${process.env.TENKA_TEST_PORT ?? "8901"}`;
   const { chromium, webkit } = createRequire(import.meta.url)(
     process.env.TENKA_BROWSER === "1" ? "@playwright/test" : process.env.TENKA_BROWSER,
   );
@@ -272,7 +273,7 @@ if (process.env.TENKA_BROWSER !== undefined) {
       const tab = await context.newPage();
       const errors = [];
       tab.on("pageerror", (error) => errors.push(String(error)));
-      await tab.route("http://check.test/**", (route) => {
+      await tab.route(`${origin}/**`, (route) => {
         let file = join(out, decodeURIComponent(new URL(route.request().url()).pathname));
         if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
         if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -281,7 +282,7 @@ if (process.env.TENKA_BROWSER !== undefined) {
           contentType: types[extname(file)] ?? "application/octet-stream",
         });
       });
-      await tab.goto("http://check.test/");
+      await tab.goto(`${origin}/`);
       // The computer plays until it is the first seat's turn to place armies.
       await tab.waitForSelector('[data-testid="tk-root"][data-waiting="true"][data-phase="reinforce"]', {
         timeout: 120000,
@@ -305,7 +306,7 @@ if (process.env.TENKA_BROWSER !== undefined) {
       const notes = [];
       // The pages that only mount a table: it has to come up, and wear what it was given.
       for (const other of project.also ?? []) {
-        await tab.goto(`http://check.test/${other}`);
+        await tab.goto(`${origin}/${other}`);
         await tab.waitForSelector('[data-testid="tk-root"] .tk-land');
         const sea = await tab
           .locator('[data-testid="tk-root"]')

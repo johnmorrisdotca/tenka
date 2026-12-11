@@ -12,25 +12,26 @@ const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = {
   ".html": "text/html",
   ".js": "text/javascript",
+  ".mjs": "text/javascript",
   ".css": "text/css",
   ".json": "application/json",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".wasm": "application/wasm",
 };
 
 export const ROOT = '#table [data-testid="tk-root"]';
 /** The table when it is a person's turn. */
 export const WAITING = `${ROOT}[data-waiting="true"]`;
 
-/** Open the demo with a query, and collect anything the page complains of. The computer moves at once unless the query says otherwise. `missing` names paths (folders, by their start) the page is told are not there. */
-export async function open(page, query = "?seed=7&delay=0&lang=en", lands = 42, missing = []) {
+/** Serve the built demo at the configured test origin. `missing` names path prefixes to return as 404s. */
+export async function serve(page, missing = []) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:table` does)");
-  const errors = [];
-  page.on("pageerror", (error) => errors.push(String(error)));
-  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route("http://tenka.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname === "/" ? "index.html" : pathname);
+    const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file) || missing.some((start) => pathname.startsWith(start)))
       return route.fulfill({ status: 404, body: "" });
     return route.fulfill({
@@ -38,7 +39,15 @@ export async function open(page, query = "?seed=7&delay=0&lang=en", lands = 42, 
       contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
     });
   });
-  await page.goto(`http://tenka.test/${query}`);
+}
+
+/** Open the demo with a query and collect page errors. The computer moves at once unless the query says otherwise. */
+export async function open(page, query = "?seed=7&delay=0&lang=en", lands = 42, missing = []) {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  await serve(page, missing);
+  await page.goto(`/${query}`);
   await expect(page.locator(`${ROOT} .tk-land`)).toHaveCount(lands);
   return errors;
 }

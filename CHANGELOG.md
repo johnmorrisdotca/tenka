@@ -6,6 +6,15 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Use the published family Biome config and pnpm 10.34.10. The gate now checks Vitest coverage and the installed package. Playwright checks screenshots and accessibility.
+
+### Fixed
+
+- Saved games with unknown map names are refused cleanly.
+- The builder preview and the iframe table use their own width for layout. The iframe has a heading and landmark, and secondary text has stronger contrast.
+
 ## [2.5.0] - 2026-12-06
 
 ### Added

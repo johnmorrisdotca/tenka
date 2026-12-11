@@ -5,12 +5,14 @@ import { defineTable, type TenkaTable } from "./element.ts";
 
 afterEach(() => {
   document.body.replaceChildren();
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
 describe("the custom element's lifetime", () => {
   it("cancels computer moves on removal and runs one table when attached again", () => {
     vi.useFakeTimers();
+    vi.spyOn(Math, "random").mockReturnValue(0.5);
     defineTable();
     const table = document.createElement("tenka-table") as TenkaTable;
     const onChange = vi.fn();

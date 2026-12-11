@@ -1,25 +1,12 @@
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
-const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-async function serve(page) {
-  await page.route("http://tenka.test/**", (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
-    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({
-      body: readFileSync(file),
-      contentType: file.endsWith(".js") ? "text/javascript" : file.endsWith(".css") ? "text/css" : "text/html",
-    });
-  });
-}
+import { serve } from "./table.mjs";
+
 test("builder covers every native option and every host format in Japanese", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await serve(page);
-  await page.goto("http://tenka.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage .tk-player")).toHaveCount(3);
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await page.locator('#bld-makers [data-maker="table"]').click();
@@ -32,7 +19,7 @@ test("builder covers every native option and every host format in Japanese", asy
 });
 test("presentation and drawing changes preserve native game and handle", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tenka.test/embed/?seed=7&size=small&computers=none&rounds=10");
+  await page.goto("/embed/?seed=7&size=small&computers=none&rounds=10");
   const result = await page.locator("tenka-table").evaluate(async (table) => {
     const native = table.table;
     const game = table.game;
@@ -67,7 +54,7 @@ test("presentation and drawing changes preserve native game and handle", async (
 for (const map of ["world", "europe"])
   test(`${map} daily setup repeats with the native date seed`, async ({ page }) => {
     await serve(page);
-    await page.goto(`http://tenka.test/embed/?map=${map}&daily=2026-10-10&rounds=10&computers=none&seats=2&size=small`);
+    await page.goto(`/embed/?map=${map}&daily=2026-10-10&rounds=10&computers=none&seats=2&size=small`);
     await expect(page.locator(".tk-player")).toHaveCount(2);
     const game = await page.locator("tenka-table").evaluate((table) => table.game);
     expect(game.seed).toBe(20261010);
@@ -77,7 +64,7 @@ for (const map of ["world", "europe"])
   });
 test("saved game restoration and shadow events keep private names local", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tenka.test/embed/?seed=7&computers=none");
+  await page.goto("/embed/?seed=7&computers=none");
   const result = await page.evaluate(async () => {
     const { defineTable } = await import("../dist/element.js");
     defineTable("article-conquest");
@@ -132,7 +119,7 @@ test("saved game restoration and shadow events keep private names local", async 
 });
 test("map keyboard focus survives language and appearance redraws in a shadow root", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tenka.test/embed/?seed=7&computers=none");
+  await page.goto("/embed/?seed=7&computers=none");
   await page.evaluate(async () => {
     const { defineTable } = await import("../dist/element.js");
     defineTable("article-map");
@@ -162,7 +149,7 @@ test("invalid local setup reports and recovers with localized status", async ({ 
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await serve(page);
-  await page.goto("http://tenka.test/embed/?seed=7&computers=none&lang=ja");
+  await page.goto("/embed/?seed=7&computers=none&lang=ja");
   await page.locator("tenka-table").evaluate((table) => {
     table.rounds = 15;
   });
@@ -175,24 +162,26 @@ test("invalid local setup reports and recovers with localized status", async ({ 
 });
 test("copied frame forwards native details, ignores names, validates fields and stores nothing", async ({ page }) => {
   await serve(page);
-  await page.goto("http://tenka.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage .tk-player")).toHaveCount(3);
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/tenka/", "http://tenka.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/tenka/", new URL("/", page.url()).href)
     .replace('loading="lazy"', "");
-  await page.route("http://article.test/", (route) =>
+  const article = new URL("/", page.url());
+  article.hostname = "article.test";
+  await page.route(article.href, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
     }),
   );
-  await page.goto("http://article.test/");
+  await page.goto(article.href);
   await expect(page.frameLocator("iframe").locator(".tk-player")).toHaveCount(3);
   await expect
     .poll(() => page.evaluate(() => globalThis.messages.some((message) => message.type === "tenka-load")))
     .toBe(true);
-  const frame = page.frames().find((frame) => frame.url().includes("tenka.test/embed/"));
+  const frame = page.frames().find((frame) => new URL(frame.url()).pathname === "/embed/");
   expect(
     await frame.evaluate(
       () =>
@@ -202,7 +191,7 @@ test("copied frame forwards native details, ignores names, validates fields and 
     ),
   ).toBe(true);
   await page.goto(
-    "http://tenka.test/embed/?seats=99&rounds=7&seed=-1&daily=2026-02-30&computers=bad&width=Infinity&players=Private&label=%3Cimg%3E",
+    "/embed/?seats=99&rounds=7&seed=-1&daily=2026-02-30&computers=bad&width=Infinity&players=Private&label=%3Cimg%3E",
   );
   await expect(page.locator(".tk-player")).toHaveCount(3);
   await expect(page.locator("tenka-table")).toHaveAttribute("aria-label", "<img>");
@@ -214,7 +203,7 @@ test("the cloth attribute lays the table in each of the five and keeps the game;
   page,
 }) => {
   await serve(page);
-  await page.goto("http://tenka.test/embed/?seed=42&cloth=blue&delay=60000");
+  await page.goto("/embed/?seed=42&cloth=blue&delay=60000");
   const table = page.locator("tenka-table");
   await expect(table).toHaveAttribute("cloth", "blue");
   await expect(table.locator(".tk-board")).toBeVisible();
@@ -234,6 +223,6 @@ test("the cloth attribute lays the table in each of the five and keeps the game;
   expect(await table.evaluate((el) => el.game.seed)).toBe(own);
   await table.evaluate((el) => el.removeAttribute("cloth"));
   await expect.poll(sea).not.toBe("#e2ba7a");
-  await page.goto("http://tenka.test/embed/?cloth=plaid");
+  await page.goto("/embed/?cloth=plaid");
   await expect(page.locator("tenka-table")).not.toHaveAttribute("cloth", /./);
 });

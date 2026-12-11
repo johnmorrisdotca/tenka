@@ -25,6 +25,7 @@ export const TENKA_STYLE = `
   .tk-root { --tk-sea: #22343b; --tk-ink: #ece8dc; --tk-panel: #1d201e; --tk-link: #e8eef0; --tk-accent: #6fb08f; --tk-accent-ink: #10150f; }
 }
 @media (min-width: 900px) { .tk-root { grid-template-columns: minmax(0, 1fr) 280px; } }
+@container tenka-preview (width < 900px) { .tk-root { grid-template-columns: minmax(0, 1fr); } }
 .tk-main { display: grid; gap: 10px; min-width: 0; }
 .tk-status { margin: 0; min-height: 4.2em; line-height: 1.4; }
 @media (min-width: 600px) { .tk-status { min-height: 2.8em; } }
@@ -63,10 +64,10 @@ export const TENKA_STYLE = `
 .tk-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .tk-player { display: grid; grid-template-columns: 16px 1fr; column-gap: 8px; padding: 6px 8px; border-radius: 8px; background: var(--tk-panel); }
 .tk-to-play { outline: 2px solid var(--tk-accent); }
-.tk-out { opacity: .45; text-decoration: line-through; }
+.tk-out { text-decoration: line-through; }
 .tk-marble { width: 14px; height: 14px; border-radius: 50%; grid-row: span 2; align-self: center; border: 1px solid rgba(0,0,0,.4); }
 .tk-name { font-weight: 600; overflow-wrap: anywhere; }
-.tk-count { font-size: 12px; opacity: .75; }
+.tk-count { font-size: 12px; }
 .tk-hand { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
 .tk-hand-title { width: 100%; margin: 0; font-weight: 600; }
 .tk-card { padding: 4px 8px; border-radius: 6px; background: var(--tk-panel); border: 1px solid var(--tk-line); font-size: 12px; }

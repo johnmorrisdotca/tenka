@@ -57,7 +57,7 @@ test("Copy link copies a link that deals the same game, and the address is read 
   await tap(page, "#share");
   await expect(page.locator("#share")).toHaveText("Copied");
   const copied = new URL(await page.evaluate(() => window.__copied));
-  expect(copied.origin).toBe("http://tenka.test");
+  expect(copied.origin).toBe(new URL(page.url()).origin);
   expect(Object.fromEntries(copied.searchParams)).toEqual({
     seed: "2026",
     players: "4",

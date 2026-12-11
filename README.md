@@ -1211,8 +1211,8 @@ Tenka is one of thirty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm check             # lint, types and tests, including the checks on the README's tables and examples
-pnpm test:table        # the demo in real browsers, by taps
+pnpm check             # Biome, strict types, build, Vitest coverage floor, package and size
+pnpm test:table        # Playwright taps, screenshots and axe
 pnpm test:package      # pack it as npm does, install it and import every entry
 pnpm test:frameworks   # the framework examples, built from the packed tarball and played
 pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
