@@ -128,7 +128,7 @@ export const TENKA_MAP_LIST: readonly TenkaMapKey[] = ["world", "europe"];
  */
 export function tenkaMapOf(game: Pick<TenkaGame, "map"> | TenkaMapKey | undefined): TenkaMap {
   const key = typeof game === "string" ? game : game?.map;
-  return TENKA_MAPS[key ?? "world"] ?? TENKA_MAPS.world;
+  return key !== undefined && Object.hasOwn(TENKA_MAPS, key) ? TENKA_MAPS[key] : TENKA_MAPS.world;
 }
 
 const WORLD = TENKA_MAPS.world;

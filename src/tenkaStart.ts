@@ -110,7 +110,7 @@ export function startTenka(
 ): TenkaGame | null {
   if (!isTenkaTable(rounds, players.length) || !isTenkaSeed(seed)) return null;
   if (placing !== TENKA_PLACING.auto && placing !== TENKA_PLACING.hand) return null;
-  if (!(map in TENKA_MAPS)) return null;
+  if (!Object.hasOwn(TENKA_MAPS, map)) return null;
   const board = TENKA_MAPS[map];
   const territories = board.territories.length;
   const count = players.length;

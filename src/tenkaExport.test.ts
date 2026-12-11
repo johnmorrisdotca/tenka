@@ -13,7 +13,7 @@ import {
   tenkaToJSON,
   tenkaToText,
 } from "./tenkaExport.ts";
-import { encodeTenka } from "./tenkaKeep.ts";
+import { decodeTenka, encodeTenka } from "./tenkaKeep.ts";
 import { attacksOpen } from "./tenkaMoves.ts";
 import { sensibleTenkaMove } from "./tenkaPolicy.ts";
 import { startTenka } from "./tenkaStart.ts";
@@ -88,6 +88,18 @@ describe("a game as JSON", () => {
   it("reads what encodeTenka keeps as well", () => {
     const game = played(20, ["Ann", "Ben", "Cho"], 5, 25);
     expect(tenkaFromJSON(encodeTenka(game))).toEqual(game);
+  });
+
+  it("refuses a saved table for an unknown map in either save format", () => {
+    const game = startTenka(10, ["Ann", "Ben"], 7)!;
+    const exported = tenkaExported(game);
+    const kept = JSON.parse(encodeTenka(game));
+    for (const map of ["Atlantis", "toString", null, 0]) {
+      expect(tenkaFromJSON(JSON.stringify({ ...exported, map }))).toBeNull();
+      const compact = JSON.stringify({ ...kept, map });
+      expect(decodeTenka(compact)).toBeNull();
+      expect(tenkaFromJSON(compact)).toBeNull();
+    }
   });
 
   it("trusts nothing: the state written is never read, and a move that could not be made refuses the whole", () => {

@@ -181,7 +181,7 @@ export function decodeTenka(text: string | null): TenkaGame | null {
   if (placing !== TENKA_PLACING.auto && placing !== TENKA_PLACING.hand) return null;
   if (!Array.isArray(players) || !players.every((name) => typeof name === "string")) return null;
   if (!Array.isArray(moves)) return null;
-  if (map !== undefined && !(typeof map === "string" && map in TENKA_MAPS)) return null;
+  if (map !== undefined && !(typeof map === "string" && Object.hasOwn(TENKA_MAPS, map))) return null;
   const read = moves.map(readTenkaMove);
   if (read.some((move) => move === null)) return null;
   return replayTenka(

@@ -161,7 +161,7 @@ export function tenkaFromJSON(text: string): TenkaGame | null {
   if (!Array.isArray(moves)) return null;
   const read = moves.map(readTenkaMove);
   if (read.some((move) => move === null)) return null;
-  if (map !== undefined && !(typeof map === "string" && map in TENKA_MAPS)) return null;
+  if (map !== undefined && !(typeof map === "string" && Object.hasOwn(TENKA_MAPS, map))) return null;
   return replayTenka(
     { seed, players: players as string[], rounds, placing, map: (map as TenkaMapKey | undefined) ?? "world" },
     read as TenkaMove[],
