@@ -109,6 +109,7 @@ export function TenkaMap({
       />
       {model.seaLines.map(([x1, y1, x2, y2], line) => (
         <line
+          // biome-ignore lint/suspicious/noArrayIndexKey: The decorative sea lines have a fixed order on the world map.
           key={line}
           x1={x1}
           y1={y1}
@@ -208,6 +209,7 @@ export function TenkaTable({
   useEffect(() => {
     latest.current = onChange;
   });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Mount options stay fixed until the caller gives the table a new key.
   useEffect(() => {
     const target = host.current;
     if (target === null) return;
@@ -227,8 +229,6 @@ export function TenkaTable({
       onChange: (game) => latest.current?.(game),
     });
     return () => table.destroy();
-    // Mounted once per key, as documented above.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return <div ref={host} {...element} />;
 }

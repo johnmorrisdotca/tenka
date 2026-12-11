@@ -222,7 +222,11 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     if (problem(settings) !== null) {
       note.textContent = say(problem(settings));
-      return { destroy() {} };
+      return {
+        destroy() {
+          // An invalid setup never mounted a table.
+        },
+      };
     }
     const table = globalThis.document.createElement("tenka-table");
     for (const [name, value] of attrs) table.setAttribute(name, value);

@@ -136,16 +136,17 @@
     "lint": "biome check .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:table": "pnpm test:demo",
     "test:package": "pnpm build && node scripts/check-package.mjs",
     "family:readme": "node scripts/family-readme.mjs",
     "test:frameworks": "pnpm build && node scripts/check-frameworks.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:size",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test:coverage && node scripts/check-package.mjs && pnpm check:size",
     "check:size": "node scripts/check-size.mjs",
     "site": "pnpm build && node scripts/site.mjs",
     "docs:make": "node scripts/docs.mjs",
     "map": "node scripts/map.mjs",
-    "prepublishOnly": "pnpm check && pnpm build",
+    "prepublishOnly": "pnpm check",
     "screenshots:readme": "pnpm site && node scripts/readme-pictures.mjs",
     "test:readme": "pnpm build && node scripts/check-readme-examples.mjs",
     "docs:site": "pnpm build && node scripts/docs-site.mjs build",
@@ -171,21 +172,23 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "1.4.0",
     "@johnmorrisdotca/korokoro": "1.15.0",
     "@johnmorrisdotca/toranpu": "2.14.0",
     "@playwright/test": "^1.63.0",
     "@types/react": "^19.0.0",
+    "@vitest/coverage-v8": "5.0.2",
     "esbuild": "^0.28.0",
-    "eslint-plugin-react-hooks": "^5.0.0",
     "marked": "^18.0.0",
     "pagefind": "^1.5.2",
     "react": "^19.0.0",
     "typescript": "^5.9.0",
-    "vitest": "^5.0.0"
+    "vitest": "5.0.2"
   },
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@10.11.0"
+  "packageManager": "pnpm@10.34.10"
 }
