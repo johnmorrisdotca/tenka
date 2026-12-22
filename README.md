@@ -234,6 +234,17 @@ Each picture is the table the package draws (`mountTenka`), taken from [the demo
 
 ## Use it in your project / プロジェクトで使う
 
+### Install under another name / 別名でインストール
+
+```sh
+npm install strategy-game@npm:@johnmorrisdotca/tenka
+```
+
+```ts no-check
+import { startTenka } from "strategy-game";
+console.log(startTenka(10,["Seat 1","Seat 2"],42)?.phase);
+```
+
 ### Install / インストール
 
 ```sh
@@ -263,6 +274,12 @@ table** you mount into any element; **the same table as a tag**,
 components** for the map and the table.
 
 Tenka には、それぞれ単独で使える五つの機能があります。ゲームを値として扱う純粋関数の**ルール**、SVG パスで表す**地図の輪郭**、任意の要素に置ける**テーブル**、ページ独自のスクリプトなしで同じテーブルを使える**タグ** `<tenka-table>`、そして地図とテーブルのための **React コンポーネント**です。
+
+### 1. The API alone / 1. API だけを使う
+
+See [The API alone](docs/guides/table-reference.md#1-the-api-alone--1-api-だけを使う) for a rules-only example.
+
+ルールだけを使う例は、[API だけを使う](docs/guides/table-reference.md#1-the-api-alone--1-api-だけを使う)をご覧ください。
 
 ### 2. The table, in plain HTML / 2. 素の HTML でテーブルを使う
 
@@ -538,7 +555,7 @@ See [Dice and cards from Korokoro and Toranpu](docs/guides/table-reference.md#di
 | [Getting started / はじめに](docs/guides/getting-started.md) | Install Tenka, start a seeded game and play the first move.<br>Tenka をインストールし、シードを指定してゲームを始め、最初の手を進めます。 |
 | [Rules, maps and moves / ルール・地図・手](docs/guides/rules-and-maps.md) | Turn rules, maps, game state and map taps.<br>手番のルール、地図、ゲームの状態、地図のタップを説明します。 |
 | [Game files and export / ゲームの保存と書き出し](docs/guides/game-files.md) | Save and replay a game, and read the JSON, text and CSV formats.<br>ゲームの保存と再現、JSON・テキスト・CSVの形式について説明します。 |
-| [Project integration and appearance / プロジェクトへの組み込みと見た目](docs/guides/table-reference.md) | Installation aliases, framework and API examples, optional dice and cards, and themes.<br>別名でのインストール、フレームワークと API の使用例、オプションのダイスとカード、テーマを説明します。 |
+| [Project integration and appearance / プロジェクトへの組み込みと見た目](docs/guides/table-reference.md) | Framework and API examples, optional dice and cards, and themes.<br>フレームワークと API の使用例、オプションのダイスとカード、テーマを説明します。 |
 | [Project notes / プロジェクト情報](docs/guides/project-notes.md) | Project roadmap and source architecture.<br>今後の予定とソースの構成を説明します。 |
 | [Play a turn / 手番を進める](docs/guides/play-a-turn.md) | Follow the turn phases and choose a computer move.<br>手番の段階に沿って進め、コンピューターの手を選びます。 |
 | [Resolve battles and trade cards / 戦いとカード交換](docs/guides/battles-and-cards.md) | Read dice outcomes and trade card sets.<br>ダイスの結果を読み、カードのセットを交換します。 |

@@ -2,21 +2,10 @@
 title: Project integration and appearance / プロジェクトへの組み込みと見た目
 section: explanation
 order: 13
-description: Installation aliases, framework and API examples, dice and cards, and table themes. / 別名でのインストール、フレームワークとAPIの使用例、ダイスとカード、テーブルのテーマを説明します。
+description: Framework and API examples, dice and cards, and table themes. / フレームワークと API の使用例、ダイスとカード、テーブルのテーマを説明します。
 ---
 
 ## Use it in your project / プロジェクトで使う
-
-### Install under another name / 別名でインストール
-
-```sh
-npm install strategy-game@npm:@johnmorrisdotca/tenka
-```
-
-```ts no-check
-import { startTenka } from "strategy-game";
-console.log(startTenka(10,["Seat 1","Seat 2"],42)?.phase);
-```
 
 ### 1. The API alone / 1. API だけを使う
 
@@ -366,11 +355,11 @@ at any time with `setLocale`. The demo has a chooser of its own, follows the
 browser's language on a first visit, and takes `?lang=ja` or `?lang=en` in the
 address. **Japanese: included; not yet reviewed by a native reader.
 Corrections welcome.** Every string is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md) and [fr](./docs/strings-fr.md), and there is an
+[docs/strings-ja.md](../strings-ja.md) and [fr](../strings-fr.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)
 for fixing one. Any other language is your own table as `strings` (`tenkaCount` says counts):
 
-英語、日本語、フランス語に対応しています。`locale` やページの `lang` で選び、`setLocale` でいつでも変更できます。デモには言語を選ぶボタンがあり、初回はブラウザーの言語に従います。アドレスに `?lang=ja` や `?lang=en` を付けて指定することもできます。**日本語は同梱していますが、母語話者による確認はまだです。修正を歓迎します。** すべての文字列は [docs/strings-ja.md](./docs/strings-ja.md) と[フランス語版](./docs/strings-fr.md)で英語と並べて確認でき、修正には[報告用のテンプレート](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)があります。ほかの言語には、独自の文字列の表を `strings` に渡します（数の表記には `tenkaCount` を使います）。
+英語、日本語、フランス語に対応しています。`locale` やページの `lang` で選び、`setLocale` でいつでも変更できます。デモには言語を選ぶボタンがあり、初回はブラウザーの言語に従います。アドレスに `?lang=ja` や `?lang=en` を付けて指定することもできます。**日本語は同梱していますが、母語話者による確認はまだです。修正を歓迎します。** すべての文字列は [docs/strings-ja.md](../strings-ja.md) と[フランス語版](../strings-fr.md)で英語と並べて確認でき、修正には[報告用のテンプレート](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)があります。ほかの言語には、独自の文字列の表を `strings` に渡します（数の表記には `tenkaCount` を使います）。
 
 ```ts
 import { TENKA_STRINGS, tenkaSay, tenkaStrings, territoryNameIn } from "@johnmorrisdotca/tenka";
