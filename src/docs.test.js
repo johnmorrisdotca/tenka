@@ -17,8 +17,15 @@ import { startTenka } from "./tenkaStart.ts";
 import { TENKA_STYLE } from "./ui/style.ts";
 import { TENKA_VERSION } from "./version.ts";
 
-// The README and the page of the API tables it links: what the package says about itself is held to the code across both.
-const readme = `${readFileSync("README.md", "utf8")}\n${readFileSync("docs/API.md", "utf8")}\n${readFileSync("docs/dressing.md", "utf8")}`;
+// Keep checking the examples and tables that moved from the README to the guides.
+const readme = [
+  "README.md",
+  "docs/API.md",
+  "docs/dressing.md",
+  "docs/guides/rules-and-maps.md",
+  "docs/guides/game-files.md",
+  "docs/guides/table-reference.md",
+].map((file) => readFileSync(file, "utf8")).join("\n");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 
 /** Every fenced block of the README: its language and its text. */
@@ -116,11 +123,12 @@ describe("the README's examples", () => {
 });
 
 /** The rows of the table under a heading: each row's cells. */
-function table(heading) {
-  const from = readme.indexOf(heading);
+function table(heading, file) {
+  const text = file ? readFileSync(file, "utf8") : readme;
+  const from = text.indexOf(heading);
   if (from < 0) throw new Error(`the README has no “${heading}”`);
   const rows = [];
-  for (const line of readme
+  for (const line of text
     .slice(from)
     .split("\n")
     .slice(heading.startsWith("|") ? 0 : 1)) {
@@ -140,7 +148,7 @@ const codes = (text) => [...text.matchAll(/`([^`]+)`/g)].map((found) => found[1]
 
 describe("the README's tables", () => {
   it("every variable in the theming table is one the stylesheet defines, and none is left out", () => {
-    const listed = table("## Theming").flatMap(([names]) => codes(names));
+    const listed = table("## Theming / テーマ設定", "docs/guides/table-reference.md").flatMap(([names]) => codes(names));
     const defined = [...new Set([...TENKA_STYLE.matchAll(/(--tk-[\w-]+):/g)].map((found) => found[1]))];
     expect(listed.sort()).toEqual(defined.sort());
   });
@@ -149,7 +157,7 @@ describe("the README's tables", () => {
     const light = /\.tk-root \{([\s\S]*?)display:/.exec(TENKA_STYLE)[1];
     const dark = /prefers-color-scheme: dark\) \{\s*\.tk-root \{([^}]*)\}/.exec(TENKA_STYLE)[1];
     const value = (css, name) => new RegExp(`${name}: ([^;]+);`).exec(css)?.[1];
-    for (const [names, , lightCell, darkCell] of table("## Theming")) {
+    for (const [names, , lightCell, darkCell] of table("## Theming / テーマ設定", "docs/guides/table-reference.md")) {
       const variables = codes(names);
       const lights = codes(lightCell);
       const darks = codes(darkCell);
@@ -165,7 +173,7 @@ describe("the README's tables", () => {
   it("every constant the tables name is exported", async () => {
     const tenka = await import("./index.ts");
     const ui = await import("./ui.ts");
-    for (const heading of ["| Rule | Value | Constant |", "| Limit | Value | Constant |"]) {
+    for (const heading of ["| Rule / ルール | Value / 値 | Constant / 定数 |", "| Limit / 制限 | Value / 値 | Constant / 定数 |"]) {
       const rows = table(heading);
       expect(rows.length).toBeGreaterThan(4);
       for (const row of rows) for (const name of codes(row[2])) expect(tenka[name], name).toBeDefined();

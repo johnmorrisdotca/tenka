@@ -1,6 +1,6 @@
 // Proves the claim in the README: the packed package works in React, Vue, Svelte, Angular and a
 // plain page, with nothing for the consumer to configure. The code it builds is the README's own:
-// each example under "Use it in your project" is lifted from the page as it is written, so what a
+// each example is lifted from the README or table guide as written, so what a
 // reader copies is what was proved. It packs the package, makes a small project for each in a
 // scratch folder, installs the tarball and each framework's own tools there (never here: the
 // package has no dependencies), and builds it. With TENKA_BROWSER=1 it
@@ -53,10 +53,11 @@ const page = (script) =>
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tenka</title></head><body><div id="app"></div>${script}</body></html>`;
 // The README's examples, by the heading each stands under.
 const readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
-function example(heading, lang) {
-  const from = readme.indexOf(heading);
-  const found = from < 0 ? null : new RegExp(`^\`\`\`${lang}\\n([\\s\\S]*?)^\`\`\`$`, "m").exec(readme.slice(from));
-  if (found === null) throw new Error(`the README has no ${lang} example under “${heading}”`);
+const tableReference = readFileSync(join(process.cwd(), "docs/guides/table-reference.md"), "utf8");
+function example(heading, lang, source = readme) {
+  const from = source.indexOf(heading);
+  const found = from < 0 ? null : new RegExp(`^\`\`\`${lang}\\n([\\s\\S]*?)^\`\`\`$`, "m").exec(source.slice(from));
+  if (found === null) throw new Error(`the documentation has no ${lang} example under “${heading}”`);
   return found[1];
 }
 // A page with no bundler imports the published files by their path.
@@ -180,7 +181,7 @@ const projects = {
       "vite.config.js": `import react from "@vitejs/plugin-react";\nexport default { base: "./", plugins: [react()] };\n`,
       "index.html": page(`<script type="module" src="/src/main.jsx"></script>`),
       "src/App.jsx": example("### 4. React", "jsx"),
-      "src/Board.jsx": example("### The React components", "jsx"),
+      "src/Board.jsx": example("### The React components", "jsx", tableReference),
       "src/main.jsx": `import { createRoot } from "react-dom/client";
 import { App } from "./App.jsx";
 import { Board } from "./Board.jsx";
@@ -214,7 +215,7 @@ createRoot(document.getElementById("app")).render(
         `<div id="table"></div><script type="module">${unbundled(example("## Play in 30 seconds", "js no-run"))}</script>`,
       ),
       "themed.html": page(
-        `<div id="table"></div><script type="module">${unbundled(example("## Theming", "js no-run"))}</script>`,
+        `<div id="table"></div><script type="module">${unbundled(example("## Theming", "js no-run", tableReference))}</script>`,
       ),
       // The tag, as the README writes it: two tables on one page, with no script of the page's own.
       "tag.html": page(unbundled(example("### 3. As a tag", "html"))),

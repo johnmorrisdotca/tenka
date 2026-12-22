@@ -110,6 +110,31 @@ tenka-table .tk-root { --tk-sea: #a9c7d3; --tk-ink: #14201c; }
 
 ## API / API リファレンス
 
+Every function, type and constant has a doc comment, so an editor shows this
+as you type. The entries:
+
+| Entry | What it holds |
+| --- | --- |
+| `@johnmorrisdotca/tenka` | The rules, the map's facts, the computer player, keeping and export, taps, and the words |
+| `@johnmorrisdotca/tenka/shapes` | `TENKA_SHAPES`, the outline of every territory |
+| `@johnmorrisdotca/tenka/ui` | `mountTenka`, the whole table in plain DOM, and the map as SVG |
+| `@johnmorrisdotca/tenka/element` | `TenkaTable`, the `<tenka-table>` element's class, to extend or to define under another name |
+| `@johnmorrisdotca/tenka/element/define` | Defines `<tenka-table>` on import and re-exports the element helpers |
+| `@johnmorrisdotca/tenka/react` | `TenkaMap` and `TenkaTable` |
+
+### The calls to learn first / 最初に覚える関数
+
+| Call | What it does |
+| --- | --- |
+| `startTenka(rounds, players, seed, placing?, map?)` | A new game, all of it drawn from the seed |
+| `playTenka(game, move)` | The game after a move, or `null` when the rules refuse it |
+| `tenkaMoves(game)` | Every move the player to move may make now |
+| `sensibleTenkaMove(game, random)` | The computer player's move |
+| `tenkaOver(game)` | Whether the game is over |
+| `tenkaToJSON(game)`, `tenkaFromJSON(text)`, `encodeTenka`, `decodeTenka` | A game kept, and read back by replaying it |
+| `tapTerritory(game, choice, territory)`, `marksFor(game, choice)` | What a press on the map means, and what to light up |
+| `mountTenka(element, options?)` and `<tenka-table>` | The table, in one call or one tag |
+
 ### The React components / React コンポーネント
 
 ```jsx
@@ -244,3 +269,30 @@ mountTenka(document.getElementById("table"), {
 Drawing the map yourself, the same classes are there to style: `.tk-map`,
 `.tk-sea`, `.tk-land`, `.tk-borders`, `.tk-sea-link`, `.tk-ring`,
 `.tk-ring-chosen`, `.tk-ring-reach`, `.tk-ring-target` and `.tk-counter`.
+
+## Accessibility / アクセシビリティ
+
+- **A keyboard plays it.** On the table, each territory is a button, named for
+  a screen reader with its holder and its armies ("Brazil, Ann, armies 4").
+  Tab lands on one of them, the arrow keys move to the nearest territory in
+  that direction among those on the screen, and Enter or Space taps it, as a
+  finger would. The keyboard stays where it was after each move, and the map's
+  description says so. The choice buttons, the slider and the record are
+  ordinary controls.
+- **What is happening is said.** The line above the map, which says whose turn
+  it is and what to do, is a polite live region, so each turn is read out
+  without moving focus.
+- **Targets are big enough.** Every button, slider and summary is at least 44
+  pixels each way, which a test holds at a phone's width.
+- **Colour is not the only mark.** The armies on a territory are numbers, and
+  a player's marble sits beside their name.
+- **Motion.** The plain table has no animation. Dressed in Korokoro's dice
+  ([above](#dice-and-cards-from-korokoro-and-toranpu)), the dice tumble for
+  about half a second when a throw is made, and a device that asks for reduced
+  motion gets none of it: they land at once. The computer's pause between
+  moves is `computerDelayMs`, and 0 plays without it.
+- **Not yet.** The arrow keys go by where territories lie on the screen, not
+  by the neighbours the rules count, so a sea route is not followed by a key.
+  The focus ring is drawn in `--tk-accent`; a page that re-colours it should
+  check its contrast.
+
