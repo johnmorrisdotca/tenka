@@ -151,9 +151,9 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "1.4.0",
-    "@johnmorrisdotca/korokoro": "1.15.0",
-    "@johnmorrisdotca/toranpu": "2.14.0",
+    "@johnmorrisdotca/kazoku-ui": "1.9.0",
+    "@johnmorrisdotca/korokoro": "1.17.0",
+    "@johnmorrisdotca/toranpu": "2.18.0",
     "@playwright/test": "1.63.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
