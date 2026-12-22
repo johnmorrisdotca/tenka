@@ -1,7 +1,7 @@
 /**
  * THE GRAPH OF TENKA'S EUROPE, written down by hand: which territories there
  * are, which of them touch, and which are joined across the water. It is the
- * one thing the Europe map must equal, John's rule (2026-10-02): the Europe
+ * one thing the Europe map must equal, the owner's rule (2026-10-02): the Europe
  * map is the same board as the classic Europe board, as a graph — the same
  * forty-nine named areas, the same borders between them, the same dashed sea
  * routes. Only geography: no artwork, wording, logo or name of a published

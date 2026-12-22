@@ -6,7 +6,7 @@
  *
  * THE MAP IS A GRAPH FIRST. `scripts/europe-edges.mjs` is the list of which
  * territories there are, which touch and which are joined across the water —
- * equal, as a graph, to the classic Europe board's (John, 2026-10-02: "why
+ * equal, as a graph, to the classic Europe board's (the owner, 2026-10-02: "why
  * would I want a Risk clone that is different?"). This script draws the
  * territories out of real geography so that they have exactly those borders,
  * and REFUSES TO WRITE if the borders it drew are not the list's.
