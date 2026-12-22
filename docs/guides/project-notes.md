@@ -42,6 +42,6 @@ Dressing the table's dice and cards in the family's own is `/dressing`, the one 
 
 ルール、地図、コンピューターの対戦相手は、DOM を使わず、データを扱う純粋関数でできています。ゲームは一つの値で、一手ごとに次のゲームが返ります。地図の描画は別のエントリー（素の DOM 用の `/ui`、タグ用の `/element`、React 用の `/react`、輪郭用の `/shapes`）に分かれているので、ルールだけを使うページは描画部分を読み込みません。テーブルのダイスとカードを Korokoro と Toranpu で描くには、ほかのパッケージをインポートする唯一のエントリー `/dressing` を使います。関連パッケージでテーブルのダイスとカードを装飾する `/dressing` だけが、ほかのパッケージを参照します。
 
-The [state and rules guide](docs/guides/state-and-random.md#source-layout) explains the source layout; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) preserves the file-by-file tree.
+The [state and rules guide](state-and-random.md#source-layout) explains the source layout; [docs/ARCHITECTURE.md](../ARCHITECTURE.md) preserves the file-by-file tree.
 
-[状態とルールのガイド](docs/guides/state-and-random.md#source-layout)でソースの構成を説明しています。[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にはファイルごとの構成図があります。
+[状態とルールのガイド](state-and-random.md#source-layout)でソースの構成を説明しています。[docs/ARCHITECTURE.md](../ARCHITECTURE.md) にはファイルごとの構成図があります。

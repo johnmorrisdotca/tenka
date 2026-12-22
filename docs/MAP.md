@@ -1,6 +1,6 @@
 # How the map is made
 
-How Tenka's map is built from public-domain data, moved here from [the README](../README.md#the-map) to keep it under the length npm shows.
+How Tenka's map is built from public-domain data, moved here from [the README](../README.md#the-map--地図) to keep it under the length npm shows.
 
 Forty-two territories, their names, their neighbours and their outlines are
 built from [Natural Earth](https://www.naturalearthdata.com/)'s admin-0

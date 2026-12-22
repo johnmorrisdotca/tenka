@@ -56,7 +56,7 @@ who know Risk will know how to play.
   **このゲームの特長。** ゲームは一つの値です。シャッフルも配り方もダイスの目も、ゲームのシードから決まります。シードと手だけの数キロバイトで、どの端末でもゲームをそのまま再現でき、読み込み直してもダイスを振り直せません。地図はパブリックドメインのデータを使った実際の世界地図です。テーブルには大陸ごとの表示、海上ルート、コンピューターの対戦相手、ゲームの記録があります。
 - **What it costs a project.** Nothing: no dependencies, and one import. The
   dice and cards on the table can be drawn by two sibling packages, Korokoro
-  and Toranpu, if you install them ([below](#dice-and-cards-from-korokoro-and-toranpu));
+  and Toranpu, if you install them ([below](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード));
   nothing else in Tenka ever asks for them.
   **プロジェクトへの追加。** 依存パッケージはなく、一つのインポートで使えます。別途インストールすれば、テーブルのダイスとカードの描画に関連パッケージの Korokoro と Toranpu を使えます（[下記](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード)）。Tenka のほかの機能では、どちらも必要ありません。
 
@@ -151,7 +151,7 @@ Risk は Hasbro, Inc. の商標です。Tenka は商標権者との提携や推�
 - **Dice and cards from the family.** Korokoro's dice tumble onto the faces the
   game threw, and Toranpu draws each card with its territory's own outline,
   name and army, and the deck face down in Tenka's own back: see
-  [below](#dice-and-cards-from-korokoro-and-toranpu).
+  [below](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード).
   **関連パッケージのダイスとカードを使えます。** Korokoro のダイスは転がって、ゲームで決まった目で止まります。Toranpu はカードに領土の輪郭と名前、部隊を描き、山札を Tenka 独自の裏面で伏せて表示します。[下記](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード)をご覧ください。
 - **A tag.** `<tenka-table>` is the whole table in one element, with no
   framework.
@@ -160,7 +160,7 @@ Risk は Hasbro, Inc. の商標です。Tenka は商標権者との提携や推�
   everybody, worldwide.
   **日替わりで遊べます。** `tenkaDailySeed(new Date())` は世界中で同じシードを返します。
 - **Played from a keyboard.** Arrow keys between territories, Enter or Space to
-  tap; see [Accessibility](#accessibility).
+  tap; see [Accessibility](#accessibility--アクセシビリティ).
   **キーボードで遊べます。** 矢印キーで領土を移動し、Enter キーかスペースキーでタップします。[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
 - **Export and import.** JSON that reads back in, plain text, and CSV.
   **書き出しと読み込み。** 再読み込みできる JSON のほか、プレーンテキストと CSV で書き出せます。
@@ -303,7 +303,7 @@ preview and code for a custom element, iframe or framework. See the
 The first is a game against two computers, dealt from a seed; the second is
 three people taking turns on one device, on the map of Europe. A table in a
 tag needs no framework and no bundler, and a page with a framework can use it
-the same way. Every attribute is listed under [The element](#the-element); the
+the same way. Every attribute is listed under [The element](docs/API.md#the-element); the
 table fires `tenka-change` after each move.
 
 一つ目はシードで初期配置が決まる、コンピューター2人との対戦です。二つ目はヨーロッパの地図で、3人が1台の端末を交代で使って遊びます。タグにはフレームワークもバンドラーも必要なく、フレームワークを使うページでも同じ方法で使えます。属性の一覧は[要素の説明](docs/API.md#the-element)にあります。一手進むたびに `tenka-change` が発生します。
@@ -329,7 +329,7 @@ export function App() {
 `<div>`. It mounts in the browser after the first render, so server rendering
 draws an empty box and nothing needs a provider. In Next.js, use it from a
 client component (`"use client"`). `TenkaMap` is the map alone, for a table of
-your own: see [The React components](#the-react-components).
+your own: see [The React components](docs/guides/table-reference.md#the-react-components--react-コンポーネント).
 
 `TenkaTable` はテーブルのオプションと `<div>` の属性を props として受け取ります。初回レンダリング後にブラウザーでテーブルを配置するので、サーバー側では空の要素が描画され、プロバイダーは必要ありません。Next.js ではクライアントコンポーネント（`"use client"`）から使います。自作のテーブルで地図だけを使う場合は、[React コンポーネント](docs/guides/table-reference.md#the-react-components--react-コンポーネント)の `TenkaMap` をご覧ください。
 
@@ -611,6 +611,8 @@ See [Architecture](docs/guides/project-notes.md#architecture--構成) for the ru
 
 ルール、地図、描画のエントリーポイントについては[構成](docs/guides/project-notes.md#architecture--構成)をご覧ください。
 
+<a name="the-name"></a>
+
 ## The name / 名前の由来
 
 *Tenka* (天下) is Japanese for "all under heaven": the whole realm, the world.
@@ -729,7 +731,7 @@ The pictures are taken on the maintainer's Mac and are retaken only when the loo
 
 ## Contributing / 開発への参加
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development)).
+See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development--開発)).
 
 [CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。プッシュする前に `pnpm check` を実行します（[開発](#development--開発)を参照）。
 

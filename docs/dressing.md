@@ -1,6 +1,6 @@
 # Dice and cards from Korokoro and Toranpu: your own look
 
-From [the README's section on dressing](../README.md#dice-and-cards-from-korokoro-and-toranpu), with the `TenkaDressing` shape, the card design for Toranpu's own elements and the exports of `/dressing`.
+From [the README's section on dressing](../README.md#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード), with the `TenkaDressing` shape, the card design for Toranpu's own elements and the exports of `/dressing`.
 
 Your own look is a function. A `TenkaDressing` is `{ die?, card?, back? }`,
 each given what the game decided and returning an element to show (with
