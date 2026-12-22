@@ -1,9 +1,8 @@
 /**
  * TENKA'S WORLD, as `scripts/map.mjs` builds it: forty-two territories in six
- * continents, laid out as the classic world-conquest board lays out the world
- * (the owner, 2026-10-02: "I only want equal to the original"). The names are
- * places, and who borders whom is geography, so nothing here belongs to any
- * published game; its art, wording and name are not used.
+ * continents, with the same graph as the classic world-conquest board. It
+ * uses place names and geographic borders. No art, wording or name of any
+ * published game is used.
  *
  * Drawn from Natural Earth (public domain): the 1:50m admin-0 countries, and
  * for the countries too big to be one territory (the United States, Canada,

@@ -26,8 +26,7 @@ function seededRandom(seed: number): () => number {
 /**
  * TENKA'S EUROPE IS THE CLASSIC EUROPE BOARD'S, as a graph: the same forty-nine
  * named areas, the same borders between them on land and the same dashed
- * routes across the water (the owner, 2026-10-02: "why would I want a Risk clone
- * that is different?"). The pairs below are written out again here by
+ * routes across the water. The pairs below are written out again here by
  * territory NAME, apart from the list the map script is held to
  * (`scripts/europe-edges.mjs`, by key), so that a slip in one is caught by the
  * other. Only geography: no artwork, wording or name of any published game.

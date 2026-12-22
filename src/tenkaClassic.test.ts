@@ -12,8 +12,7 @@ import { startTenka } from "./tenkaStart.ts";
 /**
  * THE WORLD IS THE CLASSIC BOARD'S WORLD, as a graph: the same forty-two
  * territories, the same eighty-three pairs that touch or are joined across the
- * water, the same six continents worth the same armies (the owner, 2026-10-02: "I
- * only want equal to the original"). The list of pairs below is written out
+ * water, the same six continents worth the same armies. The pairs are written out
  * again here by territory NAME, apart from the one the map script is held to
  * (`scripts/classic-edges.mjs`, by key), so that a slip in one is caught by the
  * other. Only geography: no artwork, wording or name of any published game.
