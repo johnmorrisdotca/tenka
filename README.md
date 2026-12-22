@@ -539,6 +539,7 @@ See [Dice and cards from Korokoro and Toranpu](docs/guides/table-reference.md#di
 | [Rules, maps and moves / ルール・地図・手](docs/guides/rules-and-maps.md) | Turn rules, maps, game state and map taps.<br>手番のルール、地図、ゲームの状態、地図のタップを説明します。 |
 | [Game files and export / ゲームの保存と書き出し](docs/guides/game-files.md) | Save and replay a game, and read the JSON, text and CSV formats.<br>ゲームの保存と再現、JSON・テキスト・CSVの形式について説明します。 |
 | [Project integration and appearance / プロジェクトへの組み込みと見た目](docs/guides/table-reference.md) | Installation aliases, framework and API examples, optional dice and cards, and themes.<br>別名でのインストール、フレームワークと API の使用例、オプションのダイスとカード、テーマを説明します。 |
+| [Project notes / プロジェクト情報](docs/guides/project-notes.md) | Project roadmap and source architecture.<br>今後の予定とソースの構成を説明します。 |
 | [Play a turn / 手番を進める](docs/guides/play-a-turn.md) | Follow the turn phases and choose a computer move.<br>手番の段階に沿って進め、コンピューターの手を選びます。 |
 | [Resolve battles and trade cards / 戦いとカード交換](docs/guides/battles-and-cards.md) | Read dice outcomes and trade card sets.<br>ダイスの結果を読み、カードのセットを交換します。 |
 | [Save, replay and export / 保存・復元・書き出し](docs/guides/save-and-replay.md) | Replay a game from its setup and moves, and export its record.<br>初期設定と手からゲームを再現し、記録を書き出します。 |
@@ -558,12 +559,6 @@ The [documentation](https://johnmorrisdotca.github.io/tenka/docs/) includes bili
 See [API entry points and common calls](docs/guides/table-reference.md#api--api-リファレンス).
 
 [API のエントリーポイントと主な関数](docs/guides/table-reference.md#api--api-リファレンス)をご覧ください。
-
-### The long tables / 詳しい一覧
-
-The tables of every export for playing, the map's facts, cards and dice, keeping and export, the day's seed, taps and words, the table's options and handle, and the element's attributes and events are in [docs/API.md](docs/API.md), and every export of every entry point, with its signature and doc comment, is in the [API reference](https://johnmorrisdotca.github.io/tenka/api.html).
-
-プレイ、地図の情報、カードとダイス、保存と書き出し、日替わりのシード、タップと表示文言、テーブルのオプションとハンドル、要素の属性とイベントの一覧は [docs/API.md](docs/API.md) にあります。[API リファレンス](https://johnmorrisdotca.github.io/tenka/api.html)には、各エントリーポイントのすべてのエクスポートが、シグネチャとドキュメントコメント付きで載っています。
 
 ## Theming / テーマ設定
 
@@ -594,80 +589,27 @@ See [Accessibility](docs/guides/table-reference.md#accessibility--アクセシ�
 
 ## Browser support / 対応ブラウザー
 
-Any current browser: Chrome, Edge, Firefox and Safari, on a desk or a phone.
-It needs ES2020 and, for the table, inline SVG and `ResizeObserver` (without
-which the map is drawn once and not again on a change of width). The table is
-tested in Chromium and in WebKit, Safari's engine, at phone size with touch
-and on a desktop. The rules run in Node 22 and later, Deno, Bun and web
-workers, and load by `import` and by `require()`.
+See [Browser support](docs/guides/table-reference.md#browser-support--対応ブラウザー) for browser and runtime requirements.
 
-デスクトップとスマートフォンの現行ブラウザー（Chrome、Edge、Firefox、Safari）で動きます。ES2020 が必要です。テーブルにはインライン SVG と `ResizeObserver` も必要で、後者がないと地図は一度描画されるだけで、幅が変わっても描き直されません。テーブルは Chromium と Safari のエンジンである WebKit で、スマートフォンの画面サイズでのタッチ操作と、デスクトップでの操作をテストしています。ルールは Node 22 以降、Deno、Bun、Web Worker で動作し、`import` と `require()` で読み込めます。
+ブラウザーと実行環境の要件は、[対応ブラウザー](docs/guides/table-reference.md#browser-support--対応ブラウザー)をご覧ください。
 
 ## Languages / 対応言語
 
-English, Japanese and French, chosen by `locale` or by the page's `lang`, and changed
-at any time with `setLocale`. The demo has a chooser of its own, follows the
-browser's language on a first visit, and takes `?lang=ja` or `?lang=en` in the
-address. **Japanese: included; not yet reviewed by a native reader.
-Corrections welcome.** Every string is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md) and [fr](./docs/strings-fr.md), and there is an
-[issue template](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)
-for fixing one. Any other language is your own table as `strings` (`tenkaCount` says counts):
+Tenka supports English, Japanese and French. See [Languages](docs/guides/table-reference.md#languages--対応言語) for language settings and custom strings.
 
-英語、日本語、フランス語に対応しています。`locale` やページの `lang` で選び、`setLocale` でいつでも変更できます。デモには言語を選ぶボタンがあり、初回はブラウザーの言語に従います。アドレスに `?lang=ja` や `?lang=en` を付けて指定することもできます。**日本語は同梱していますが、母語話者による確認はまだです。修正を歓迎します。** すべての文字列は [docs/strings-ja.md](./docs/strings-ja.md) と[フランス語版](./docs/strings-fr.md)で英語と並べて確認でき、修正には[報告用のテンプレート](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)があります。ほかの言語には、独自の文字列の表を `strings` に渡します（数の表記には `tenkaCount` を使います）。
-
-```ts
-import { TENKA_STRINGS, tenkaSay, tenkaStrings, territoryNameIn } from "@johnmorrisdotca/tenka";
-
-tenkaSay(TENKA_STRINGS.ja.moveIn, { n: 3 }); // → "3部隊を進める"
-territoryNameIn(TENKA_STRINGS.ja, "japan"); // → "日本"
-tenkaStrings("en", { endTurn: "Terminar turno" }).endTurn; // → "Terminar turno"
-```
-
-The names players type are kept as typed, in any script.
-
-プレイヤーが入力した名前は、どの文字で書いてもそのまま保存されます。
+Tenka は英語、日本語、フランス語に対応しています。言語の設定と独自の文字列については[対応言語](docs/guides/table-reference.md#languages--対応言語)をご覧ください。
 
 ## Roadmap / 今後の予定
 
-- Other rule sets as options: secret missions, capitals, and a fixed card
-  bonus.
-  秘密の任務、首都、カード交換でもらえる部隊数の固定など、別のルールを選べるようにします。
-- Maps of your own: the map as data, with a tool to draw one.
-  独自の地図を使えるようにします。地図をデータとして扱い、描画用のツールを用意します。
-- A stronger computer player that plans a whole turn.
-  手番全体を見通して動く、より強いコンピューターの対戦相手を作ります。
-- Armies moving in, animated on the table. (The dice already tumble, dressed
-  in Korokoro's.)
-  部隊が進む様子をテーブル上でアニメーション表示します。（Korokoro で装飾したダイスはすでに転がります。）
-- A Vue wrapper, beside the React one and the tag.
-  React 用のラッパーとタグに加えて、Vue 用のラッパーを用意します。
+See the [roadmap](docs/guides/project-notes.md#roadmap--今後の予定) for planned rules, maps and table features.
 
-Left out on purpose: play between devices, which needs a server (the moves
-are made to be sent, and Itsutsu sends them); a command
-line; and any name, art or wording of a published game. Tenka runs from a
-static page and costs nothing to host.
-
-端末をまたいだ対戦にはサーバーが必要なため、あえて入れていません（手は送信できる形で、Itsutsu は実際に送信しています）。コマンドラインや、既存の市販ゲームの名前、絵、文言も入れていません。Tenka は静的ページで動き、ホスティング費用はかかりません。
-
-Ideas and pull requests are welcome.
-
-アイデアやプルリクエストを歓迎します。
+予定しているルール、地図、テーブルの機能については[今後の予定](docs/guides/project-notes.md#roadmap--今後の予定)をご覧ください。
 
 ## Architecture / 構成
 
-The rules, the map and the computer player are plain functions over plain data
-with no DOM: a game is a value, and every move returns the next one. Drawing
-the map is its own entry (`/ui` for plain DOM, `/element` for a tag, `/react`
-for React, `/shapes` for the outlines), so a page that only wants the rules loads none of it.
-Drawing the table's dice and cards with Korokoro and Toranpu is `/dressing`, the one entry that imports another package.
-Dressing the table's dice and cards in the family's own is `/dressing`, the one entry that reaches another package.
+See [Architecture](docs/guides/project-notes.md#architecture--構成) for the rules, map and rendering entry points.
 
-ルール、地図、コンピューターの対戦相手は、DOM を使わず、データを扱う純粋関数でできています。ゲームは一つの値で、一手ごとに次のゲームが返ります。地図の描画は別のエントリー（素の DOM 用の `/ui`、タグ用の `/element`、React 用の `/react`、輪郭用の `/shapes`）に分かれているので、ルールだけを使うページは描画部分を読み込みません。テーブルのダイスとカードを Korokoro と Toranpu で描くには、ほかのパッケージをインポートする唯一のエントリー `/dressing` を使います。関連パッケージでテーブルのダイスとカードを装飾する `/dressing` だけが、ほかのパッケージを参照します。
-
-The [state and rules guide](docs/guides/state-and-random.md#source-layout) explains the source layout; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) preserves the file-by-file tree.
-
-[状態とルールのガイド](docs/guides/state-and-random.md#source-layout)でソースの構成を説明しています。[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にはファイルごとの構成図があります。
+ルール、地図、描画のエントリーポイントについては[構成](docs/guides/project-notes.md#architecture--構成)をご覧ください。
 
 ## The name / 名前の由来
 

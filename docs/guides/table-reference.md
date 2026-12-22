@@ -296,3 +296,44 @@ Drawing the map yourself, the same classes are there to style: `.tk-map`,
   The focus ring is drawn in `--tk-accent`; a page that re-colours it should
   check its contrast.
 
+## Browser support / 対応ブラウザー
+
+Any current browser: Chrome, Edge, Firefox and Safari, on a desk or a phone.
+It needs ES2020 and, for the table, inline SVG and `ResizeObserver` (without
+which the map is drawn once and not again on a change of width). The table is
+tested in Chromium and in WebKit, Safari's engine, at phone size with touch
+and on a desktop. The rules run in Node 22 and later, Deno, Bun and web
+workers, and load by `import` and by `require()`.
+
+デスクトップとスマートフォンの現行ブラウザー（Chrome、Edge、Firefox、Safari）で動きます。ES2020 が必要です。テーブルにはインライン SVG と `ResizeObserver` も必要で、後者がないと地図は一度描画されるだけで、幅が変わっても描き直されません。テーブルは Chromium と Safari のエンジンである WebKit で、スマートフォンの画面サイズでのタッチ操作と、デスクトップでの操作をテストしています。ルールは Node 22 以降、Deno、Bun、Web Worker で動作し、`import` と `require()` で読み込めます。
+
+## Languages / 対応言語
+
+English, Japanese and French, chosen by `locale` or by the page's `lang`, and changed
+at any time with `setLocale`. The demo has a chooser of its own, follows the
+browser's language on a first visit, and takes `?lang=ja` or `?lang=en` in the
+address. **Japanese: included; not yet reviewed by a native reader.
+Corrections welcome.** Every string is listed beside its English in
+[docs/strings-ja.md](./docs/strings-ja.md) and [fr](./docs/strings-fr.md), and there is an
+[issue template](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)
+for fixing one. Any other language is your own table as `strings` (`tenkaCount` says counts):
+
+英語、日本語、フランス語に対応しています。`locale` やページの `lang` で選び、`setLocale` でいつでも変更できます。デモには言語を選ぶボタンがあり、初回はブラウザーの言語に従います。アドレスに `?lang=ja` や `?lang=en` を付けて指定することもできます。**日本語は同梱していますが、母語話者による確認はまだです。修正を歓迎します。** すべての文字列は [docs/strings-ja.md](./docs/strings-ja.md) と[フランス語版](./docs/strings-fr.md)で英語と並べて確認でき、修正には[報告用のテンプレート](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)があります。ほかの言語には、独自の文字列の表を `strings` に渡します（数の表記には `tenkaCount` を使います）。
+
+```ts
+import { TENKA_STRINGS, tenkaSay, tenkaStrings, territoryNameIn } from "@johnmorrisdotca/tenka";
+
+tenkaSay(TENKA_STRINGS.ja.moveIn, { n: 3 }); // → "3部隊を進める"
+territoryNameIn(TENKA_STRINGS.ja, "japan"); // → "日本"
+tenkaStrings("en", { endTurn: "Terminar turno" }).endTurn; // → "Terminar turno"
+```
+
+The names players type are kept as typed, in any script.
+
+プレイヤーが入力した名前は、どの文字で書いてもそのまま保存されます。
+
+### The long tables / 詳しい一覧
+
+The tables of every export for playing, the map's facts, cards and dice, keeping and export, the day's seed, taps and words, the table's options and handle, and the element's attributes and events are in [docs/API.md](docs/API.md), and every export of every entry point, with its signature and doc comment, is in the [API reference](https://johnmorrisdotca.github.io/tenka/api.html).
+
+プレイ、地図の情報、カードとダイス、保存と書き出し、日替わりのシード、タップと表示文言、テーブルのオプションとハンドル、要素の属性とイベントの一覧は [docs/API.md](docs/API.md) にあります。[API リファレンス](https://johnmorrisdotca.github.io/tenka/api.html)には、各エントリーポイントのすべてのエクスポートが、シグネチャとドキュメントコメント付きで載っています。
