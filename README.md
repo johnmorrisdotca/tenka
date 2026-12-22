@@ -4,6 +4,8 @@
 
 <p align="center"><strong>A world conquest board game for two to six, on a map of the real world.</strong><br>
 The rules as pure, seeded TypeScript, a computer player, a game that saves and replays, and a table to play on in React, Vue, Svelte, Angular or plain HTML.</p>
+<p align="center"><strong>実際の世界地図を使った、2〜6人で遊べる世界征服ボードゲームです。</strong><br>
+TypeScript の純粋関数で書いた、シードから再現できるルール、コンピューターの対戦相手、保存して再現できるゲーム、そして React、Vue、Svelte、Angular、素の HTML で遊べるテーブル（ゲーム画面）があります。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/tenka/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/tenka/actions/workflows/ci.yml/badge.svg"></a>
@@ -25,6 +27,7 @@ The rules as pure, seeded TypeScript, a computer player, a game that saves and r
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/hero-desk-light.webp" alt="A game of three on the map of the world, on a desk, under the demo's header with its language chooser and cloth swatches: the set-up choices, the map in the players' colours with a count of armies on each territory and an attack from one territory begun, the players with their lands and armies at the side, and the record of the game under the map." width="720">
 </picture>
 <br><em>A game of three on the world map, an attack begun, on a desk.</em>
+<br><em>デスクトップで世界地図を使って3人で対戦し、攻撃を始めたところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -32,6 +35,7 @@ The rules as pure, seeded TypeScript, a computer player, a game that saves and r
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/hero-phone-light.webp" alt="Europe close up on a phone, in Japanese: the zoom buttons with Europe chosen, the map with its sea routes dashed, and under it the players and the record of the game." width="220">
 </picture>
 <br><em>Europe close up, on a phone, in Japanese, in the device's light or dark.</em>
+<br><em>スマートフォンでヨーロッパを拡大した日本語の画面です。端末に合わせてライト表示とダーク表示が切り替わります。</em>
 </td>
 </tr>
 </table>
@@ -41,18 +45,22 @@ attack your neighbours with dice, trade sets of cards for more armies, and
 take the world, or hold the most of it when the last round is counted. People
 who know Risk will know how to play.
 
+世界征服を目指す戦略ボードゲームのエンジンです。部隊を置き、ダイスで隣の領土を攻撃し、カードのセットを部隊と交換します。全世界を取るか、最終ラウンドの集計で最も多くの領土を持っていれば勝ちです。Risk を知っていれば、遊び方はすぐに分かります。
+
 - **What is different.** A game is a value, and every shuffle, deal and die is
   drawn from the game's own seed. So a whole game is its seed and its moves: a
   few kilobytes that replay exactly, on any machine, and that nobody can
   reload to roll again. The map is the real world, drawn from public-domain
   data, and the table is finished: continent views, sea routes, a computer
   player, a written record.
+  **このゲームの特長。** ゲーム全体が一つのデータです。シャッフルも配り方もダイスの目も、ゲームのシードから決まります。シードと手の記録（数キロバイト）だけで、どの端末でも同じゲームを再現でき、読み込み直してもダイスは振り直せません。地図はパブリックドメインのデータを使った実際の世界地図です。テーブルには大陸ごとの表示、海上ルート、コンピューターの対戦相手、ゲームの記録があります。
 - **What it costs a project.** Nothing: no dependencies, and one import. The
   dice and cards on the table can be drawn by two sibling packages, Korokoro
-  and Toranpu, if you install them ([below](#dice-and-cards-from-korokoro-and-toranpu));
+  and Toranpu, if you install them ([below](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード));
   nothing else in Tenka ever asks for them.
+  **導入の負担はありません。** 依存パッケージはなく、インポート一つで使えます。別途インストールすれば、テーブルのダイスとカードの描画に関連パッケージの Korokoro と Toranpu を使えます（[下記](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード)）。Tenka のほかの機能では、どちらも必要ありません。
 
-## Play in 30 seconds
+## Play in 30 seconds / 30秒で遊ぶ
 
 ```sh
 npm install @johnmorrisdotca/tenka    # or pnpm add, or yarn add
@@ -71,6 +79,8 @@ tenkaToText(game);   // "Tenka: Ann, Ben, Cho; 10 rounds; seed 2026\nRound 1\nBe
 
 And a table to play on, against the computer, in a page:
 
+ページにテーブルを置いて、コンピューターと対戦できます。
+
 ```js no-run
 import { mountTenka } from "@johnmorrisdotca/tenka/ui";
 
@@ -79,65 +89,91 @@ mountTenka(document.getElementById("table"), { players: ["You", "Kaze", "Yama"],
 
 Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.github.io/tenka/).
 
-## Who it is for
+インストールせずに[デモで遊ぶ](https://johnmorrisdotca.github.io/tenka/)こともできます。
+
+## Who it is for / こんな方に
 
 - **Games sites and apps.** A finished game of world conquest to put on a
   page: the table in one call, or the rules under a board of your own.
+  **ゲームサイトやアプリを作る方。** ウェブページに世界征服ゲームを載せられます。関数一つでテーブルを置くことも、自作の盤面にルールを組み込むこともできます。
 - **Anybody building a Risk-like game.** The turn structure, the dice, the
   cards and their rising value, knocking a player out and taking their cards,
   all tested, with every legal move listed for you.
+  **Risk に似たゲームを作る方。** 手番の流れ、ダイス、カードと交換時の価値の上昇、相手を敗退させて手札を受け取る処理は、すべてテスト済みです。可能な手もすべて取得できます。
 - **Multiplayer and play by post.** A move is a short list (`["a", 0, 1, 3]`),
   and the dice come from the seed, so every device at a table plays the same
   game from the same moves and no server has to roll.
+  **複数人での対戦や、メッセージを送り合って進める対戦。** 一手は短いリスト（`["a", 0, 1, 3]`）で表せます。ダイスの目はシードから決まるので、同じ手を使えば、どの端末でも同じゲームが進み、サーバーでダイスを振る必要はありません。
 - **Writers of computer players.** `tenkaMoves(game)` lists what may be played,
   `playTenka` returns the next game and leaves the one it was given alone, and
   a seeded random makes a whole match repeatable.
+  **コンピューターの対戦相手を作る方。** `tenkaMoves(game)` は可能な手を一覧にします。`playTenka` は元のゲームを変えずに、一手進めたゲームを返します。シード付き乱数を使うと、対戦全体を再現できます。
 - **Teaching.** Dice odds, pure functions, a state machine you can read, and a
   map drawn from real data.
+  **教材を探している方。** ダイスの確率、純粋関数、コードで追える状態機械、実データに基づく地図がそろっています。
 
 Risk is a trademark of Hasbro, Inc. Tenka is not affiliated with or endorsed
 by its owner. It is its own game: its own map, its own names, its own words,
 and the numbers of play the genre shares.
 
-## Features
+Risk は Hasbro, Inc. の商標です。Tenka は商標権者との提携や推奨を受けていません。地図、名前、文章は Tenka 独自のもので、数値にはこのジャンルで共通のものを使っています。
+
+## Features / 特長
 
 - **The rules as plain functions.** `startTenka` deals a game, `playTenka`
   makes a move and returns the next game, or `null` for a move the rules
   refuse. Nothing is changed in place, and nothing touches the DOM, a clock or
   `Math.random`.
+  **ルールは純粋関数です。** `startTenka` がゲームを始め、`playTenka` が一手進めたゲームを返します。ルール上できない手には `null` を返します。元の値は書き換えず、DOM、時計、`Math.random` にも触れません。
 - **Seeded.** Every shuffle, deal and die is drawn from the game's own random,
   so a game replays exactly from its seed and its moves.
+  **シードから再現できます。** シャッフル、配り方、ダイスの目は、すべてゲームの乱数で決まります。シードと手があれば、ゲームをそのまま再現できます。
 - **Two to six players.** A game of two is joined by a neutral army that holds
   a third of the world and only defends.
+  **2〜6人で遊べます。** 2人で遊ぶときは、世界の3分の1を持ち、防御だけをする中立部隊が加わります。
 - **Three lengths.** Ten rounds, twenty, or the whole world: played to the
   last player standing, and counted after sixty rounds if nobody is.
+  **3種類の長さを選べます。** 10ラウンド、20ラウンド、または世界征服です。世界征服では最後の一人が残るまで遊び、60ラウンドで決着がつかなければ集計します。
 - **A computer player.** `sensibleTenkaMove` trades when it can, piles armies
   on a border, attacks only with the odds and fortifies to the front.
+  **コンピューターと対戦できます。** `sensibleTenkaMove` は交換できるカードを交換し、国境に部隊を集め、有利なときだけ攻撃し、前線に部隊を移動します。
 - **Every move listed.** `tenkaMoves(game)` is what the player to move may do.
+  **可能な手を一覧で取得できます。** `tenkaMoves(game)` は手番のプレイヤーが今できる手を返します。
 - **A map of the real world.** Forty-two territories in six continents,
   drawn from Natural Earth, joined as the classic board joins them: the same
   eighty-three pairs, by land and by sea, and the same continent bonuses. The
   crossing from Alaska to Kamchatka is drawn off both edges.
+  **実際の世界地図で遊べます。** Natural Earth のデータを基に、6大陸に42の領土を描いています。従来の盤面と同じ83組の領土が陸路や海路でつながり、大陸のボーナスも同じです。アラスカとカムチャツカを結ぶ海路は地図の左右の端に向けて描いています。
 - **A table to play on.** The whole world or one continent at a tap, sea
   routes dashed, the dice of the last throw, the players and their cards, and
   the record of the game. Against the computer, or passed round one device.
+  **テーブルで遊べます。** タップで世界全体と大陸ごとの表示を切り替えられます。点線の海上ルート、直前のダイスの目、プレイヤーとカード、ゲームの記録を表示します。コンピューターと対戦することも、端末を回して交代で遊ぶこともできます。
 - **Dice and cards from the family.** Korokoro's dice tumble onto the faces the
   game threw, and Toranpu draws each card with its territory's own outline,
   name and army, and the deck face down in Tenka's own back: see
-  [below](#dice-and-cards-from-korokoro-and-toranpu).
+  [below](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード).
+  **関連パッケージのダイスとカードを使えます。** Korokoro のダイスは転がって、ゲームで決まった目で止まります。Toranpu はカードに領土の輪郭と名前、部隊を描き、山札を Tenka 独自の裏面で伏せて表示します。[下記](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード)をご覧ください。
 - **A tag.** `<tenka-table>` is the whole table in one element, with no
   framework.
+  **タグ一つで使えます。** `<tenka-table>` 一つでテーブル全体を使えます。フレームワークは必要ありません。
 - **One game a day.** `tenkaDailySeed(new Date())` is the same seed for
   everybody, worldwide.
+  **日替わりで遊べます。** `tenkaDailySeed(new Date())` は世界中で同じシードを返します。
 - **Played from a keyboard.** Arrow keys between territories, Enter or Space to
-  tap; see [Accessibility](#accessibility).
+  tap; see [Accessibility](#accessibility--アクセシビリティ).
+  **キーボードで遊べます。** 矢印キーで領土を選び、Enter キーかスペースキーでタップします。[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
 - **Export and import.** JSON that reads back in, plain text, and CSV.
+  **書き出しと読み込み。** 再読み込みできる JSON のほか、プレーンテキストと CSV で書き出せます。
 - **English, Japanese and French**, and any other language by a table of your own.
+  **英語、日本語、フランス語**に対応し、文字列の表を用意すればほかの言語も使えます。
 - **Themeable.** Every colour is a CSS variable, light and dark.
+  **配色を変えられます。** ライト表示とダーク表示の色は、すべて CSS 変数です。
 
-### What's in it
+### What's in it / 画面で見る機能
 
 Each picture is the table the package draws (`mountTenka`), taken from [the demo](https://johnmorrisdotca.github.io/tenka/) with `pnpm screenshots:readme`, in light and dark. The game is a seed (`?seed=7`) and the computers move at once, so the same pictures come again.
+
+各画像は、パッケージが描画するテーブル（`mountTenka`）を[デモ](https://johnmorrisdotca.github.io/tenka/)から `pnpm screenshots:readme` で撮ったものです。ライト表示とダーク表示があります。シード（`?seed=7`）でゲームが決まり、コンピューターがすぐに手を進めるので、同じ画像を撮り直せます。
 
 <table>
 <tr>
@@ -147,6 +183,7 @@ Each picture is the table the package draws (`mountTenka`), taken from [the demo
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/world-desk-light.webp" alt="The world map in three players' colours, red, blue and yellow, with a count of armies in a circle on each territory and one outlined as the start of an attack." width="400">
 </picture>
 <br><em><strong>The world</strong>: forty-two territories, the classic board's graph, drawn from public-domain data.</em>
+<br><em><strong>世界地図</strong>。パブリックドメインのデータから、従来の盤面と同じつながりを持つ42の領土を描いています。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -154,6 +191,7 @@ Each picture is the table the package draws (`mountTenka`), taken from [the demo
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/europe-desk-light.webp" alt="The map of Europe, from Scotland to Turkey, its territories in the players' colours with armies on each and dashed lines for the sea routes." width="400">
 </picture>
 <br><em><strong>Europe</strong>: a second map of forty-nine territories, played by the same rules.</em>
+<br><em><strong>ヨーロッパ</strong>。49の領土があるもう一つの地図で、同じルールで遊べます。</em>
 </td>
 </tr>
 <tr>
@@ -163,6 +201,7 @@ Each picture is the table the package draws (`mountTenka`), taken from [the demo
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/asia-desk-light.webp" alt="The continent of Asia close up, its territories in the players' colours with armies on each." width="400">
 </picture>
 <br><em><strong>A continent view</strong>: each continent can be looked at close up.</em>
+<br><em><strong>大陸表示</strong>。大陸ごとに拡大して見られます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -170,6 +209,7 @@ Each picture is the table the package draws (`mountTenka`), taken from [the demo
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/record-desk-light.webp" alt="The record of the game, opened: a list of what each player has done, such as armies placed and attacks made, with their results." width="400">
 </picture>
 <br><em><strong>The record</strong>: every move of the game, written.</em>
+<br><em><strong>ゲームの記録</strong>。ゲーム中のすべての手を文章で表示します。</em>
 </td>
 </tr>
 <tr>
@@ -179,6 +219,7 @@ Each picture is the table the package draws (`mountTenka`), taken from [the demo
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/players-desk-light.webp" alt="The players beside the map: a coloured marble, a name, and lands and armies for each of three players, the one to move marked." width="400">
 </picture>
 <br><em><strong>The players</strong>: lands and armies, the one to move marked.</em>
+<br><em><strong>プレイヤー</strong>。領土と部隊の数を表示し、手番のプレイヤーに印を付けます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -186,13 +227,14 @@ Each picture is the table the package draws (`mountTenka`), taken from [the demo
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/dressed-with-dice-and-cards-desk-light.webp" alt="The table dressed in Korokoro's dice and Toranpu's cards: an attack thrown as three red dice against one cream die, a card in hand and the deck face down in green." width="400">
 </picture>
 <br><em><strong>Dressed</strong>: with Korokoro's dice and Toranpu's cards, if installed.</em>
+<br><em><strong>装飾付き</strong>。Korokoro と Toranpu をインストールすると、それぞれのダイスとカードを使えます。</em>
 </td>
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別名でインストール
 
 ```sh
 npm install strategy-game@npm:@johnmorrisdotca/tenka
@@ -203,7 +245,7 @@ import { startTenka } from "strategy-game";
 console.log(startTenka(10,["Seat 1","Seat 2"],42)?.phase);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/tenka
@@ -219,6 +261,8 @@ yarn add @johnmorrisdotca/tenka
 
 A page with no bundler loads the table as a tag from a CDN, naming the major version so that a release that changes what you use is one you choose:
 
+バンドラーを使わないページでは、テーブルをタグとして CDN から読み込めます。メジャーバージョンを指定しておくと、使っている機能が変わるリリースに切り替える時期を自分で選べます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tenka@2/dist/element-define.js"></script>
 ```
@@ -229,32 +273,15 @@ table** you mount into any element; **the same table as a tag**,
 `<tenka-table>`, for a page with no script of its own; and **React
 components** for the map and the table.
 
-### 1. The API alone
+Tenka には、それぞれ単独で使える五つの機能があります。ゲームを値として扱う純粋関数の**ルール**、SVG パスで表す**地図の輪郭**、任意の要素に置ける**テーブル**、ページ独自のスクリプトなしで同じテーブルを使える**タグ** `<tenka-table>`、そして地図とテーブルのための **React コンポーネント**です。
 
-```ts
-import { playTenka, startTenka, tenkaMoves, TENKA_TERRITORIES } from "@johnmorrisdotca/tenka";
+### 1. The API alone / 1. API だけを使う
 
-const game = startTenka(10, ["Ann", "Ben", "Cho"], 2026)!;
-game.toPlay; // → 1
-game.phase; // → "reinforce"
-game.reserve; // → 4
-tenkaMoves(game).length; // → 28
+See [The API alone](docs/guides/table-reference.md#1-the-api-alone--1-api-だけを使う) for a rules-only example.
 
-TENKA_TERRITORIES[1]!.name; // → "Northwest Territory"
-game.owners[1]; // → 1
-const next = playTenka(game, { kind: "place", territory: 1, armies: 4 })!;
-next.armies[1]; // → 7
-next.phase; // → "attack"
-game.armies[1]; // → 3
+ルールだけを使う例は、[API だけを使う](docs/guides/table-reference.md#1-the-api-alone--1-api-だけを使う)をご覧ください。
 
-playTenka(next, { kind: "attack", from: 0, to: 1, dice: 3 }); // → null
-```
-
-Seat 1, Ben, drew the first turn. The game given is never changed: `next` is a
-new game, and `game` still has three armies on Northwest Territory. A move the
-rules refuse is `null`: Alaska is not Ben's to attack from.
-
-### 2. The table, in plain HTML
+### 2. The table, in plain HTML / 2. 素の HTML でテーブルを使う
 
 ```html
 <div id="table"></div>
@@ -273,11 +300,15 @@ rules refuse is `null`: Alaska is not Ben's to attack from.
 Without a bundler, import from the files as they are published:
 `./node_modules/@johnmorrisdotca/tenka/dist/ui.js`, or a copy of `dist/`.
 
+バンドラーを使わない場合は、配布されているファイル `./node_modules/@johnmorrisdotca/tenka/dist/ui.js` を直接インポートするか、`dist/` をコピーして使えます。
+
 [Build an embed](https://johnmorrisdotca.github.io/tenka/builder.html) with a live
 preview and code for a custom element, iframe or framework. See the
 [embed guide](docs/embeds.md) for reflected settings, daily seeds and frame events.
 
-### 3. As a tag
+[埋め込みを作成](https://johnmorrisdotca.github.io/tenka/builder.html)すると、確認用のプレビューと、カスタム要素、iframe、フレームワーク向けのコードが得られます。設定の反映、日替わりのシード、フレームのイベントについては[埋め込みガイド](docs/embeds.md)をご覧ください。
+
+### 3. As a tag / 3. タグとして使う
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tenka@2/dist/element-define.js"></script>
@@ -289,8 +320,10 @@ preview and code for a custom element, iframe or framework. See the
 The first is a game against two computers, dealt from a seed; the second is
 three people taking turns on one device, on the map of Europe. A table in a
 tag needs no framework and no bundler, and a page with a framework can use it
-the same way. Every attribute is listed under [The element](#the-element); the
+the same way. Every attribute is listed under [The element](docs/API.md#the-element); the
 table fires `tenka-change` after each move.
+
+一つ目はシードで初期配置が決まる、コンピューター2人との対戦です。二つ目はヨーロッパの地図で、3人が1台の端末を交代で使って遊びます。タグにはフレームワークもバンドラーも必要なく、フレームワークを使うページでも同じ方法で使えます。属性の一覧は[要素の説明](docs/API.md#the-element)にあります。一手進むたびに `tenka-change` が発生します。
 
 ### 4. React
 
@@ -313,7 +346,9 @@ export function App() {
 `<div>`. It mounts in the browser after the first render, so server rendering
 draws an empty box and nothing needs a provider. In Next.js, use it from a
 client component (`"use client"`). `TenkaMap` is the map alone, for a table of
-your own: see [The React components](#the-react-components).
+your own: see [The React components](docs/guides/table-reference.md#the-react-components--react-コンポーネント).
+
+`TenkaTable` はテーブルのオプションと `<div>` の属性を props として受け取ります。初回レンダリング後にブラウザーでテーブルを配置するので、サーバー側では空の要素が描画され、プロバイダーは必要ありません。Next.js ではクライアントコンポーネント（`"use client"`）から使います。自作のテーブルで地図だけを使う場合は、[React コンポーネント](docs/guides/table-reference.md#the-react-components--react-コンポーネント)の `TenkaMap` をご覧ください。
 
 ### 5. Vue
 
@@ -389,41 +424,19 @@ packed tarball in a project of its own, and played by a tap on the map in
 Chromium and WebKit, by `scripts/check-frameworks.mjs`, before a release names
 it.
 
-### What a developer gets
+リリースで対応を案内する前に、`scripts/check-frameworks.mjs` は六つの例をこのページからそのまま取り出し、配布用の tarball からそれぞれ別のプロジェクトでビルドし、Chromium と WebKit で地図をタップして遊べることを確かめます。
 
-- **Typed results.** TypeScript types for everything, with a doc comment on
-  every export, which a test holds.
-- **A game you can keep.** `tenkaToJSON` and `tenkaFromJSON`, plain text and
-  CSV; what is read back is played through the rules again, never trusted.
-- **No dependencies**, ES modules, a `default` export condition so that
-  `require()` loads it too (Node 22 and later), and a `sideEffects` list that
-  names only the file that defines the tag, so a bundler drops what you do not
-  import.
-- **Optional peers, for one entry only.** `@johnmorrisdotca/korokoro` and
-  `@johnmorrisdotca/toranpu` are optional peer dependencies of
-  `@johnmorrisdotca/tenka/dressing` and of nothing else. The rules, the map,
-  saving, the computer player and the plain table never import them.
-- **Sizes.** The rules, the computer player and keeping a game are about 17 kB
-  minified (6 kB gzipped) once a bundler has shaken the rest out; the whole
-  main entry, with both languages and the exports, is 37 kB (12 kB). The
-  table is 120 kB (39 kB), of which the map's outlines are 69 kB (21 kB). The
-  outlines are their own entry, `/shapes`, so code that only plays the rules
-  never carries them. Dressing the table in Korokoro's dice and Toranpu's cards
-  adds about 190 kB (70 kB gzipped), nearly all of it Korokoro, to a page that
-  asks for it; Tenka's own part of that is under 10 kB.
-- **Where it runs.** Current Chrome, Edge, Firefox and Safari, on a desk or a
-  phone. The rules have no DOM in them and run in Node 22 and later, Deno,
-  Bun and web workers.
-
-The cookbook, with the output of each example, is under [Examples](#examples).
-
-## Examples
+## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The rules need no page, no network and no clock: a game is a seed and its moves.
 
-### A page with nothing else
+実行できる TypeScript と JavaScript のコードはすべて、ビルド済みのパッケージに対して型を確認し、`pnpm test:readme` で実行しています。`// →` の後ろが実行結果です。ルールはページ、ネットワーク、時計を必要とせず、ゲームはシードと手で表せます。
+
+### A page with nothing else / 最小構成のページ
 
 Save this as a file and open it: one script and one tag, and a game of three at a table, against the computer. The seed deals the same game to everybody who opens the address:
+
+ファイルに保存して開くと、スクリプト一つとタグ一つで、コンピューターを相手に3人のテーブルで遊べます。同じアドレスを開いた人は、シードで決まる同じ初期配置で始められます。
 
 ```html
 <!doctype html>
@@ -434,9 +447,11 @@ Save this as a file and open it: one script and one tag, and a game of three at 
 <tenka-table seed="2026" rounds="10"></tenka-table>
 ```
 
-### Play a whole game, by the computer
+### Play a whole game, by the computer / コンピューターだけで最後まで遊ぶ
 
 `sensibleTenkaMove(game, random)` is the computer player's move; give it a seeded random and a whole match is repeatable. Here three computer players play ten rounds to the end:
+
+`sensibleTenkaMove(game, random)` はコンピューターの手を返します。シード付き乱数を渡せば、対戦全体を再現できます。ここではコンピューター3人が10ラウンドを最後まで遊びます。
 
 ```ts
 import { playTenka, sensibleTenkaMove, startTenka, tenkaOver } from "@johnmorrisdotca/tenka";
@@ -454,24 +469,11 @@ game.phase; // → "over"
 game.winners; // → [1]
 ```
 
-### What may be played now
-
-`tenkaMoves(game)` lists every move the player to move may make; `playTenka` returns the next game, or `null` when the rules refuse a move, and leaves the game it was given alone:
-
-```ts
-import { continentsHeld, playTenka, reinforcementFor, startTenka, tenkaMoves, territoriesHeld } from "@johnmorrisdotca/tenka";
-
-const game = startTenka(10, ["Ann", "Ben", "Cho"], 2026)!;
-tenkaMoves(game).length; // → 28
-territoriesHeld(game.owners, 0); // → 14
-reinforcementFor(game.owners, 0); // → 4
-continentsHeld(game.owners, 0); // → []
-playTenka(game, { kind: "place", territory: 0, armies: 99 }); // → null
-```
-
-### A whole game is its seed and its moves
+### A whole game is its seed and its moves / シードと手でゲームを再現
 
 A game is kept as its settings and its moves, which replay exactly, on any machine, and nobody can reload to roll again. `encodeTenka` writes one line; `decodeTenka` replays it, and reads `null` for anything that is not a game these rules can play:
+
+ゲームは設定と手を保存するので、どの端末でもそのまま再現でき、読み込み直してもダイスを振り直せません。`encodeTenka` は1行に書き出し、`decodeTenka` はその内容を再現します。このルールで遊べないデータには `null` を返します。
 
 ```ts
 import { decodeTenka, encodeTenka, playTenka, startTenka } from "@johnmorrisdotca/tenka";
@@ -482,9 +484,11 @@ decodeTenka(kept)?.armies[1]; // → 7
 decodeTenka("not a game"); // → null
 ```
 
-### Write a game as text, JSON or CSV
+### Write a game as text, JSON or CSV / テキスト・JSON・CSVで書き出す
 
 The record of a game is a list of sentences in the table's language; the JSON is the settings and the moves; the CSV is a row to a move, for a spreadsheet:
+
+ゲームの記録はテーブルで選んだ言語の文章を並べたものです。JSON には設定と手が入り、CSV では表計算ソフト向けに一手を1行で表します。
 
 ```ts
 import { playTenka, startTenka, tenkaToCSV, tenkaToJSON, tenkaToText } from "@johnmorrisdotca/tenka";
@@ -495,9 +499,11 @@ JSON.parse(tenkaToJSON(game)).seed; // → 2026
 tenkaToCSV(game).split("\r\n")[0]; // → "move,round,seat,player,kind,from,to,armies,dice,attack,defend,attackerLost,defenderLost,throws,took,cards,out,winners"
 ```
 
-### The day's game
+### The day's game / 日替わりゲーム
 
 `tenkaDailySeed(date)` is the date as a number, so everybody who plays today deals the same game, worldwide; the same number as Tane's `dailySeed`:
+
+`tenkaDailySeed(date)` は日付を数値にします。その日に遊ぶ人は世界中で同じ初期配置になります。数値は Tane の `dailySeed` と同じです。
 
 ```ts
 import { startTenka, tenkaDailySeed, tenkaDay } from "@johnmorrisdotca/tenka";
@@ -508,9 +514,11 @@ tenkaDailySeed(at); // → 20261006
 startTenka(10, ["Ann", "Ben"], tenkaDailySeed(at))?.seed; // → 20261006
 ```
 
-### The second map
+### The second map / もう一つの地図
 
 Europe is played by the same rules on forty-nine territories in eleven regions. Name the map when a game starts, and every rule reads it:
+
+ヨーロッパでは11の地域にある49の領土を使い、同じルールで遊びます。ゲームを始めるときに地図を指定すると、すべてのルールがその地図を参照します。
 
 ```ts
 import { startTenka, tenkaMapOf } from "@johnmorrisdotca/tenka";
@@ -521,610 +529,118 @@ tenkaMapOf(game).territories.length; // → 49
 tenkaMapOf(game).continents.length; // → 11
 ```
 
-### Press a territory
-
-`tapTerritory` says what a press on a territory means now and what to light up, so a board of your own can be played by touch without knowing a rule:
-
-```ts
-import { NO_CHOICE, marksFor, playTenka, startTenka, tapTerritory } from "@johnmorrisdotca/tenka";
-
-const attacking = playTenka(startTenka(10, ["Ann", "Ben", "Cho"], 2026)!, { kind: "place", territory: 1, armies: 4 })!;
-const tapped = tapTerritory(attacking, NO_CHOICE, 1);
-tapped.choice.from; // → 1
-marksFor(attacking, tapped.choice).reach; // → [0, 3, 4, 2]
-```
-
-### Mount the table with options
-
-`mountTenka` plays a whole game against the computer in one element, keeps it in the page, and lets a host name the players and the length:
-
-```ts no-run
-import { mountTenka } from "@johnmorrisdotca/tenka/ui";
-
-const table = mountTenka(document.getElementById("table")!, {
-  players: ["You", "Kaze", "Yama"],
-  rounds: 20,
-  seed: 2026,
-  onChange: (game) => console.log(game.round, game.phase),
-});
-table.destroy();
-```
-
-### Dice and cards of their own
-
-If Korokoro and Toranpu are installed, the table can draw its dice and cards with theirs (see [Dice and cards from Korokoro and Toranpu](#dice-and-cards-from-korokoro-and-toranpu)); the game plays the same either way:
-
-```ts no-run
-import { mountTenka } from "@johnmorrisdotca/tenka/ui";
-import { tenkaDressing } from "@johnmorrisdotca/tenka/dressing";
-
-mountTenka(document.getElementById("table")!, { dressing: tenkaDressing({ sound: true }) });
-```
-
-### A look of your own
-
-Every colour of the table is a CSS variable (the table is under [Theming](#theming)):
-
-```css
-tenka-table .tk-root { --tk-sea: #a9c7d3; --tk-ink: #14201c; }
-```
-
-## The rules it plays
-
-A turn has three parts. **Reinforce**: take one army for every three
-territories you hold, never fewer than three, plus the bonus of every
-continent you hold whole, and place them on your territories. **Attack**, as
-often as you like: from a territory of yours with two armies or more, on a
-neighbour somebody else holds. The attacker throws up to three dice (one
-fewer than the armies there), the defender up to two; the highest of each
-side are compared, then the next highest; the higher die wins its pair and a
-tie goes to the defender; each lost pair is one army. Take a territory and you
-move in at least as many armies as the dice you threw. **Fortify**: one move
-of armies between two of your territories joined through your own land, or
-none.
-
-A turn that took a territory ends with a card. Three cards that make a set
-(three of a kind, one of each kind, or any two with a wild card) are traded
-for armies while reinforcing, and the sets rise in value as the game goes on.
-With five cards or more you must trade. Take a player's last territory and
-they are out, and their cards are yours.
-
-The game ends when one player holds the world, or at the end of its last
-round, when the player holding the most territories wins, the most armies
-breaking a tie, and a tie on both shared.
-
-| Rule | Value | Constant |
-| --- | --- | --- |
-| Players | 2 to 6 | `TENKA_FEWEST_PLAYERS`, `TENKA_MOST_PLAYERS` |
-| Starting armies, for 2, 3, 4, 5 and 6 players | 40, 35, 30, 25, 20 | `TENKA_STARTING_ARMIES` |
-| Armies a turn brings | 1 for every 3 territories, 3 at least | `TENKA_TERRITORIES_PER_ARMY`, `TENKA_LEAST_REINFORCEMENT` |
-| Dice | up to 3 attacking, up to 2 defending | `TENKA_ATTACK_DICE`, `TENKA_DEFEND_DICE` |
-| Cards | 42, one for each territory, and 2 wild | `TENKA_DECK`, `TENKA_WILD_CARDS` |
-| What a set is worth | 4, 6, 8, 10, 12, 15, then 5 more each time | `TENKA_TRADE_VALUES`, `TENKA_TRADE_STEP` |
-| A card of the set showing a territory you hold | 2 more armies, placed there | `TENKA_TERRITORY_CARD_BONUS` |
-| You must trade with | 5 cards or more | `TENKA_MUST_TRADE_AT` |
-| Lengths of game, in rounds | 10, 20, 60 | `TENKA_LENGTHS`: `TENKA_SHORT_ROUNDS`, `TENKA_MEDIUM_ROUNDS`, `TENKA_WORLD_ROUNDS` |
-
-### The continents
-
-| Continent | Territories | Ways in | Armies for holding it | Key |
-| --- | --- | --- | --- | --- |
-| North America | 9 | 3 | 5 | `northAmerica` |
-| South America | 4 | 2 | 2 | `southAmerica` |
-| Europe | 7 | 4 | 5 | `europe` |
-| Africa | 6 | 3 | 3 | `africa` |
-| Asia | 12 | 5 | 7 | `asia` |
-| Australia | 4 | 1 | 2 | `australia` |
-
-```ts
-import { TENKA_CONTINENTS, areNeighbours, tenkaNeighbours, TENKA_TERRITORIES } from "@johnmorrisdotca/tenka";
-
-TENKA_CONTINENTS.map((continent) => continent.bonus); // → [5, 2, 5, 3, 7, 2]
-TENKA_CONTINENTS.map((continent) => continent.territories.length); // → [9, 4, 7, 6, 12, 4]
-TENKA_TERRITORIES.length; // → 42
-tenkaNeighbours(0); // → [1, 3, 29]
-TENKA_TERRITORIES[29]!.name; // → "Kamchatka"
-areNeighbours(0, 29); // → true
-```
-
-Alaska's neighbours are the Northwest Territory and Alberta by land and
-Kamchatka by sea: the world wraps round.
-
-### Europe
-
-A second map, played by the same rules: forty-nine territories in eleven
-regions, from Scotland to Turkey and from Norway to Morocco. It is the board
-of the classic game of Europe as a graph, exactly: the same named areas
-(Scotland, Normandy, Lombardy, the Kingdom of Sicily, the Republic of
-Novgorod, Rusland, Galicia and the rest), the same eighty-two borders on land,
-and the same nineteen routes across the water. Start a game on it with
-`startTenka(rounds, players, seed, placing, "europe")`; the game says
-`map: "europe"`, and every rule reads that map.
-
-The list of what touches what is `scripts/europe-edges.mjs`, written out by
-hand; `pnpm map europe` draws the territories from real geography so that
-they have exactly those borders, and refuses to write if they do not, and
-`tenkaEurope.test.ts` holds the finished map to the list again, written out a
-second time there by name.
-
-The regions are Tenka's own, since that board has none; each is worth what its
-size and the ways into it say:
-
-| Region | Territories | Ways in | Armies for holding it | Key |
-| --- | --- | --- | --- | --- |
-| Britain and Ireland | 4 | 4 | 2 | `britishIsles` |
-| The Nordic Countries | 4 | 8 | 3 | `scandinavia` |
-| Iberia | 6 | 5 | 3 | `iberia` |
-| The Maghreb | 3 | 4 | 2 | `maghreb` |
-| France | 4 | 8 | 3 | `france` |
-| Germany and the Low Countries | 5 | 7 | 4 | `germany` |
-| Central Europe | 4 | 10 | 3 | `centralEurope` |
-| Italy | 4 | 5 | 2 | `italy` |
-| The Balkans and Turkey | 5 | 5 | 3 | `balkans` |
-| Poland and the Baltic | 5 | 10 | 4 | `baltic` |
-| Eastern Europe | 5 | 7 | 4 | `easternEurope` |
-
-```ts
-import { TENKA_MAPS, startTenka, tenkaMapOf } from "@johnmorrisdotca/tenka";
-
-TENKA_MAPS.europe.territories.length; // → 49
-const game = startTenka(10, ["Ann", "Ben", "Cho"], 2026, "auto", "europe")!;
-game.map; // → "europe"
-tenkaMapOf(game).continents.length; // → 11
-```
-
-The territories are historical areas, not modern countries: Denmark runs on
-down the German coast to Poland's border, Venice is the Adriatic's far shore,
-and Rusland is the Ukraine. Each is made of the provinces of its place, drawn
-from Natural Earth. A game saved before the maps were the board's (version 1 of
-the kept text, format 1 of the JSON) is refused on either map, because its moves
-mean other territories now.
-
-### What a game is
-
-A `TenkaGame` holds everything, as plain data:
-
-| Field | What it is |
-| --- | --- |
-| `seed`, `players`, `rounds`, `placing` | The table: all that is ever kept, with `moves` |
-| `moves` | Every move made, in order: the game's whole record |
-| `round`, `toPlay`, `phase`, `first` | Where the game is: the round from 1, the seat to move, the part of the turn, who plays first each round |
-| `owners`, `armies` | For each territory, who holds it (a seat, or `TENKA_NEUTRAL`) and with how many armies |
-| `hands`, `deck`, `discards`, `trades` | The cards in each seat's hand, those still to draw and those traded in, and how many sets have been traded |
-| `reserve`, `setUpLeft` | Armies waiting to be placed this turn, and starting armies still to place by hand |
-| `occupying`, `shifting` | The territory just taken and the least that must move in; the two territories of a fortifying move waiting for a number |
-| `lastRoll`, `lastTrade`, `lastDraw`, `lastOut` | What just happened, for a table to show |
-| `conquered`, `out`, `winners` | Whether this turn has taken a territory, who is out, and on a finished game who won |
-| `rng` | The random's state after everything drawn so far |
-
-A territory is a number, its place in `TENKA_TERRITORIES` (0 to 41). A card is
-a number too: 0 to 41 the card of that territory, 42 and 43 the wild cards. A
-seat is 0 for the first name given.
-
-### Moves
-
-| Move | When |
-| --- | --- |
-| `{ kind: "place", territory, armies }` | Reinforcing: one army, or all still waiting. Setting up by hand: one army |
-| `{ kind: "trade", cards }` | Reinforcing: three cards that make a set (`setsIn(hand)`) |
-| `{ kind: "attack", from, to, dice }` | Attacking: one throw, of one to three dice |
-| `{ kind: "blitz", from, to }` | Attacking: throw every die allowed until it is decided |
-| `{ kind: "occupy", armies }` | After taking a territory: how many move in |
-| `{ kind: "endAttack" }` | Stop attacking and fortify |
-| `{ kind: "fortify", from, to }` then `{ kind: "shift", armies }` | One move between joined territories, which ends the turn |
-| `{ kind: "endTurn" }` | Fortifying: end the turn without moving |
-
-```ts
-import { battleLosses, cardKind, setsIn, tradeValue } from "@johnmorrisdotca/tenka";
-
-battleLosses([6, 3, 2], [5, 3]); // → { attackerLost: 1, defenderLost: 1 }
-[cardKind(0), cardKind(1), cardKind(2), cardKind(43)]; // → ["land", "sea", "air", "wild"]
-setsIn([0, 1, 2, 43]).length; // → 4
-[tradeValue(0), tradeValue(5), tradeValue(6)]; // → [4, 15, 20]
-```
-
-## Taps on a map
-
-`tapTerritory(game, choice, territory)` says what a press on a territory means
-now, and returns the next choice and the move to make, if the press is one.
-`marksFor(game, choice)` says what to light up. That is all a board needs to
-be played by touch, and it is what the table itself uses.
-
-```ts
-import { NO_CHOICE, marksFor, playTenka, startTenka, tapTerritory } from "@johnmorrisdotca/tenka";
-
-const start = startTenka(10, ["Ann", "Ben", "Cho"], 2026)!;
-const attacking = playTenka(start, { kind: "place", territory: 1, armies: 4 })!;
-
-const tapped = tapTerritory(attacking, NO_CHOICE, 1);
-tapped.move; // → null
-tapped.choice.from; // → 1
-marksFor(attacking, tapped.choice); // → { chosen: 1, reach: [0, 3, 4, 2], target: null }
-```
-
-Ben taps the Northwest Territory to attack from: no move yet, and the four neighbours
-he could attack light up.
-
-## Keeping a game, export and import
-
-A game is kept as its table and its moves, never the world: the moves make
-the world again, dice and all, from the seed.
-
-```ts
-import { playTenka, startTenka, tenkaFromJSON, tenkaToCSV, tenkaToJSON, tenkaToText, TENKA_STRINGS } from "@johnmorrisdotca/tenka";
-
-const dealt = startTenka(10, ["Ann", "Ben", "Cho"], 2026)!;
-const game = playTenka(dealt, { kind: "place", territory: 1, armies: 4 })!;
-
-const text = tenkaToJSON(game);
-JSON.parse(text).moves; // → [["p", 1, 4]]
-tenkaFromJSON(text)!.armies[1]; // → 7
-tenkaFromJSON(text.replace('["p",1,4]', '["p",0,4]')); // → null
-tenkaFromJSON("not a game"); // → null
-
-tenkaToText(game); // → "Tenka: Ann, Ben, Cho; 10 rounds; seed 2026\nRound 1\nBen places 4 on Northwest Territory.\n"
-tenkaToText(game, TENKA_STRINGS.ja).split("\n")[2]; // → "Benがノースウェスト準州に4部隊を置く。"
-tenkaToCSV(game).split("\r\n")[1]; // → "1,1,2,Ben,place,,northwestTerritory,4,,,,,,,,,,"
-```
-
-The JSON, as `tenkaToJSON` writes it:
-
-```json
-{
-  "format": 2,
-  "game": "tenka",
-  "generator": "tenka 2.5.0",
-  "seed": 2026,
-  "players": [
-    "Ann",
-    "Ben",
-    "Cho"
-  ],
-  "rounds": 10,
-  "placing": "auto",
-  "moves": [
-    ["p",1,4]
-  ],
-  "state": {"round":1,"phase":"attack","toPlay":1,"winners":[]}
-}
-```
-
-- **The JSON reads back in, and nothing in it is trusted.** `tenkaFromJSON`
-  deals the game again from the seed and plays every move through the rules.
-  A move that could not have been made, a later `format`, another game's
-  file or anything that is not JSON is `null`. `state` is there for people
-  and for listings, and is never read: the moves say where the game stands.
-- **`format`** is `TENKA_EXPORT_FORMAT`, and goes up only when a reader of
-  the old shape would be wrong about the new one.
-- **A move is a short list**, its kind's letter first. `writeTenkaMove` and
-  `readTenkaMove` turn one move into its list and back, for sending a move to
-  the other devices at a table.
-
-  | List | Move |
-  | --- | --- |
-  | `["p", territory, armies]` | place |
-  | `["x", card, card, card]` | trade three cards |
-  | `["a", from, to, dice]` | attack, one throw |
-  | `["b", from, to]` | attack until it is decided |
-  | `["o", armies]` | move in |
-  | `["e"]` | stop attacking |
-  | `["f", from, to]` | fortify from, to |
-  | `["s", armies]` | how many move |
-  | `["t"]` | end the turn |
-
-- **The text** is a line to a move under a line for each round, in English or
-  in any table of strings. `tenkaRecord(game)` is the same record as data: each
-  move with its dice, its trade, who it knocked out and how the game ended.
-- **The CSV** is a row to a move: `move`, `round`, `seat`, `player`, `kind`,
-  `from`, `to`, `armies`, `dice`, `attack`, `defend`, `attackerLost`,
-  `defenderLost`, `throws`, `took`, `cards`, `out`, `winners`
-  (`TENKA_CSV_COLUMNS`). Territories are written by key, seats from 1. Lines
-  end CRLF, as RFC 4180 has them, and a player's name that a spreadsheet would
-  run as a formula is given a leading apostrophe.
-- **For a browser's storage**, `encodeTenka(game)` is the same table and
-  moves on one line, and `decodeTenka(text)` reads it back or returns `null`.
-  `tenkaFromJSON` reads both.
-- **In the table** it is *Record of the game*, under the players: the text as
-  the game goes, and buttons to save as JSON, text or CSV and to load a saved
-  game back.
-
-## The map
+## The map / 地図
 
 The full reference and examples are in the linked guide. See [The map](./docs/the-map.md).
 
-## Dice and cards from Korokoro and Toranpu
+詳しい資料と使用例は、[地図のガイド](./docs/the-map.md)をご覧ください。
 
-The table draws its own dice and cards, plainly, with nothing to install. If
-[Korokoro](https://github.com/johnmorrisdotca/korokoro) and
-[Toranpu](https://github.com/johnmorrisdotca/toranpu) are installed it can
-draw them with theirs: Korokoro's dice, with pips, tumbling onto the faces the
-game threw (and, if you ask, the sound of real dice), and Toranpu's cards,
-each showing its own territory's outline from the map, its name, and the
-symbol of its army (a castle for land, a ship for sea, a plane for air), with
-the deck beside the hand face down in Tenka's own green back with the
-character 天. The two wild cards show all three symbols.
+## Dice and cards from Korokoro and Toranpu / Korokoro のダイスと Toranpu のカード
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/dressed-with-dice-and-cards-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/tenka/main/docs/images/dressed-with-dice-and-cards-desk-light.webp" alt="The table dressed in Korokoro and Toranpu: an attack from Venezuela thrown as three red dice against one cream die, and beside the players a hand of one card, Siberia, with its outline, its name and a castle for land, next to the deck face down in a green back with the character 天 and the number left in it." width="720">
 </picture>
 <br><em>The table dressed in Korokoro's dice and Toranpu's cards.</em>
+<br><em>Korokoro のダイスと Toranpu のカードで装飾したテーブルです。</em>
 
-```sh
-npm install @johnmorrisdotca/tenka @johnmorrisdotca/korokoro @johnmorrisdotca/toranpu
-```
+See [Dice and cards from Korokoro and Toranpu](docs/guides/table-reference.md#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード) for setup and options.
 
-```js no-run
-import { mountTenka } from "@johnmorrisdotca/tenka/ui";
-import { tenkaDressing } from "@johnmorrisdotca/tenka/dressing";
+設定方法とオプションは、[Korokoro のダイスと Toranpu のカード](docs/guides/table-reference.md#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード)をご覧ください。
 
-mountTenka(document.getElementById("table"), { dressing: tenkaDressing() });
-```
+## Guides / ガイド
 
-```jsx no-check
-<TenkaTable dressing={tenkaDressing()} />
-```
-
-```html
-<tenka-table id="tag"></tenka-table>
-<script type="module">
-  import { tenkaDressing } from "@johnmorrisdotca/tenka/dressing";
-  document.getElementById("tag").dressing = tenkaDressing();
-</script>
-```
-
-| Option of `tenkaDressing` | What it does |
+| Guide / ガイド | What it covers / 内容 |
 | --- | --- |
-| `sound` | `true` for the sound of dice with each throw. Off unless asked |
-| `tumbleMs` | How long the dice tumble, in milliseconds: `600` unless said. `0` lands them at once. A device that asks for reduced motion lands them at once whatever this says |
-| `back` | The deck's back, Toranpu's `CardBackOptions` laid over Tenka's own (`TENKA_BACK`): a `colour`, an `ink`, a `mark`, your own `art`, `image` or `logo` |
+| [Getting started / はじめに](docs/guides/getting-started.md) | Install Tenka, start a seeded game and play the first move.<br>Tenka をインストールし、シードを指定してゲームを始め、最初の手を進めます。 |
+| [Rules, maps and moves / ルール・地図・手](docs/guides/rules-and-maps.md) | Turn rules, maps, game state and map taps.<br>手番のルール、地図、ゲームの状態、地図のタップを説明します。 |
+| [Game files and export / ゲームの保存と書き出し](docs/guides/game-files.md) | Save and replay a game, and read the JSON, text and CSV formats.<br>ゲームの保存と再現、JSON・テキスト・CSVの形式について説明します。 |
+| [Project integration and appearance / プロジェクトへの組み込みと見た目](docs/guides/table-reference.md) | Framework and API examples, optional dice and cards, and themes.<br>フレームワークと API の使用例、オプションのダイスとカード、テーマを説明します。 |
+| [Project notes / プロジェクト情報](docs/guides/project-notes.md) | Project roadmap and source architecture.<br>今後の予定とソースの構成を説明します。 |
+| [Play a turn / 手番を進める](docs/guides/play-a-turn.md) | Follow the turn phases and choose a computer move.<br>手番の段階に沿って進め、コンピューターの手を選びます。 |
+| [Resolve battles and trade cards / 戦いとカード交換](docs/guides/battles-and-cards.md) | Read dice outcomes and trade card sets.<br>ダイスの結果を読み、カードのセットを交換します。 |
+| [Save, replay and export / 保存・復元・書き出し](docs/guides/save-and-replay.md) | Replay a game from its setup and moves, and export its record.<br>初期設定と手からゲームを再現し、記録を書き出します。 |
+| [Share a daily deal / 日替わりの配置を共有する](docs/guides/daily-games.md) | Get a daily seed from a UTC date.<br>UTC の日付から日替わりのシードを求めます。 |
+| [Mount and embed the table / テーブルを配置し埋め込む](docs/guides/mount-and-embed.md) | Mount the table in the DOM, a custom element or an iframe.<br>DOM、カスタム要素、iframe でテーブルを配置します。 |
+| [State and seeded rules / 状態とシード付きルール](docs/guides/state-and-random.md) | See how the rules use game state and random draws.<br>ルールがゲームの状態と乱数をどう使うかを説明します。 |
+| [Maps, SVG and dressing / 地図・SVG・装飾](docs/guides/maps-and-dressing.md) | Use the territory graph, draw the map and decorate the table.<br>領土の接続関係を使い、地図を描き、テーブルを飾ります。 |
+| [Troubleshooting / 問題の確認](docs/guides/troubleshooting.md) | Diagnose rejected starts, moves or saves, and embeds that fail to load.<br>ゲームの開始、手、保存データが受け付けられない場合や、埋め込みが読み込めない場合の原因を調べます。 |
+| [Upgrading and migrating / 更新と移行](docs/guides/upgrading.md) | Upgrade Tenka or migrate from another engine.<br>Tenka を更新するか、別のエンジンから移行します。 |
 
-**It only draws.** The dice are thrown by the game's own seeded random, as
-they always were, and Korokoro is handed the face that came up
-(`tenkaThrownDie(face)` is the source it throws from, so a die tumbles and
-lands on exactly that face); the cards are the game's hands and deck. A game
-plays and replays move for move, to the same dice, whether it is dressed or
-not. A die tumbles only when a move has just thrown it, never when the table
-is drawn again for any other reason. Every die, card and the deck is a
-picture with a name a screen reader reads ("Attacker's die: 4", "Land:
-Brazil", "Deck: 41"), and none can be selected.
-
-**What is needed, and what is not.** `@johnmorrisdotca/korokoro` (1.15 or
-later) and `@johnmorrisdotca/toranpu` (2.14 or later) are *optional* peer
-dependencies, imported by `@johnmorrisdotca/tenka/dressing` and by nothing
-else: a project that never imports that entry never loads them, and Tenka
-still has no dependencies. A page with no bundler needs an import map to find
-them, as the demo's has.
-
-Your own look is a function: a `TenkaDressing` is `{ die?, card?, back? }`, each given what the game decided and returning an element to show, and anything left out is drawn plainly. The cards are also a plain Toranpu design, `tenkaCardDesign()`, for Toranpu's own elements. [docs/dressing.md](docs/dressing.md) has the shape, an example and every export of `/dressing`.
-
-## API
+## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/tenka/docs/) includes bilingual guides, local search, signatures, parameters, return values and checked examples, built from source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/tenka/api.html) preserves export anchors.
 
-Every function, type and constant has a doc comment, so an editor shows this
-as you type. The entries:
+[ドキュメント](https://johnmorrisdotca.github.io/tenka/docs/)には、英語と日本語のガイド、サイト内検索、シグネチャ、引数、戻り値、検証済みの使用例があります。`pnpm docs:site` でソースから作成します。[API 索引](https://johnmorrisdotca.github.io/tenka/api.html)では、各エクスポートへのアンカーが引き続き使えます。
 
-| Entry | What it holds |
-| --- | --- |
-| `@johnmorrisdotca/tenka` | The rules, the map's facts, the computer player, keeping and export, taps, and the words |
-| `@johnmorrisdotca/tenka/shapes` | `TENKA_SHAPES`, the outline of every territory |
-| `@johnmorrisdotca/tenka/ui` | `mountTenka`, the whole table in plain DOM, and the map as SVG |
-| `@johnmorrisdotca/tenka/element` | `TenkaTable`, the `<tenka-table>` element's class, to extend or to define under another name |
-| `@johnmorrisdotca/tenka/element/define` | Defines `<tenka-table>` on import and re-exports the element helpers |
-| `@johnmorrisdotca/tenka/react` | `TenkaMap` and `TenkaTable` |
+See [API entry points and common calls](docs/guides/table-reference.md#api--api-リファレンス).
 
-### The calls to learn first
+[API のエントリーポイントと主な関数](docs/guides/table-reference.md#api--api-リファレンス)をご覧ください。
 
-| Call | What it does |
-| --- | --- |
-| `startTenka(rounds, players, seed, placing?, map?)` | A new game, all of it drawn from the seed |
-| `playTenka(game, move)` | The game after a move, or `null` when the rules refuse it |
-| `tenkaMoves(game)` | Every move the player to move may make now |
-| `sensibleTenkaMove(game, random)` | The computer player's move |
-| `tenkaOver(game)` | Whether the game is over |
-| `tenkaToJSON(game)`, `tenkaFromJSON(text)`, `encodeTenka`, `decodeTenka` | A game kept, and read back by replaying it |
-| `tapTerritory(game, choice, territory)`, `marksFor(game, choice)` | What a press on the map means, and what to light up |
-| `mountTenka(element, options?)` and `<tenka-table>` | The table, in one call or one tag |
+## Theming / テーマ設定
 
-### The long tables
+See [Theming](docs/guides/table-reference.md#theming--テーマ設定) for CSS variables, light and dark values, and table cloths.
 
-The tables of every export for playing, the map's facts, cards and dice, keeping and export, the day's seed, taps and words, the table's options and handle, and the element's attributes and events are in [docs/API.md](docs/API.md), and every export of every entry point, with its signature and doc comment, is in the [API reference](https://johnmorrisdotca.github.io/tenka/api.html).
+CSS 変数、ライト表示とダーク表示の値、テーブルのクロスについては[テーマ設定](docs/guides/table-reference.md#theming--テーマ設定)をご覧ください。
 
-### The React components
+## Limits / 上限と下限
 
-```jsx
-import { useState } from "react";
-import { NO_CHOICE, marksFor, playTenka, startTenka, tapTerritory } from "@johnmorrisdotca/tenka";
-import { TenkaMap } from "@johnmorrisdotca/tenka/react";
-
-export function Board() {
-  const [game, setGame] = useState(() => startTenka(10, ["Ann", "Ben", "Cho"], 2026));
-  const [choice, setChoice] = useState(NO_CHOICE);
-  const press = (territory) => {
-    const tapped = tapTerritory(game, choice, territory);
-    setChoice(tapped.choice);
-    if (tapped.move !== null) setGame(playTenka(game, tapped.move) ?? game);
-  };
-  return <TenkaMap game={game} marks={marksFor(game, choice)} onTerritory={press} style={{ width: "100%" }} />;
-}
-```
-
-| `TenkaMap` prop | What it does |
-| --- | --- |
-| `game` | The game to draw: `owners` and `armies` are read |
-| `marks` | What to light up: from `marksFor(game, choice)` |
-| `colours` | A colour for each seat |
-| `onTerritory` | Called with a territory's number when it or its counter is pressed, or when Enter or Space is pressed on a territory reached by Tab. Without it the map is a picture |
-| `label` | The map's accessible name |
-| anything else | Passed to the `<svg>` |
-
-`TenkaTable` takes every option of `mountTenka` as a prop, and anything else
-for its `<div>`. Options are read when it mounts; give it a new `key` to start
-over with different ones.
-
-## Theming
-
-Every colour is a CSS variable on `.tk-root`. Set them in your stylesheet on
-`.tk-root` with a selector more specific than the table's own, such as
-`#table .tk-root`, or pass them as `theme`, which sets them
-on the table itself and so wins in light and dark alike. The seats' colours
-are the `colours` option.
-
-| Variable | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--tk-sea` | The sea, and the board behind the map | `#b9d3dc` | `#22343b` |
-| `--tk-ink` | Text | `#1f2320` | `#ece8dc` |
-| `--tk-panel` | Buttons, the players' rows, cards and the record | `#f7f3ea` | `#1d201e` |
-| `--tk-line` | Territory outlines and button edges | `rgba(20,20,20,.55)` | the same |
-| `--tk-border` | The borders between continents | `rgba(10,10,10,.8)` | the same |
-| `--tk-link` | The dashed sea routes | `#1d3440` | `#e8eef0` |
-| `--tk-accent`, `--tk-accent-ink` | The main button, the view chosen, the player to move | `#2f5d4a`, `#fff` | `#6fb08f`, `#10150f` |
-| `--tk-ring`, `--tk-ring-target` | The ring round the territory chosen and those it can reach; round the target | `#111`, `#fff` | the same |
-| `--tk-counter-edge`, `--tk-counter-ink` | The edge of an army counter, and its number | `#111`, `#fff` | the same |
-| `--tk-attack`, `--tk-attack-ink` | The attacker's dice | `#c8463d`, `#fff` | the same |
-| `--tk-defend`, `--tk-defend-ink` | The defender's dice | `#f4efe4`, `#1f2320` | the same |
-| `--tk-die-size` | The size of a die drawn by Korokoro | `34px` | the same |
-| `--tk-card-width` | The width of a card drawn by Toranpu, and of the deck | `64px` | the same |
-| `--tk-radius` | The map's corners | `10px` | the same |
-| `--tk-font` | The table's typeface | `system-ui, …` | the same |
-
-`<tenka-table cloth="blue">`, or `cloth: "blue"` when you mount, lays the table in one of the family's five cloths, `green`, `blue`, `red`, `black` or `wood`, the same set as the boards on itsutsu.com; `set({ cloth })` changes it in place, keeping the game, and `theme` is laid over it. With no cloth, the table keeps its own sea. `TENKA_CLOTHS` lists the colours, and `clothVars` gives them as variables.
-
-A night-sea table with six colours of its own:
-
-```js no-run
-import { mountTenka } from "@johnmorrisdotca/tenka/ui";
-
-mountTenka(document.getElementById("table"), {
-  theme: { "--tk-sea": "#16283a", "--tk-link": "#d7e3ee", "--tk-accent": "#d4a017", "--tk-accent-ink": "#1a1405", "--tk-panel": "#f1ead9" },
-  colours: ["#b5452c", "#2f5d4a", "#d4a017", "#3a6fb5", "#7a4e9c", "#4a4a44"],
-});
-```
-
-Drawing the map yourself, the same classes are there to style: `.tk-map`,
-`.tk-sea`, `.tk-land`, `.tk-borders`, `.tk-sea-link`, `.tk-ring`,
-`.tk-ring-chosen`, `.tk-ring-reach`, `.tk-ring-target` and `.tk-counter`.
-
-## Limits
-
-| Limit | Value | Constant |
+| Limit / 制限 | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
-| Players | 2 to 6 | `TENKA_FEWEST_PLAYERS`, `TENKA_MOST_PLAYERS` |
-| Rounds | 10, 20 or 60 | `TENKA_LENGTHS` |
-| A seed | a whole number from 0 to 4,294,967,295 | `TENKA_SEED_MOST` |
-| A player's name | 20 characters, spaces run together | `TENKA_NAME_MOST` |
-| Territories | 42 | `TENKA_TERRITORY_COUNT` |
-| Cards | 44 | `TENKA_DECK` |
+| Players<br>プレイヤー数 | 2 to 6<br>2〜6人 | `TENKA_FEWEST_PLAYERS`, `TENKA_MOST_PLAYERS` |
+| Rounds<br>ラウンド数 | 10, 20 or 60<br>10、20、または60 | `TENKA_LENGTHS` |
+| A seed<br>シード | a whole number from 0 to 4,294,967,295<br>0〜4,294,967,295 の整数 | `TENKA_SEED_MOST` |
+| A player's name<br>プレイヤー名 | 20 characters, spaces run together<br>20文字、連続する空白は一つにまとめます | `TENKA_NAME_MOST` |
+| Territories<br>領土数 | 42 | `TENKA_TERRITORY_COUNT` |
+| Cards<br>カード枚数 | 44 | `TENKA_DECK` |
 
 `startTenka` returns `null` for anything outside them. World and Europe maps share the native turn rules; see [the maps](docs/guides/maps-and-dressing.md).
 
-## Accessibility
+範囲外の値に対して `startTenka` は `null` を返します。世界とヨーロッパの地図では、同じ手番のルールを使います。[地図のガイド](docs/guides/maps-and-dressing.md)をご覧ください。
 
-- **A keyboard plays it.** On the table, each territory is a button, named for
-  a screen reader with its holder and its armies ("Brazil, Ann, armies 4").
-  Tab lands on one of them, the arrow keys move to the nearest territory in
-  that direction among those on the screen, and Enter or Space taps it, as a
-  finger would. The keyboard stays where it was after each move, and the map's
-  description says so. The choice buttons, the slider and the record are
-  ordinary controls.
-- **What is happening is said.** The line above the map, which says whose turn
-  it is and what to do, is a polite live region, so each turn is read out
-  without moving focus.
-- **Targets are big enough.** Every button, slider and summary is at least 44
-  pixels each way, which a test holds at a phone's width.
-- **Colour is not the only mark.** The armies on a territory are numbers, and
-  a player's marble sits beside their name.
-- **Motion.** The plain table has no animation. Dressed in Korokoro's dice
-  ([above](#dice-and-cards-from-korokoro-and-toranpu)), the dice tumble for
-  about half a second when a throw is made, and a device that asks for reduced
-  motion gets none of it: they land at once. The computer's pause between
-  moves is `computerDelayMs`, and 0 plays without it.
-- **Not yet.** The arrow keys go by where territories lie on the screen, not
-  by the neighbours the rules count, so a sea route is not followed by a key.
-  The focus ring is drawn in `--tk-accent`; a page that re-colours it should
-  check its contrast.
+## Accessibility / アクセシビリティ
 
-## Browser support
+See [Accessibility](docs/guides/table-reference.md#accessibility--アクセシビリティ) for keyboard controls, screen reader announcements, target sizes and motion settings.
 
-Any current browser: Chrome, Edge, Firefox and Safari, on a desk or a phone.
-It needs ES2020 and, for the table, inline SVG and `ResizeObserver` (without
-which the map is drawn once and not again on a change of width). The table is
-tested in Chromium and in WebKit, Safari's engine, at phone size with touch
-and on a desktop. The rules run in Node 22 and later, Deno, Bun and web
-workers, and load by `import` and by `require()`.
+キーボード操作、スクリーンリーダーでの読み上げ、操作対象の大きさ、動きの設定については[アクセシビリティ](docs/guides/table-reference.md#accessibility--アクセシビリティ)をご覧ください。
 
-## Languages
+## Browser support / 対応ブラウザー
 
-English, Japanese and French, chosen by `locale` or by the page's `lang`, and changed
-at any time with `setLocale`. The demo has a chooser of its own, follows the
-browser's language on a first visit, and takes `?lang=ja` or `?lang=en` in the
-address. **Japanese: included; not yet reviewed by a native reader.
-Corrections welcome.** Every string is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md) and [fr](./docs/strings-fr.md), and there is an
-[issue template](https://github.com/johnmorrisdotca/tenka/issues/new?template=fix-a-translation.md)
-for fixing one. Any other language is your own table as `strings` (`tenkaCount` says counts):
+See [Browser support](docs/guides/table-reference.md#browser-support--対応ブラウザー) for browser and runtime requirements.
 
-```ts
-import { TENKA_STRINGS, tenkaSay, tenkaStrings, territoryNameIn } from "@johnmorrisdotca/tenka";
+ブラウザーと実行環境の要件は、[対応ブラウザー](docs/guides/table-reference.md#browser-support--対応ブラウザー)をご覧ください。
 
-tenkaSay(TENKA_STRINGS.ja.moveIn, { n: 3 }); // → "3部隊を進める"
-territoryNameIn(TENKA_STRINGS.ja, "japan"); // → "日本"
-tenkaStrings("en", { endTurn: "Terminar turno" }).endTurn; // → "Terminar turno"
-```
+## Languages / 対応言語
 
-The names players type are kept as typed, in any script.
+Tenka supports English, Japanese and French. See [Languages](docs/guides/table-reference.md#languages--対応言語) for language settings and custom strings.
 
-## The command line
+Tenka は英語、日本語、フランス語に対応しています。言語の設定と独自の文字列については[対応言語](docs/guides/table-reference.md#languages--対応言語)をご覧ください。
 
-There is none, on purpose. A game of Tenka is made at a table, by taps on a
-map, and a terminal has nothing to add to it that two lines of Node do not:
+## Roadmap / 今後の予定
 
-```ts
-import { tenkaFromJSON, tenkaToJSON, tenkaToText, startTenka } from "@johnmorrisdotca/tenka";
+See the [roadmap](docs/guides/project-notes.md#roadmap--今後の予定) for planned rules, maps and table features.
 
-const saved = tenkaToJSON(startTenka(10, ["Ann", "Ben"], 3)!);   // in life, a file's text
-const game = tenkaFromJSON(saved);
-game === null ? "not a game these rules can replay" : tenkaToText(game); // → "Tenka: Ann, Ben; 10 rounds; seed 3\n"
-```
+予定しているルール、地図、テーブルの機能については[今後の予定](docs/guides/project-notes.md#roadmap--今後の予定)をご覧ください。
 
-## Roadmap
+## Architecture / 構成
 
-- Other rule sets as options: secret missions, capitals, and a fixed card
-  bonus.
-- Maps of your own: the map as data, with a tool to draw one.
-- A stronger computer player that plans a whole turn.
-- Armies moving in, animated on the table. (The dice already tumble, dressed
-  in Korokoro's.)
-- A Vue wrapper, beside the React one and the tag.
+See [Architecture](docs/guides/project-notes.md#architecture--構成) for the rules, map and rendering entry points.
 
-Left out on purpose: play between devices, which needs a server (the moves
-are made to be sent, and Itsutsu sends them); a command
-line; and any name, art or wording of a published game. Tenka runs from a
-static page and costs nothing to host.
+ルール、地図、描画のエントリーポイントについては[構成](docs/guides/project-notes.md#architecture--構成)をご覧ください。
 
-Ideas and pull requests are welcome.
+<a name="the-name"></a>
 
-## Architecture
-
-The rules, the map and the computer player are plain functions over plain data
-with no DOM: a game is a value, and every move returns the next one. Drawing
-the map is its own entry (`/ui` for plain DOM, `/element` for a tag, `/react`
-for React, `/shapes` for the outlines), so a page that only wants the rules loads none of it.
-Drawing the table's dice and cards with Korokoro and Toranpu is `/dressing`, the one entry that imports another package.
-Dressing the table's dice and cards in the family's own is `/dressing`, the one entry that reaches another package.
-
-The [state and rules guide](docs/guides/state-and-random.md#source-layout) explains the source layout; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) preserves the file-by-file tree.
-
-## The name
+## The name / 名前の由来
 
 *Tenka* (天下) is Japanese for "all under heaven": the whole realm, the world.
-It is written with the characters for heaven (天) and below (下), and said in
-two beats, *ten-ka*. *Tenka-tori* (天下取り), "taking the realm", is what the
+It is written with the characters for heaven (天) and below (下), and read
+てんか, *ten-ka*. *Tenka-tori* (天下取り), "taking the realm", is what the
 warlords of Japan's sixteenth century set out to do, and it is the aim of the
 game.
 
-## Where it comes from, and where it is used
+*Tenka*（天下）は「天の下のすべて」、つまり世の中全体を表す日本語です。天と下の字で書き、「てんか」（*ten-ka*）と読みます。*Tenka-tori*（天下取り）は、16世紀の日本の武将が目指した「天下を取ること」で、このゲームの目標でもあります。
+
+## Where it comes from, and where it is used / 開発のきっかけと採用例
 
 Tenka was built for [Itsutsu](https://itsutsu.com), a site for board games,
 puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is
@@ -1132,16 +648,21 @@ Japanese for "five", after five in a row, the game the site began with. Its
 party games wanted one that a table of six could play round one phone, and
 across several, and this is [the Tenka played there](https://itsutsu.com/games/tenka).
 
-### Used by
+Tenka は、ボードゲーム、パズル、カードゲーム、ダイスゲームを自分のペースで遊べるサイト、[Itsutsu](https://itsutsu.com) のために作りました。*Itsutsu*（五つ）は、サイトの最初のゲームである五目並べにちなんだ名前です。そのパーティーゲームの一つとして、6人が1台のスマートフォンを囲んでも、複数台でも遊べるゲームが求められました。[Itsutsu で遊べる Tenka](https://itsutsu.com/games/tenka) が、そのゲームです。
+
+### Used by / 採用例
 
 - [Itsutsu](https://itsutsu.com), for its game of Tenka: its rules, its
   computer player and its map.
+  [Itsutsu](https://itsutsu.com) の Tenka は、このルール、コンピューターの対戦相手、地図を使っています。
 
 That is the whole list so far. Using Tenka in something? Open an
 [*Add my project*](https://github.com/johnmorrisdotca/tenka/issues/new?template=add-my-project.md)
 issue and we will add you.
 
-### The family
+今のところ採用例は以上です。Tenka を使っているプロジェクトがあれば、[*Add my project*](https://github.com/johnmorrisdotca/tenka/issues/new?template=add-my-project.md) から知らせてください。一覧に追加します。
+
+### The family / 関連パッケージ
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Tenka is one of thirty-two packages, each made for the same site, each at
@@ -1207,7 +728,7 @@ Tenka is one of thirty-two packages, each made for the same site, each at
 **This package is Tenka.** The demos of all thirty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install --frozen-lockfile
@@ -1223,20 +744,32 @@ pnpm screenshots:readme  # retake the README's pictures into docs/images (builds
 
 The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs.
 
-## Contributing
+画像はメンテナーの Mac で撮影し、見た目が変わったときだけ撮り直します。`docs/images` にあり、npm でインストールされるパッケージには含まれません。
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development)).
+## Contributing / 開発への参加
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development--開発)).
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。プッシュする前に `pnpm check` を実行します（[開発](#development--開発)を参照）。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make a game, a saved game or the map take far too long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。ゲーム、保存データ、地図の処理を極端に遅くする方法や、マークアップが描画の外に出る方法を見つけた場合は、公開の issue ではなく[セキュリティポリシー](./SECURITY.md)に沿って報告してください。
+
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。
+
 The latest release, 2.5.0, adds French.
 
-## Licence
+最新リリースの 2.5.0 では、フランス語を追加しました。
+
+## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris. The map is drawn from
 [Natural Earth](https://www.naturalearthdata.com/), which is in the public
 domain.
+
+ライセンスは [MIT](./LICENSE) です（© John Morris）。地図はパブリックドメインの [Natural Earth](https://www.naturalearthdata.com/) のデータを基に描いています。
