@@ -8,6 +8,7 @@ All notable changes to this project are written down here. The format follows
 
 ### Changed
 
+- The README is in English and Japanese, with every heading and paragraph in both. The rules and maps, saved game files, the table reference and the project notes moved to guides under `docs/guides/`, and the package keywords are now 40.
 - Use the published family Biome config and pnpm 10.34.10. The gate now checks Vitest coverage and the installed package. Playwright checks screenshots and accessibility.
 
 ### Fixed

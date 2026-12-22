@@ -25,7 +25,9 @@ const readme = [
   "docs/guides/rules-and-maps.md",
   "docs/guides/game-files.md",
   "docs/guides/table-reference.md",
-].map((file) => readFileSync(file, "utf8")).join("\n");
+]
+  .map((file) => readFileSync(file, "utf8"))
+  .join("\n");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 
 /** Every fenced block of the README: its language and its text. */
@@ -148,7 +150,9 @@ const codes = (text) => [...text.matchAll(/`([^`]+)`/g)].map((found) => found[1]
 
 describe("the README's tables", () => {
   it("every variable in the theming table is one the stylesheet defines, and none is left out", () => {
-    const listed = table("## Theming / テーマ設定", "docs/guides/table-reference.md").flatMap(([names]) => codes(names));
+    const listed = table("## Theming / テーマ設定", "docs/guides/table-reference.md").flatMap(([names]) =>
+      codes(names),
+    );
     const defined = [...new Set([...TENKA_STYLE.matchAll(/(--tk-[\w-]+):/g)].map((found) => found[1]))];
     expect(listed.sort()).toEqual(defined.sort());
   });
@@ -173,7 +177,10 @@ describe("the README's tables", () => {
   it("every constant the tables name is exported", async () => {
     const tenka = await import("./index.ts");
     const ui = await import("./ui.ts");
-    for (const heading of ["| Rule / ルール | Value / 値 | Constant / 定数 |", "| Limit / 制限 | Value / 値 | Constant / 定数 |"]) {
+    for (const heading of [
+      "| Rule / ルール | Value / 値 | Constant / 定数 |",
+      "| Limit / 制限 | Value / 値 | Constant / 定数 |",
+    ]) {
       const rows = table(heading);
       expect(rows.length).toBeGreaterThan(4);
       for (const row of rows) for (const name of codes(row[2])) expect(tenka[name], name).toBeDefined();
