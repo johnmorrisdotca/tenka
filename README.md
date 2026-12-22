@@ -5,7 +5,7 @@
 <p align="center"><strong>A world conquest board game for two to six, on a map of the real world.</strong><br>
 The rules as pure, seeded TypeScript, a computer player, a game that saves and replays, and a table to play on in React, Vue, Svelte, Angular or plain HTML.</p>
 <p align="center"><strong>実際の世界地図を使った、2〜6人で遊べる世界征服ボードゲームです。</strong><br>
-シード付きの純粋な TypeScript で書いたルール、コンピューターの対戦相手、保存して再現できるゲーム、そして React、Vue、Svelte、Angular、素の HTML で遊べるテーブルを備えています。</p>
+TypeScript の純粋関数で書いた、シードから再現できるルール、コンピューターの対戦相手、保存して再現できるゲーム、そして React、Vue、Svelte、Angular、素の HTML で遊べるテーブル（ゲーム画面）があります。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/tenka/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/tenka/actions/workflows/ci.yml/badge.svg"></a>
@@ -53,12 +53,12 @@ who know Risk will know how to play.
   reload to roll again. The map is the real world, drawn from public-domain
   data, and the table is finished: continent views, sea routes, a computer
   player, a written record.
-  **このゲームの特長。** ゲームは一つの値です。シャッフルも配り方もダイスの目も、ゲームのシードから決まります。シードと手だけの数キロバイトで、どの端末でもゲームをそのまま再現でき、読み込み直してもダイスを振り直せません。地図はパブリックドメインのデータを使った実際の世界地図です。テーブルには大陸ごとの表示、海上ルート、コンピューターの対戦相手、ゲームの記録があります。
+  **このゲームの特長。** ゲーム全体が一つのデータです。シャッフルも配り方もダイスの目も、ゲームのシードから決まります。シードと手の記録（数キロバイト）だけで、どの端末でも同じゲームを再現でき、読み込み直してもダイスは振り直せません。地図はパブリックドメインのデータを使った実際の世界地図です。テーブルには大陸ごとの表示、海上ルート、コンピューターの対戦相手、ゲームの記録があります。
 - **What it costs a project.** Nothing: no dependencies, and one import. The
   dice and cards on the table can be drawn by two sibling packages, Korokoro
   and Toranpu, if you install them ([below](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード));
   nothing else in Tenka ever asks for them.
-  **プロジェクトへの追加。** 依存パッケージはなく、一つのインポートで使えます。別途インストールすれば、テーブルのダイスとカードの描画に関連パッケージの Korokoro と Toranpu を使えます（[下記](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード)）。Tenka のほかの機能では、どちらも必要ありません。
+  **導入の負担はありません。** 依存パッケージはなく、インポート一つで使えます。別途インストールすれば、テーブルのダイスとカードの描画に関連パッケージの Korokoro と Toranpu を使えます（[下記](#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード)）。Tenka のほかの機能では、どちらも必要ありません。
 
 ## Play in 30 seconds / 30秒で遊ぶ
 
@@ -143,7 +143,7 @@ Risk は Hasbro, Inc. の商標です。Tenka は商標権者との提携や推�
   drawn from Natural Earth, joined as the classic board joins them: the same
   eighty-three pairs, by land and by sea, and the same continent bonuses. The
   crossing from Alaska to Kamchatka is drawn off both edges.
-  **実際の世界地図で遊べます。** Natural Earth のデータを基に、6大陸に42の領土を描いています。従来の盤面と同じ83組の領土が陸路や海路でつながり、大陸のボーナスも同じです。アラスカとカムチャツカを結ぶ海路は地図の両端に描いています。
+  **実際の世界地図で遊べます。** Natural Earth のデータを基に、6大陸に42の領土を描いています。従来の盤面と同じ83組の領土が陸路や海路でつながり、大陸のボーナスも同じです。アラスカとカムチャツカを結ぶ海路は地図の左右の端に向けて描いています。
 - **A table to play on.** The whole world or one continent at a tap, sea
   routes dashed, the dice of the last throw, the players and their cards, and
   the record of the game. Against the computer, or passed round one device.
@@ -161,7 +161,7 @@ Risk は Hasbro, Inc. の商標です。Tenka は商標権者との提携や推�
   **日替わりで遊べます。** `tenkaDailySeed(new Date())` は世界中で同じシードを返します。
 - **Played from a keyboard.** Arrow keys between territories, Enter or Space to
   tap; see [Accessibility](#accessibility--アクセシビリティ).
-  **キーボードで遊べます。** 矢印キーで領土を移動し、Enter キーかスペースキーでタップします。[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
+  **キーボードで遊べます。** 矢印キーで領土を選び、Enter キーかスペースキーでタップします。[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
 - **Export and import.** JSON that reads back in, plain text, and CSV.
   **書き出しと読み込み。** 再読み込みできる JSON のほか、プレーンテキストと CSV で書き出せます。
 - **English, Japanese and French**, and any other language by a table of your own.
@@ -633,12 +633,12 @@ See [Architecture](docs/guides/project-notes.md#architecture--構成) for the ru
 ## The name / 名前の由来
 
 *Tenka* (天下) is Japanese for "all under heaven": the whole realm, the world.
-It is written with the characters for heaven (天) and below (下), and said in
-two beats, *ten-ka*. *Tenka-tori* (天下取り), "taking the realm", is what the
+It is written with the characters for heaven (天) and below (下), and read
+てんか, *ten-ka*. *Tenka-tori* (天下取り), "taking the realm", is what the
 warlords of Japan's sixteenth century set out to do, and it is the aim of the
 game.
 
-*Tenka*（天下）は「天の下のすべて」、つまり世の中全体を表す日本語です。天と下の字で書き、*ten-ka* と二つに分けて発音します。*Tenka-tori*（天下取り）は、16世紀の日本の武将が目指した「天下を取ること」で、このゲームの目標でもあります。
+*Tenka*（天下）は「天の下のすべて」、つまり世の中全体を表す日本語です。天と下の字で書き、「てんか」（*ten-ka*）と読みます。*Tenka-tori*（天下取り）は、16世紀の日本の武将が目指した「天下を取ること」で、このゲームの目標でもあります。
 
 ## Where it comes from, and where it is used / 開発のきっかけと採用例
 
@@ -654,7 +654,7 @@ Tenka は、ボードゲーム、パズル、カードゲーム、ダイスゲ�
 
 - [Itsutsu](https://itsutsu.com), for its game of Tenka: its rules, its
   computer player and its map.
-  [Itsutsu](https://itsutsu.com) は Tenka のルール、コンピューターの対戦相手、地図を使っています。
+  [Itsutsu](https://itsutsu.com) の Tenka は、このルール、コンピューターの対戦相手、地図を使っています。
 
 That is the whole list so far. Using Tenka in something? Open an
 [*Add my project*](https://github.com/johnmorrisdotca/tenka/issues/new?template=add-my-project.md)
@@ -754,7 +754,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you 
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make a game, a saved game or the map take far too long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md), not a public issue.
 
-[行動規範](./CODE_OF_CONDUCT.md)を守ってください。ゲームや保存データの処理、地図の描画に極端に時間がかかるようにできる場合や、マークアップが描画の範囲外に出る場合は、公開の issue ではなく[セキュリティポリシー](./SECURITY.md)に沿って報告してください。
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。ゲーム、保存データ、地図の処理を極端に遅くする方法や、マークアップが描画の外に出る方法を見つけた場合は、公開の issue ではなく[セキュリティポリシー](./SECURITY.md)に沿って報告してください。
 
 ## Changes / 変更履歴
 
@@ -772,4 +772,4 @@ The latest release, 2.5.0, adds French.
 [Natural Earth](https://www.naturalearthdata.com/), which is in the public
 domain.
 
-ライセンスは [MIT](./LICENSE) で、著作権者は上記のとおりです。地図はパブリックドメインの [Natural Earth](https://www.naturalearthdata.com/) のデータを基に描いています。
+ライセンスは [MIT](./LICENSE) です（© John Morris）。地図はパブリックドメインの [Natural Earth](https://www.naturalearthdata.com/) のデータを基に描いています。

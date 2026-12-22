@@ -32,13 +32,13 @@ Seat 1, Ben, drew the first turn. The game given is never changed: `next` is a
 new game, and `game` still has three armies on Northwest Territory. A move the
 rules refuse is `null`: Alaska is not Ben's to attack from.
 
-席1のプレイヤーが最初の手番を引き当てました。渡したゲームは変わりません。`next` は新しいゲームで、`game` ではノースウェスト準州に3部隊が残っています。ルール上できない手には `null` が返ります。このプレイヤーはアラスカを持っていないので、そこから攻撃できません。
+最初の手番は、席1の Ben に決まりました。渡したゲームは変わりません。`next` は新しいゲームで、`game` ではノースウェスト準州に3部隊が残っています。ルール上できない手には `null` が返ります。Ben はアラスカを持っていないので、そこから攻撃できません。
 
 ### What a developer gets / 開発者向けの特長
 
 - **Typed results.** TypeScript types for everything, with a doc comment on
   every export, which a test holds.
-  **型付きの戻り値。** すべてに TypeScript の型があり、すべてのエクスポートにドキュメントコメントが付くことをテストで確認しています。
+  **型が付いています。** すべてに TypeScript の型があり、すべてのエクスポートにドキュメントコメントが付くことをテストで確認しています。
 - **A game you can keep.** `tenkaToJSON` and `tenkaFromJSON`, plain text and
   CSV; what is read back is played through the rules again, never trusted.
   **ゲームを保存できます。** `tenkaToJSON` と `tenkaFromJSON` に加えて、プレーンテキストと CSV にも対応しています。読み込んだ内容をそのまま信用せず、ルールに従ってゲームを再現します。
@@ -60,7 +60,7 @@ rules refuse is `null`: Alaska is not Ben's to attack from.
   never carries them. Dressing the table in Korokoro's dice and Toranpu's cards
   adds about 190 kB (70 kB gzipped), nearly all of it Korokoro, to a page that
   asks for it; Tenka's own part of that is under 10 kB.
-  **サイズ。** バンドラーで不要な部分を除くと、ルール、コンピューターの対戦相手、ゲームの保存は圧縮前の最小化で約17 kB（gzip で6 kB）です。両言語とエクスポートを含むメインエントリー全体は37 kB（12 kB）です。テーブルは120 kB（39 kB）で、うち地図の輪郭が69 kB（21 kB）です。輪郭は独立した `/shapes` エントリーなので、ルールだけを使うコードには含まれません。Korokoro のダイスと Toranpu のカードで装飾すると、使うページに約190 kB（gzip で70 kB）が加わります。そのほとんどは Korokoro で、Tenka 自体は10 kB 未満です。
+  **サイズ。** バンドラーで不要な部分を除くと、ルール、コンピューターの対戦相手、ゲームの保存は、最小化して約17 kB（gzip 圧縮で6 kB）です。両言語とエクスポートを含むメインエントリー全体は37 kB（12 kB）です。テーブルは120 kB（39 kB）で、うち地図の輪郭が69 kB（21 kB）です。輪郭は独立した `/shapes` エントリーなので、ルールだけを使うコードには含まれません。Korokoro のダイスと Toranpu のカードで装飾すると、使うページに約190 kB（gzip で70 kB）が加わります。そのほとんどは Korokoro で、Tenka 自体は10 kB 未満です。
 - **Where it runs.** Current Chrome, Edge, Firefox and Safari, on a desk or a
   phone. The rules have no DOM in them and run in Node 22 and later, Deno,
   Bun and web workers.
@@ -68,7 +68,7 @@ rules refuse is `null`: Alaska is not Ben's to attack from.
 
 The cookbook, with the output of each example, is under [Examples](../../README.md#examples--使用例).
 
-結果付きのコードは [README の使用例](../../README.md#examples--使用例)をご覧ください。
+各コードと出力は、[README の使用例](../../README.md#examples--使用例)にまとめています。
 
 ## More examples / 追加の使用例
 
@@ -90,7 +90,7 @@ const table = mountTenka(document.getElementById("table")!, {
 table.destroy();
 ```
 
-### Dice and cards of their own / 専用のダイスとカード
+### Dice and cards of their own / 関連パッケージのダイスとカード
 
 If Korokoro and Toranpu are installed, the table can draw its dice and cards with theirs (see [Dice and cards from Korokoro and Toranpu](#tenkadressing)); the game plays the same either way:
 
@@ -314,7 +314,7 @@ Drawing the map yourself, the same classes are there to style: `.tk-map`,
   finger would. The keyboard stays where it was after each move, and the map's
   description says so. The choice buttons, the slider and the record are
   ordinary controls.
-  **キーボードで遊べます。** テーブル上の領土は一つずつボタンになっており、スクリーンリーダーは持ち主と部隊数を含む名前を読み上げます。Tab キーで領土の一つに移動し、矢印キーで画面上のその方向にある最も近い領土に移動します。Enter キーかスペースキーを押すと、指でタップしたときと同じように操作できます。手を進めてもキーボードのフォーカスはその場に残り、地図の説明にもその操作が記載されています。選択ボタン、スライダー、ゲームの記録は通常の操作部品です。
+  **キーボードで遊べます。** テーブル上の領土は一つずつボタンになっており、スクリーンリーダーは持ち主と部隊数を含む名前を読み上げます。Tab キーで領土の一つに移動し、矢印キーで画面上のその方向にある最も近い領土に移動します。Enter キーかスペースキーを押すと、指でタップしたときと同じように操作できます。手を進めてもキーボードのフォーカスはその場に残り、地図の説明文もそのことを伝えます。選択ボタン、スライダー、ゲームの記録は通常の操作部品です。
 - **What is happening is said.** The line above the map, which says whose turn
   it is and what to do, is a polite live region, so each turn is read out
   without moving focus.

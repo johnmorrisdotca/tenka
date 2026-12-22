@@ -19,7 +19,7 @@ move in at least as many armies as the dice you threw. **Fortify**: one move
 of armies between two of your territories joined through your own land, or
 none.
 
-手番は三つの段階に分かれます。**増援**では、持っている領土3つにつき1部隊、最低でも3部隊を受け取り、全域を持っている大陸のボーナスを加えて、自分の領土に置きます。**攻撃**は何度でもできます。自分の2部隊以上がいる領土から、ほかのプレイヤーの隣接領土を攻撃します。攻撃側はその領土の部隊数より1個少ない数まで、最大3個のダイスを振り、防御側は最大2個を振ります。双方の最も大きい目どうしを比べ、次に2番目に大きい目を比べます。目の大きい側が勝ち、同じ目なら防御側が勝ちます。負けるごとに1部隊を失います。領土を占領したら、振ったダイスの数以上の部隊を進めます。**補強**では、自分の領土だけを通ってつながる二つの領土間で、部隊を1回移動できます。移動せずに終えることもできます。
+手番は三つの段階に分かれます。**増援**では、持っている領土3つにつき1部隊、最低でも3部隊を受け取り、全域を持っている大陸のボーナスを加えて、自分の領土に置きます。**攻撃**は何度でもできます。自分の2部隊以上がいる領土から、ほかのプレイヤーの隣接領土を攻撃します。攻撃側はその領土の部隊数より1個少ない数まで、最大3個のダイスを振り、防御側は最大2個を振ります。双方の最も大きい目どうしを比べ、次に2番目に大きい目を比べます。目の大きい側が勝ち、同じ目なら防御側が勝ちます。負けるごとに1部隊を失います。領土を占領したら、振ったダイスの数以上の部隊を進めます。**補強**（部隊の移動）では、自分の領土だけを通ってつながる二つの領土間で、部隊を1回移動できます。移動せずに終えることもできます。
 
 A turn that took a territory ends with a card. Three cards that make a set
 (three of a kind, one of each kind, or any two with a wild card) are traded
@@ -74,7 +74,7 @@ Kamchatka by sea: the world wraps round.
 
 アラスカは陸路でノースウェスト準州とアルバータに、海路でカムチャツカにつながっています。世界地図の左右の端はつながっています。
 
-### Europe
+### Europe / ヨーロッパ
 
 A second map, played by the same rules: forty-nine territories in eleven
 regions, from Scotland to Turkey and from Norway to Morocco. It is the board
@@ -130,7 +130,7 @@ from Natural Earth. A game saved before the maps were the board's (version 1 of
 the kept text, format 1 of the JSON) is refused on either map, because its moves
 mean other territories now.
 
-領土は現代の国ではなく、歴史上の地域です。デンマークはドイツ沿岸を南に進んでポーランドの国境まで達し、ヴェネツィアはアドリア海の対岸にあたり、ルーシはウクライナにあたります。Natural Earth のデータで、各地域の州を組み合わせています。地図が従来の盤面に対応する前の保存データ（テキストのバージョン1、JSON の形式1）は、手が今とは異なる領土を指すため、どちらの地図でも読み込めません。
+領土は現代の国ではなく、歴史上の地域です。デンマークはドイツの沿岸に沿って南に広がってポーランドの国境まで達し、ヴェネツィアはアドリア海の対岸にあたり、ルーシはウクライナにあたります。Natural Earth のデータで、各地域の州を組み合わせています。地図が従来の盤面に対応する前の保存データ（テキストのバージョン1、JSON の形式1）は、手が今とは異なる領土を指すため、どちらの地図でも読み込めません。
 
 ### What a game is / ゲームのデータ
 
@@ -203,7 +203,7 @@ marksFor(attacking, tapped.choice); // → { chosen: 1, reach: [0, 3, 4, 2], tar
 Ben taps the Northwest Territory to attack from: no move yet, and the four neighbours
 he could attack light up.
 
-席1のプレイヤーが攻撃元としてノースウェスト準州をタップします。この時点では手は進まず、攻撃できる隣の四つの領土が強調表示されます。
+Ben が攻撃元としてノースウェスト準州をタップします。この時点では手は進まず、攻撃できる隣の四つの領土が強調表示されます。
 
 ## More examples / 追加の使用例
 

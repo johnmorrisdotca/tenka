@@ -38,9 +38,8 @@ with no DOM: a game is a value, and every move returns the next one. Drawing
 the map is its own entry (`/ui` for plain DOM, `/element` for a tag, `/react`
 for React, `/shapes` for the outlines), so a page that only wants the rules loads none of it.
 Drawing the table's dice and cards with Korokoro and Toranpu is `/dressing`, the one entry that imports another package.
-Dressing the table's dice and cards in the family's own is `/dressing`, the one entry that reaches another package.
 
-ルール、地図、コンピューターの対戦相手は、DOM を使わず、データを扱う純粋関数でできています。ゲームは一つの値で、一手ごとに次のゲームが返ります。地図の描画は別のエントリー（素の DOM 用の `/ui`、タグ用の `/element`、React 用の `/react`、輪郭用の `/shapes`）に分かれているので、ルールだけを使うページは描画部分を読み込みません。テーブルのダイスとカードを Korokoro と Toranpu で描くには、ほかのパッケージをインポートする唯一のエントリー `/dressing` を使います。関連パッケージでテーブルのダイスとカードを装飾する `/dressing` だけが、ほかのパッケージを参照します。
+ルール、地図、コンピューターの対戦相手は、DOM を使わず、データを扱う純粋関数でできています。ゲームは一つの値で、一手ごとに次のゲームが返ります。地図の描画は別のエントリー（素の DOM 用の `/ui`、タグ用の `/element`、React 用の `/react`、輪郭用の `/shapes`）に分かれているので、ルールだけを使うページは描画部分を読み込みません。テーブルのダイスとカードを Korokoro と Toranpu で描くには、ほかのパッケージをインポートする唯一のエントリー `/dressing` を使います。
 
 The [state and rules guide](state-and-random.md#source-layout) explains the source layout; [docs/ARCHITECTURE.md](../ARCHITECTURE.md) preserves the file-by-file tree.
 
