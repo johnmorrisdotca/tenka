@@ -15,14 +15,14 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/kazoku-ui':
-        specifier: 1.9.0
-        version: 1.9.0(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)
+        specifier: 1.10.0
+        version: 1.10.0(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)
       '@johnmorrisdotca/korokoro':
-        specifier: 1.17.0
-        version: 1.17.0(react@19.3.0)
+        specifier: 1.18.0
+        version: 1.18.0(react@19.3.0)
       '@johnmorrisdotca/toranpu':
-        specifier: 2.18.0
-        version: 2.18.0(react@19.3.0)
+        specifier: 2.19.0
+        version: 2.19.0(react@19.3.0)
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
@@ -337,8 +337,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.9.0':
-    resolution: {integrity: sha512-Q8Ee066wvrc521uUKaQZO2li/I1c2Ql0kr2t3NvzL++9F26bqrHuojvlgBlGNGFiInHy6thgyW9WRzAlUL+qNA==}
+  '@johnmorrisdotca/kazoku-ui@1.10.0':
+    resolution: {integrity: sha512-vPezTQfaE17PTzcv4m96e+2ENqJlGiCFbtthG/PwpSWZIyNLJrUBR75GSA2dSIEcaf/c+JaNZeLe5j9t2sY1wA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -359,8 +359,8 @@ packages:
       typescript:
         optional: true
 
-  '@johnmorrisdotca/korokoro@1.17.0':
-    resolution: {integrity: sha512-abJmOwgNXnpCBglfmNOum3QN0qvMkJ62vCLXtE4vkh05VFzXg3BS44Jh8f/wj1JAcHNCQeKPjPyz9bEEy6xX/Q==}
+  '@johnmorrisdotca/korokoro@1.18.0':
+    resolution: {integrity: sha512-iGaf8ERUqYbiQoJHKdBtcpnTTzTiuImpmNWiH0w8Gv62EV/aJ40nL6H7VgiqKgGdyJziqmeqJdYVEBl9p4iR0Q==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -372,8 +372,8 @@ packages:
       vue:
         optional: true
 
-  '@johnmorrisdotca/toranpu@2.18.0':
-    resolution: {integrity: sha512-vKBxy7yoKZkGR3TrXyltFWsQLR/2BNAc0azbfsVXThCOtMMP52Lq7OGh3nFzFkhwQxM4HqiQk/Zmdt0GcG09EA==}
+  '@johnmorrisdotca/toranpu@2.19.0':
+    resolution: {integrity: sha512-hQV2k6+VOfNbEBwqcQNYmIK6bDV2ou1W3bTdOduh0CgmGrzHisj63JkM2UdSAACFpFaREEbyiiRts/6UxD/pIA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1199,18 +1199,18 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@johnmorrisdotca/kazoku-ui@1.9.0(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.10.0(esbuild@0.28.2)(marked@18.1.0)(pagefind@1.5.2)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.0
       pagefind: 1.5.2
       typescript: 5.9.3
 
-  '@johnmorrisdotca/korokoro@1.17.0(react@19.3.0)':
+  '@johnmorrisdotca/korokoro@1.18.0(react@19.3.0)':
     optionalDependencies:
       react: 19.3.0
 
-  '@johnmorrisdotca/toranpu@2.18.0(react@19.3.0)':
+  '@johnmorrisdotca/toranpu@2.19.0(react@19.3.0)':
     optionalDependencies:
       react: 19.3.0
 
