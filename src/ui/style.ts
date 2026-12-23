@@ -79,4 +79,5 @@ export const TENKA_STYLE = `
 .tk-record-title { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 .tk-log { margin: 0 0 10px; padding: 0; border: 0; background: transparent; max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .tk-note { margin: 8px 0 0; min-height: 1.4em; font-size: 13px; }
+.tk-root :where(button, select, summary, label, input[type=range], input[type=checkbox], input[type=radio], [role=button], [role=tab]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 `;
