@@ -37,7 +37,7 @@ The JSON, as `tenkaToJSON` writes it:
 {
   "format": 2,
   "game": "tenka",
-  "generator": "tenka 2.5.0",
+  "generator": "tenka 2.5.1",
   "seed": 2026,
   "players": [
     "Ann",

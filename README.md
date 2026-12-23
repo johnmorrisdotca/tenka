@@ -762,9 +762,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-The latest release, 2.5.0, adds French.
+The latest release, 2.5.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged, and refuses saved games with unknown map names.
 
-最新リリースの 2.5.0 では、フランス語を追加しました。
+最新リリースの 2.5.1 では、存在しない地図名の保存データは読み込まないようにし、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
 
 ## Licence / ライセンス
 

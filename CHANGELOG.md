@@ -6,6 +6,8 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-23
+
 ### Changed
 
 - The README is in English and Japanese, with every heading and paragraph in both. The rules and maps, saved game files, the table reference and the project notes moved to guides under `docs/guides/`, and the package keywords are now 40.
@@ -15,6 +17,7 @@ All notable changes to this project are written down here. The format follows
 
 - Saved games with unknown map names are refused cleanly.
 - The builder preview and the iframe table use their own width for layout. The iframe has a heading and landmark, and secondary text has stronger contrast.
+- Buttons, tabs and other controls are no longer selected as text when they are pressed or dragged.
 
 ## [2.5.0] - 2026-12-06
 
@@ -302,7 +305,8 @@ The first release.
   `@johnmorrisdotca/tenka/react`.
 - A static demo for GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tenka/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tenka/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/johnmorrisdotca/tenka/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.2.1...v2.3.0
