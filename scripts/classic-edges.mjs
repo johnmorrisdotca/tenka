@@ -1,9 +1,8 @@
 /**
  * THE WORLD MAP'S GRAPH: which of Tenka's forty-two territories touch which.
- * Eighty-three pairs, the same graph as the classic world-conquest board
- * (the owner, 2026-10-02: "I only want equal to the original"). Only geography is
- * used: place names and who borders whom are facts, and no board, art or
- * wording of any published game is. Keys are `scripts/map-world.mjs`'s.
+ * Eighty-three pairs, the same graph as the classic world-conquest board.
+ * It uses only geographic facts (place names and who borders whom), with
+ * no board, art or wording from any published game. Keys are `scripts/map-world.mjs`'s.
  *
  * Both `scripts/map.mjs` (which fails when the drawn map disagrees) and
  * `src/tenkaClassic.test.ts` read this one list.
