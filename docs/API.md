@@ -97,7 +97,7 @@ agrees; Tenka does not need Tane. What a player does with the deal is their own.
 | `tenkaCount(one, other, n)` | A count said in the singular for one and the plural otherwise: `countLands`, `countArmies`, `countCards` and `loaded` each have a `…One` line beside them |
 | `territoryNameIn(strings, key)`, `continentNameIn(strings, key)` | A territory's or a continent's name in a table of strings |
 
-The constants are in the tables under [The rules it plays](guides/rules-and-maps.md#the-rules-it-plays--ゲームのルール)
+The constants are in the tables under [The rules it plays](guides/rules-and-maps.md#the-rules-it-plays)
 and [Limits](../README.md#limits--上限と下限), with `TENKA_PHASES`, `TENKA_MOVES`, `TENKA_PLACING`,
 `TENKA_CARD_KINDS`, `TENKA_WILD` and `TENKA_NEUTRAL` for comparing by name.
 The types are `TenkaGame`, `TenkaMove`, `TenkaMoveKind`, `TenkaPhase`,
@@ -126,7 +126,7 @@ plays a whole game in the element, and returns a handle.
 | `cloth` | none: its own sea | The cloth the table is laid in: `green`, `blue`, `red`, `black` or `wood`, the family's five. `theme` is laid over it |
 | `theme` | | CSS variables set on the table itself |
 | `record` | `true` | Whether the record of the game, with saving and loading, is shown |
-| `dressing` | the plain dice and cards | How the dice and cards are drawn: [`tenkaDressing()`](guides/table-reference.md#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード) draws them with Korokoro and Toranpu |
+| `dressing` | the plain dice and cards | How the dice and cards are drawn: [`tenkaDressing()`](guides/table-reference.md#dice-and-cards-from-korokoro-and-toranpu) draws them with Korokoro and Toranpu |
 
 | Handle | What it does |
 | --- | --- |
@@ -182,4 +182,4 @@ returns), `newGame(options?)` and `setGame(game, computers?)`. Its `dressing`
 property, which an attribute cannot carry, takes `tenkaDressing()` and preserves play.
 The `options` property accepts every native table option. `defineTable(tag?)` registers
 the default or a custom tag. To style it,
-set the table's variables on `tenka-table .tk-root`: see [Theming](guides/table-reference.md#theming--テーマ設定).
+set the table's variables on `tenka-table .tk-root`: see [Theming](guides/table-reference.md#theming).

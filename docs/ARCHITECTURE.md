@@ -1,6 +1,6 @@
 # Architecture: the source tree
 
-The file-by-file tree of Tenka's source, from [the Architecture section](guides/project-notes.md#architecture--構成). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
+The file-by-file tree of Tenka's source, from [the Architecture section](guides/project-notes.md#architecture). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
 
 The rules, the map and the computer player are plain functions over plain data
 with no DOM: a game is a value, and every move returns the next one. Drawing
