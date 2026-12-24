@@ -7,7 +7,7 @@ description: 1手番の段階に従い、合法かどうかはエンジンに任
 
 ## 段階に従う
 
-手動の初期配置では席を順に回り、兵を1つずつ置きます。通常の手番は増援、攻撃、必要な占領、補強、移動数の指定へ進みます。tenkaMovesは今の段階で合法な手を返し、終了後は空になります。
+手動の初期配置では席を順に回り、部隊を1つずつ置きます。通常の手番は増援、攻撃、必要な占領、補強、移動数の指定へ進みます。tenkaMovesは今の段階で合法な手を返し、終了後は空になります。
 
 ```ts
 import {startTenka,tenkaMoves,playTenka,tenkaOver} from "@johnmorrisdotca/tenka";
@@ -23,7 +23,7 @@ console.log(game.round,game.phase,game.moves.length);
 
 ## エンジンに任せる
 
-想定した段階の順番だけで手を作りません。必須のカード交換は増援中や脱落後に必要になることがあります。占領には最低の兵数があり、補強には自分の領地の接続が必要です。戻り値のreserve、occupying、shifting、phaseを読みます。
+想定した段階の順番だけで手を作りません。必須のカード交換は増援中や脱落後に必要になることがあります。占領には最低の部隊の数があり、補強には自分の領土の接続が必要です。戻り値のreserve、occupying、shifting、phaseを読みます。
 
 ## コンピューターの選択
 

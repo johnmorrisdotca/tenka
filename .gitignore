@@ -9,3 +9,4 @@ coverage/
 !.env.example
 .readme-examples/
 .docs-examples/
+.usage/

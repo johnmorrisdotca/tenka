@@ -2,7 +2,7 @@
 // and the main controls stay where they were, there and back. Each language's words have room kept for them.
 import { expect, test } from "@playwright/test";
 
-import { serve } from "./table.mjs";
+import { serve, speak } from "./table.mjs";
 
 const BOARD = ".tk-board";
 const CONTROLS = ".setup .fam-seg, #table .tk-zoom, #table .tk-controls";
@@ -38,14 +38,12 @@ for (const width of [390, 828, 1280])
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`/${PAGE}`);
     await expect(page.locator(BOARD).first()).toBeVisible();
-    // The language buttons answer once the page's script has set them up (it marks the chosen one); a click before that does nothing.
-    await expect(page.locator('[data-lang="en"]').first()).toHaveAttribute("aria-pressed", "true");
-    await page.locator('[data-lang="en"]').first().click();
+    await speak(page, "en");
     const english = await places(page);
-    await page.locator('[data-lang="ja"]').first().click();
+    await speak(page, "ja");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     const japanese = await places(page);
-    await page.locator('[data-lang="en"]').first().click();
+    await speak(page, "en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     const back = await places(page);
     for (const [name, one] of [

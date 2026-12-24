@@ -22,12 +22,16 @@ for (const { name, url, ready } of views) {
     });
 
     test("has no automated accessibility violations", async ({ page }) => {
-      const { violations } = await new AxeBuilder({ page }).analyze();
+      // The preview frame of "Put it in your page" is the embed page, checked by itself below.
+      const { violations } = await new AxeBuilder({ page }).options({ iframes: name !== "table" }).analyze();
       expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }))).toEqual([]);
     });
 
     test("matches the desktop screenshot", async ({ page }, info) => {
-      test.skip(info.project.name !== "chromium-desk" || process.platform !== "linux", "Uses Linux Chromium fonts");
+      test.skip(
+        info.project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "x64",
+        "Uses Linux x64 Chromium fonts",
+      );
       await page.evaluate(async () => {
         await document.fonts.ready;
       });

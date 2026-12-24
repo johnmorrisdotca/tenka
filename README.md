@@ -277,9 +277,9 @@ Tenka には、それぞれ単独で使える五つの機能があります。�
 
 ### 1. The API alone / 1. API だけを使う
 
-See [The API alone](docs/guides/table-reference.md#1-the-api-alone--1-api-だけを使う) for a rules-only example.
+See [The API alone](docs/guides/table-reference.md#1-the-api-alone) for a rules-only example.
 
-ルールだけを使う例は、[API だけを使う](docs/guides/table-reference.md#1-the-api-alone--1-api-だけを使う)をご覧ください。
+ルールだけを使う例は、[API だけを使う](docs/guides/ja/table-reference.md#1-api-だけを使う)をご覧ください。
 
 ### 2. The table, in plain HTML / 2. 素の HTML でテーブルを使う
 
@@ -346,9 +346,9 @@ export function App() {
 `<div>`. It mounts in the browser after the first render, so server rendering
 draws an empty box and nothing needs a provider. In Next.js, use it from a
 client component (`"use client"`). `TenkaMap` is the map alone, for a table of
-your own: see [The React components](docs/guides/table-reference.md#the-react-components--react-コンポーネント).
+your own: see [The React components](docs/guides/table-reference.md#the-react-components).
 
-`TenkaTable` はテーブルのオプションと `<div>` の属性を props として受け取ります。初回レンダリング後にブラウザーでテーブルを配置するので、サーバー側では空の要素が描画され、プロバイダーは必要ありません。Next.js ではクライアントコンポーネント（`"use client"`）から使います。自作のテーブルで地図だけを使う場合は、[React コンポーネント](docs/guides/table-reference.md#the-react-components--react-コンポーネント)の `TenkaMap` をご覧ください。
+`TenkaTable` はテーブルのオプションと `<div>` の属性を props として受け取ります。初回レンダリング後にブラウザーでテーブルを配置するので、サーバー側では空の要素が描画され、プロバイダーは必要ありません。Next.js ではクライアントコンポーネント（`"use client"`）から使います。自作のテーブルで地図だけを使う場合は、[React コンポーネント](docs/guides/ja/table-reference.md#react-コンポーネント)の `TenkaMap` をご覧ください。
 
 ### 5. Vue
 
@@ -544,9 +544,9 @@ The full reference and examples are in the linked guide. See [The map](./docs/th
 <br><em>The table dressed in Korokoro's dice and Toranpu's cards.</em>
 <br><em>Korokoro のダイスと Toranpu のカードで装飾したテーブルです。</em>
 
-See [Dice and cards from Korokoro and Toranpu](docs/guides/table-reference.md#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード) for setup and options.
+See [Dice and cards from Korokoro and Toranpu](docs/guides/table-reference.md#dice-and-cards-from-korokoro-and-toranpu) for setup and options.
 
-設定方法とオプションは、[Korokoro のダイスと Toranpu のカード](docs/guides/table-reference.md#dice-and-cards-from-korokoro-and-toranpu--korokoro-のダイスと-toranpu-のカード)をご覧ください。
+設定方法とオプションは、[Korokoro のダイスと Toranpu のカード](docs/guides/ja/table-reference.md#korokoro-のダイスと-toranpu-のカード)をご覧ください。
 
 ## Guides / ガイド
 
@@ -573,15 +573,15 @@ The [documentation](https://johnmorrisdotca.github.io/tenka/docs/) includes bili
 
 [ドキュメント](https://johnmorrisdotca.github.io/tenka/docs/)には、英語と日本語のガイド、サイト内検索、シグネチャ、引数、戻り値、検証済みの使用例があります。`pnpm docs:site` でソースから作成します。[API 索引](https://johnmorrisdotca.github.io/tenka/api.html)では、各エクスポートへのアンカーが引き続き使えます。
 
-See [API entry points and common calls](docs/guides/table-reference.md#api--api-リファレンス).
+See [API entry points and common calls](docs/guides/table-reference.md#api).
 
-[API のエントリーポイントと主な関数](docs/guides/table-reference.md#api--api-リファレンス)をご覧ください。
+[API のエントリーポイントと主な関数](docs/guides/ja/table-reference.md#api-リファレンス)をご覧ください。
 
 ## Theming / テーマ設定
 
-See [Theming](docs/guides/table-reference.md#theming--テーマ設定) for CSS variables, light and dark values, and table cloths.
+See [Theming](docs/guides/table-reference.md#theming) for CSS variables, light and dark values, and table cloths.
 
-CSS 変数、ライト表示とダーク表示の値、テーブルのクロスについては[テーマ設定](docs/guides/table-reference.md#theming--テーマ設定)をご覧ください。
+CSS 変数、ライト表示とダーク表示の値、テーブルのクロスについては[テーマ設定](docs/guides/ja/table-reference.md#テーマ設定)をご覧ください。
 
 ## Limits / 上限と下限
 
@@ -600,33 +600,33 @@ CSS 変数、ライト表示とダーク表示の値、テーブルのクロス�
 
 ## Accessibility / アクセシビリティ
 
-See [Accessibility](docs/guides/table-reference.md#accessibility--アクセシビリティ) for keyboard controls, screen reader announcements, target sizes and motion settings.
+See [Accessibility](docs/guides/table-reference.md#accessibility) for keyboard controls, screen reader announcements, target sizes and motion settings.
 
-キーボード操作、スクリーンリーダーでの読み上げ、操作対象の大きさ、動きの設定については[アクセシビリティ](docs/guides/table-reference.md#accessibility--アクセシビリティ)をご覧ください。
+キーボード操作、スクリーンリーダーでの読み上げ、操作対象の大きさ、動きの設定については[アクセシビリティ](docs/guides/ja/table-reference.md#アクセシビリティ)をご覧ください。
 
 ## Browser support / 対応ブラウザー
 
-See [Browser support](docs/guides/table-reference.md#browser-support--対応ブラウザー) for browser and runtime requirements.
+See [Browser support](docs/guides/table-reference.md#browser-support) for browser and runtime requirements.
 
-ブラウザーと実行環境の要件は、[対応ブラウザー](docs/guides/table-reference.md#browser-support--対応ブラウザー)をご覧ください。
+ブラウザーと実行環境の要件は、[対応ブラウザー](docs/guides/ja/table-reference.md#対応ブラウザー)をご覧ください。
 
 ## Languages / 対応言語
 
-Tenka supports English, Japanese and French. See [Languages](docs/guides/table-reference.md#languages--対応言語) for language settings and custom strings.
+Tenka supports English, Japanese and French. See [Languages](docs/guides/table-reference.md#languages) for language settings and custom strings.
 
-Tenka は英語、日本語、フランス語に対応しています。言語の設定と独自の文字列については[対応言語](docs/guides/table-reference.md#languages--対応言語)をご覧ください。
+Tenka は英語、日本語、フランス語に対応しています。言語の設定と独自の文字列については[対応言語](docs/guides/ja/table-reference.md#対応言語)をご覧ください。
 
 ## Roadmap / 今後の予定
 
-See the [roadmap](docs/guides/project-notes.md#roadmap--今後の予定) for planned rules, maps and table features.
+See the [roadmap](docs/guides/project-notes.md#roadmap) for planned rules, maps and table features.
 
-予定しているルール、地図、テーブルの機能については[今後の予定](docs/guides/project-notes.md#roadmap--今後の予定)をご覧ください。
+予定しているルール、地図、テーブルの機能については[今後の予定](docs/guides/ja/project-notes.md#今後の予定)をご覧ください。
 
 ## Architecture / 構成
 
-See [Architecture](docs/guides/project-notes.md#architecture--構成) for the rules, map and rendering entry points.
+See [Architecture](docs/guides/project-notes.md#architecture) for the rules, map and rendering entry points.
 
-ルール、地図、描画のエントリーポイントについては[構成](docs/guides/project-notes.md#architecture--構成)をご覧ください。
+ルール、地図、描画のエントリーポイントについては[構成](docs/guides/ja/project-notes.md#構成)をご覧ください。
 
 <a name="the-name"></a>
 
@@ -664,68 +664,147 @@ issue and we will add you.
 
 ### The family / 関連パッケージ
 
-<!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
-Tenka is one of thirty-two packages, each made for the same site, each at
-[github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). The code of every one is MIT.
+<!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
+Tenka is one of forty-nine packages, all made for the same site. Each is at
+[github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Each is MIT unless it says otherwise.
 
-**Games — board**
+Tenka は、同じサイトのために作られた 49 個のパッケージの一つです。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
 
-- [Domino](https://github.com/johnmorrisdotca/domino) (ドミノ): dominoes and Mexican Train. [Demo](https://johnmorrisdotca.github.io/domino/).
-- [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人): five hidden-rank strategy games with pass-the-device play. [Demo](https://johnmorrisdotca.github.io/gunjin/).
-- [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ): one rules engine for abstract board games, from gomoku and Reversi to Go and checkers. [Demo](https://johnmorrisdotca.github.io/narabe/).
-- [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六): backgammon and its variants, with the doubling cube and match play. [Demo](https://johnmorrisdotca.github.io/sugoroku/).
-- [Tenka](https://github.com/johnmorrisdotca/tenka) (天下): world conquest for two to six, on a map of the real world. [Demo](https://johnmorrisdotca.github.io/tenka/).
+**Games — board / ボードゲーム**
 
-**Games — cards & tiles**
+- [Domino](https://github.com/johnmorrisdotca/domino) (ドミノ), [demo](https://johnmorrisdotca.github.io/domino/): dominoes and Mexican Train.
+  ドミノとメキシカントレイン。
+- [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人), [demo](https://johnmorrisdotca.github.io/gunjin/): hidden-rank strategy games.
+  駒の階級を隠して遊ぶ戦略ゲーム。
+- [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ), [demo](https://johnmorrisdotca.github.io/narabe/): abstract board games on one engine.
+  一つのエンジンで動くアブストラクトゲーム。
+- [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六), [demo](https://johnmorrisdotca.github.io/sugoroku/): backgammon and its variants.
+  バックギャモンとその派生ルール。
+- [Tenka](https://github.com/johnmorrisdotca/tenka) (天下), [demo](https://johnmorrisdotca.github.io/tenka/): a conquest game on a real map.
+  実際の地図で遊ぶ征服ゲーム。
 
-- [Hitotsu](https://github.com/johnmorrisdotca/hitotsu) (一つ): a colour-card shedding game for two to eight, with the house rules people play. [Demo](https://johnmorrisdotca.github.io/hitotsu/).
-- [Jarajara](https://github.com/johnmorrisdotca/jarajara) (ジャラジャラ): mahjong tiles drawn as SVG, stacked layouts, and the matching solitaire Awase. [Demo](https://johnmorrisdotca.github.io/jarajara/).
-- [Kumimoji](https://github.com/johnmorrisdotca/kumimoji) (組み文字): a crossword tile race, in English and Japanese kana. [Demo](https://johnmorrisdotca.github.io/kumimoji/).
-- [Toranpu](https://github.com/johnmorrisdotca/toranpu) (トランプ): a deck of playing cards, card games with computer players, and solitaires. [Demo](https://johnmorrisdotca.github.io/toranpu/).
+**Games — cards & tiles / カードと牌のゲーム**
 
-**Games — puzzles**
+- [Fuda Cards](https://github.com/johnmorrisdotca/fuda-cards) (札), [demo](https://johnmorrisdotca.github.io/fuda-cards/): frames for collectible cards.
+  コレクション用のカード枠。
+- [Hitotsu](https://github.com/johnmorrisdotca/hitotsu) (一つ), [demo](https://johnmorrisdotca.github.io/hitotsu/): a coloured-card shedding game.
+  色つきのカードを出し切るゲーム。
+- [Jarajara](https://github.com/johnmorrisdotca/jarajara) (ジャラジャラ), [demo](https://johnmorrisdotca.github.io/jarajara/): mahjong tiles as SVG.
+  SVG の麻雀牌。
+- [Kumimoji](https://github.com/johnmorrisdotca/kumimoji) (組み文字), [demo](https://johnmorrisdotca.github.io/kumimoji/): a fast crossword tile game.
+  文字タイルをクロスワードのように並べて速さを競うゲーム。
+- [Toranpu](https://github.com/johnmorrisdotca/toranpu) (トランプ), [demo](https://johnmorrisdotca.github.io/toranpu/): playing cards and solitaire.
+  トランプとソリティア。
 
-- [Houseki](https://github.com/johnmorrisdotca/houseki) (宝石): gem and stone matching puzzles: falling triplets, stone collapse, colour chains and gem swap. [Demo](https://johnmorrisdotca.github.io/houseki/).
-- [Jirai](https://github.com/johnmorrisdotca/jirai) (地雷): minesweeper on shaped grids with verified no-guess boards. [Demo](https://johnmorrisdotca.github.io/jirai/).
-- [Karakuri](https://github.com/johnmorrisdotca/karakuri) (からくり): eight hyper-casual puzzle games, some of them physics: draw a shield, pull pins, cut ropes, slide blocks, pour tubes. [Demo](https://johnmorrisdotca.github.io/karakuri/).
-- [Kazu](https://github.com/johnmorrisdotca/kazu) (数): grid number puzzles: Sudoku and its variants, Futoshiki and Skyscrapers. [Demo](https://johnmorrisdotca.github.io/kazu/).
-- [Kyuubu](https://github.com/johnmorrisdotca/kyuubu) (キューブ): a turning cube for the browser, 2×2 to 7×7, with record solves to replay. [Demo](https://johnmorrisdotca.github.io/kyuubu/).
-- [Meikyuu](https://github.com/johnmorrisdotca/meikyuu) (迷宮): mazes on squares, hexagons, triangles and circles, made from a seed and drawn through with a finger or the mouse. [Demo](https://johnmorrisdotca.github.io/meikyuu/).
-- [Suido](https://github.com/johnmorrisdotca/suido) (水道): a pipe puzzle: turn the pieces until the water reaches every drain. [Demo](https://johnmorrisdotca.github.io/suido/).
-- [Tobiishi](https://github.com/johnmorrisdotca/tobiishi) (飛び石): peg solitaire with nine boards and seeded solvable challenges. [Demo](https://johnmorrisdotca.github.io/tobiishi/).
-- [Tsunagi](https://github.com/johnmorrisdotca/tsunagi) (繋ぎ): a line-joining logic puzzle whose every level has exactly one answer. [Demo](https://johnmorrisdotca.github.io/tsunagi/).
+**Games — puzzles / パズルゲーム**
 
-**Games — dice & random**
+- [Houseki](https://github.com/johnmorrisdotca/houseki) (宝石), [demo](https://johnmorrisdotca.github.io/houseki/): gem matching puzzles.
+  宝石をそろえるパズル。
+- [Jirai](https://github.com/johnmorrisdotca/jirai) (地雷), [demo](https://johnmorrisdotca.github.io/jirai/): minesweeper with no guessing.
+  当てずっぽうに頼らず解けるマインスイーパー。
+- [Karakuri](https://github.com/johnmorrisdotca/karakuri) (からくり), [demo](https://johnmorrisdotca.github.io/karakuri/): eight hyper-casual puzzles.
+  手軽に遊べる8種類のパズル。
+- [Kazu](https://github.com/johnmorrisdotca/kazu) (数), [demo](https://johnmorrisdotca.github.io/kazu/): Sudoku and other number puzzles.
+  ナンプレなどの数字パズル。
+- [Kyuubu](https://github.com/johnmorrisdotca/kyuubu) (キューブ), [demo](https://johnmorrisdotca.github.io/kyuubu/): a cube puzzle, 2×2 to 7×7.
+  回して遊ぶキューブパズル（2×2〜7×7）。
+- [Meikyuu](https://github.com/johnmorrisdotca/meikyuu) (迷宮), [demo](https://johnmorrisdotca.github.io/meikyuu/): mazes on grids of many shapes.
+  さまざまな形のマスで作る迷路。
+- [Suido](https://github.com/johnmorrisdotca/suido) (水道), [demo](https://johnmorrisdotca.github.io/suido/): a pipe puzzle.
+  パイプをつなぐパズル。
+- [Tobiishi](https://github.com/johnmorrisdotca/tobiishi) (飛び石), [demo](https://johnmorrisdotca.github.io/tobiishi/): peg solitaire.
+  ペグ・ソリティア。
+- [Tsunagi](https://github.com/johnmorrisdotca/tsunagi) (繋ぎ), [demo](https://johnmorrisdotca.github.io/tsunagi/): a connect-the-pairs puzzle.
+  線をつなぐ論理パズル。
 
-- [Korokoro](https://github.com/johnmorrisdotca/korokoro) (コロコロ): dice, with notation, exact odds, real sounds and the dice of many games. [Demo](https://johnmorrisdotca.github.io/korokoro/).
-- [Tane](https://github.com/johnmorrisdotca/tane) (種): seeded random numbers and daily seeds, the same in every browser and on every server. [Demo](https://johnmorrisdotca.github.io/tane/).
+**Games — dice & random / ダイスと乱数**
 
-**Language**
+- [Korokoro](https://github.com/johnmorrisdotca/korokoro) (コロコロ), [demo](https://johnmorrisdotca.github.io/korokoro/): dice and their odds.
+  ダイスと出目の確率。
+- [Tane](https://github.com/johnmorrisdotca/tane) (種), [demo](https://johnmorrisdotca.github.io/tane/): seeded random numbers.
+  シード値で再現できる乱数。
 
-- [Bushu](https://github.com/johnmorrisdotca/bushu) (部首): find a kanji by the parts it is made of. [Demo](https://johnmorrisdotca.github.io/bushu/).
-- [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し): a drawer of small Japanese text tools: era dates, kanji numerals, readings and sentence difficulty. [Demo](https://johnmorrisdotca.github.io/hikidashi/).
-- [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉): word lists and word-game rules in English, French, German and Japanese. [Demo](https://johnmorrisdotca.github.io/kotoba/).
+**Language / ことばと文字**
 
-**Geography & data**
+- [Bushu](https://github.com/johnmorrisdotca/bushu) (部首), [demo](https://johnmorrisdotca.github.io/bushu/): find a kanji by its parts.
+  漢字を部品から探す。
+- [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し), [demo](https://johnmorrisdotca.github.io/hikidashi/): tools for Japanese text.
+  日本語の文章に使える小さなツール。
+- [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書), [demo](https://johnmorrisdotca.github.io/jisho/): Japanese words and kanji.
+  日本語の単語と漢字。
+- [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉), [demo](https://johnmorrisdotca.github.io/kotoba/): word lists and word-game rules.
+  単語リストとことば遊びのルール。
+- [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り), [demo](https://johnmorrisdotca.github.io/nanori/): Japanese names for test data.
+  テストデータ用の日本人の名前。
 
-- [address-plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス): parse and format addresses in the United States, Canada, Japan, Australia, France, Germany and the United Kingdom. [Demo](https://johnmorrisdotca.github.io/address-plus/).
-- [Chizu](https://github.com/johnmorrisdotca/chizu) (地図): maps of the world and of countries' regions, in English and Japanese, with a quiz and callouts. [Demo](https://johnmorrisdotca.github.io/chizu/).
-- [Hata](https://github.com/johnmorrisdotca/hata) (旗): country and regional flags as SVG, at their true proportions and keyed by ISO code. [Demo](https://johnmorrisdotca.github.io/hata/).
-- [Kuni](https://github.com/johnmorrisdotca/kuni) (国): countries and their regions, with ISO codes and names in English and Japanese. [Demo](https://johnmorrisdotca.github.io/kuni/).
+**Space Program X**
 
-**Sports**
+- [Chikyu Earth](https://github.com/johnmorrisdotca/chikyu-earth) (地球), [demo](https://johnmorrisdotca.github.io/chikyu-earth/): a line-drawn globe.
+  線画の地球儀。
+- [Hoshi Stars](https://github.com/johnmorrisdotca/hoshi-stars) (星), [demo](https://johnmorrisdotca.github.io/hoshi-stars/): stars, constellations and sky maps.
+  恒星、星座、星図。
+- [Uchusen Rockets](https://github.com/johnmorrisdotca/uchusen-rockets) (宇宙船), [demo](https://johnmorrisdotca.github.io/uchusen-rockets/): rocket drawings and 3D views.
+  ロケットの図と3D表示。
+- [Wakusei Planets](https://github.com/johnmorrisdotca/wakusei-planets) (惑星), [demo](https://johnmorrisdotca.github.io/wakusei-planets/): the Sun, planets and moons.
+  太陽、惑星、衛星。
 
-- [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具): sports emblems as SVG: trophies, medals, crests, and the ball and gear of every sport, with optional 3D turning. [Demo](https://johnmorrisdotca.github.io/dougu-sports/).
-- [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場): sports fields, rinks, courts and ballparks drawn to scale as SVG, with each team and the score on them. [Demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/).
-- [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手): sports jerseys, sweaters, kits, caps, helmets and retired-number banners as SVG, front and back, with optional 2.5D turning. [Demo](https://johnmorrisdotca.github.io/senshu-jerseys/).
-- [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦): a sport-agnostic tournament bracket, drawn as SVG, from a list of ties. [Demo](https://johnmorrisdotca.github.io/taisen-brackets/).
+**Geography & data / 地理とデータ**
 
-**Developer tools**
+- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): address parsing and formatting.
+  住所の解析と整形。
+- [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
+  世界と各地域の地図。
+- [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computer, phone and console drawings.
+  コンピューター、携帯電話、ゲーム機の図。
+- [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
+  SVG の旗。
+- [Kinshu](https://github.com/johnmorrisdotca/kinshu) (金種), [demo](https://johnmorrisdotca.github.io/kinshu/): currencies, cash and exchange rates.
+  通貨、現金、為替レート。
+- [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and calendars as SVG.
+  SVG のカレンダーアイコンと月間カレンダー。
+- [Kuni](https://github.com/johnmorrisdotca/kuni) (国), [demo](https://johnmorrisdotca.github.io/kuni/): countries and their regions.
+  世界の国と行政区画。
 
-- [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ): seeded test data and REST APIs for frontend development, with latency and error drills. [Demo](https://spxis.github.io/rest-in-pieces/).
+**Sports / スポーツ**
+
+- [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具), [demo](https://johnmorrisdotca.github.io/dougu-sports/): sports emblems and gear as SVG.
+  SVG のスポーツのエンブレムと用具。
+- [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場), [demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/): sports venues drawn to scale.
+  縮尺どおりに描いた競技場。
+- [Meigen Sports](https://github.com/johnmorrisdotca/meigen-sports) (名言), [demo](https://johnmorrisdotca.github.io/meigen-sports/): sports quotations and history.
+  スポーツの名言と歴史。
+- [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手), [demo](https://johnmorrisdotca.github.io/senshu-jerseys/): sports jerseys and kits as SVG.
+  SVG のスポーツ用ジャージとユニフォーム。
+- [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦), [demo](https://johnmorrisdotca.github.io/taisen-brackets/): tournament brackets as SVG.
+  SVG のトーナメント表。
+
+**Emblems & heraldry / 紋章と図案**
+
+- [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (家紋), [demo](https://johnmorrisdotca.github.io/kamon-crests/): Japanese family crests as SVG.
+  日本の家紋を SVG で。
+
+**Fonts / フォント**
+
+- [Asanova](https://github.com/johnmorrisdotca/asanova) (アサノヴァ), [demo](https://johnmorrisdotca.github.io/asanova/): a single-case Latin and kana display font.
+  欧文大文字とかなの見出し用書体。
+- [Kamon Font](https://github.com/johnmorrisdotca/kamon-font) (家紋フォント), [demo](https://johnmorrisdotca.github.io/kamon-font/): Japanese family crests as a font. Not on npm yet.
+  日本の家紋を収録したフォント。npm ではまだ公開していません。
+- [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ), [demo](https://johnmorrisdotca.github.io/michroma-jp/): a wide Latin and kana display font.
+  横長の欧文・かなの見出し用書体。
+- [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター), [demo](https://johnmorrisdotca.github.io/moji-editor/): an open-source glyph editor.
+  フォントの字形を描くオープンソースのエディター。
+
+**Developer tools / 開発ツール**
+
+- [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ), [demo](https://spxis.github.io/rest-in-pieces/): seeded test data and REST APIs.
+  シード値で再現できるテストデータと REST API。
+- [SumiLabu Client](https://github.com/johnmorrisdotca/sumilabu-client) (スミラブ・クライアント), [demo](https://johnmorrisdotca.github.io/sumilabu-client/): a ticket and telemetry client.
+  チケットとテレメトリーのクライアント。
 
 
-**This package is Tenka.** The demos of all thirty-two share one header and footer, so each links the rest.
+**This package is Tenka.** All forty-nine demos share one header and footer and link to each other.
+
+**このパッケージは Tenka です。** 49 個のデモはすべて同じヘッダーとフッターを使い、どのデモからもほかのデモに移れます。
 <!-- family:end -->
 
 ## Development / 開発

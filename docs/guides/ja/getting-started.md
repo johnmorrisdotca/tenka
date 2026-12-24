@@ -5,7 +5,7 @@ order: 1
 description: Tenkaを入れ、シードでゲームを始め、可能な手を1手進めます。
 ---
 
-Tenkaは2〜6人用の、シードから始まる世界征服ゲームのエンジンです。基本機能はデータだけを使い、DOM、時計、実行時の依存パッケージは不要です。別の卓用エントリーで表示と操作を行えます。
+Tenkaは2〜6人用の、シードから始まる世界征服ゲームのエンジンです。基本機能はデータだけを使い、DOM、時計、実行時の依存パッケージは不要です。別のテーブル用エントリーで表示と操作を行えます。
 
 ## インストール
 
@@ -31,4 +31,4 @@ startTenkaの引数はラウンド数、プレイヤー名、シードの順で�
 
 ## 次の使い方
 
-[手番](play-a-turn.md)、[戦いとカード](battles-and-cards.md)、[棋譜](save-and-replay.md)、[日替わり](daily-games.md)、[卓と埋め込み](mount-and-embed.md)、[公開API](entry:main)へ進めます。
+[手番](play-a-turn.md)、[戦いとカード](battles-and-cards.md)、[棋譜](save-and-replay.md)、[日替わり](daily-games.md)、[テーブルと埋め込み](mount-and-embed.md)、[公開API](entry:main)へ進めます。

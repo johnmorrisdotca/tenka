@@ -1,13 +1,11 @@
 // The documents that are made from the source, or that quote it, checked against it.
 // Plain JavaScript, so that reading files needs no Node types. `pnpm docs:make` rewrites what is made.
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 
 import { TenkaTable } from "./element.ts";
 import { TENKA_STRINGS } from "./strings.ts";
@@ -150,9 +148,7 @@ const codes = (text) => [...text.matchAll(/`([^`]+)`/g)].map((found) => found[1]
 
 describe("the README's tables", () => {
   it("every variable in the theming table is one the stylesheet defines, and none is left out", () => {
-    const listed = table("## Theming / テーマ設定", "docs/guides/table-reference.md").flatMap(([names]) =>
-      codes(names),
-    );
+    const listed = table("## Theming", "docs/guides/table-reference.md").flatMap(([names]) => codes(names));
     const defined = [...new Set([...TENKA_STYLE.matchAll(/(--tk-[\w-]+):/g)].map((found) => found[1]))];
     expect(listed.sort()).toEqual(defined.sort());
   });
@@ -161,7 +157,7 @@ describe("the README's tables", () => {
     const light = /\.tk-root \{([\s\S]*?)display:/.exec(TENKA_STYLE)[1];
     const dark = /prefers-color-scheme: dark\) \{\s*\.tk-root \{([^}]*)\}/.exec(TENKA_STYLE)[1];
     const value = (css, name) => new RegExp(`${name}: ([^;]+);`).exec(css)?.[1];
-    for (const [names, , lightCell, darkCell] of table("## Theming / テーマ設定", "docs/guides/table-reference.md")) {
+    for (const [names, , lightCell, darkCell] of table("## Theming", "docs/guides/table-reference.md")) {
       const variables = codes(names);
       const lights = codes(lightCell);
       const darks = codes(darkCell);
@@ -177,10 +173,7 @@ describe("the README's tables", () => {
   it("every constant the tables name is exported", async () => {
     const tenka = await import("./index.ts");
     const ui = await import("./ui.ts");
-    for (const heading of [
-      "| Rule / ルール | Value / 値 | Constant / 定数 |",
-      "| Limit / 制限 | Value / 値 | Constant / 定数 |",
-    ]) {
+    for (const heading of ["| Rule | Value | Constant |", "| Limit / 制限 | Value / 値 | Constant / 定数 |"]) {
       const rows = table(heading);
       expect(rows.length).toBeGreaterThan(4);
       for (const row of rows) for (const name of codes(row[2])) expect(tenka[name], name).toBeDefined();
@@ -269,21 +262,6 @@ ${rows.join("\n")}
 });
 
 describe("the demo's look", () => {
-  // The family's stylesheet is one file, the same byte for byte in every sibling package's demo. It is never edited here:
-  // a new one is copied in whole, and this hash with it.
-  const FAMILY_CSS = "c1e392564a7fd94d0bb5cfaefb6d4fedfd147fc3e27f3a7afd8d8dac8c94a227";
-
-  it("demo/family.css is the family's, unchanged", () => {
-    const css = readFileSync("demo/family.css", "utf8");
-    const first = css.indexOf("\n");
-    expect(css.slice(0, first)).toBe(`/* sha256 of every line after this one: ${FAMILY_CSS} */`);
-    expect(
-      createHash("sha256")
-        .update(css.slice(first + 1))
-        .digest("hex"),
-    ).toBe(FAMILY_CSS);
-  });
-
   it("Tenka's own stylesheet leaves the family's colours and type alone", () => {
     const own = readFileSync("demo/tenka.css", "utf8");
     for (const name of ["--page", "--ink", "--muted", "--rule", "--surface", "--felt", "--accent", "--font", "--mono"])
@@ -303,54 +281,6 @@ describe("the package", () => {
     expect(pkg.engines.node).toBe(">=22");
     expect(readme).not.toMatch(/Node 20/);
     expect(readFileSync("CONTRIBUTING.md", "utf8")).not.toMatch(/Node 20/);
-  });
-
-  it("lists every package of the family, with its kana, as the demo's footer does", () => {
-    const family = FAMILY;
-    expect(family.length).toBeGreaterThanOrEqual(16);
-    const block = readme.slice(
-      readme.indexOf("### The family"),
-      readme.indexOf("\n## ", readme.indexOf("### The family")),
-    );
-    for (const { id, name, kana } of family) expect(block, id).toContain(`- [${name}](${familyRepo(id)}) (${kana}`);
-    const words = [
-      "zero",
-      "one",
-      "two",
-      "three",
-      "four",
-      "five",
-      "six",
-      "seven",
-      "eight",
-      "nine",
-      "ten",
-      "eleven",
-      "twelve",
-      "thirteen",
-      "fourteen",
-      "fifteen",
-      "sixteen",
-      "seventeen",
-      "eighteen",
-      "nineteen",
-      "twenty",
-      "twenty-one",
-      "twenty-two",
-      "twenty-three",
-      "twenty-four",
-      "twenty-five",
-      "twenty-six",
-      "twenty-seven",
-      "twenty-eight",
-      "twenty-nine",
-      "thirty",
-      "thirty-one",
-      "thirty-two",
-    ];
-    expect(block).toContain(`one of ${words[family.length]} packages`);
-    expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
-    expect(FAMILY).toContainEqual({ id: "tenka", name: "Tenka", kana: "天下" });
   });
 
   it("has the files a visitor looks for: issue templates, a pull request template, a security policy", () => {

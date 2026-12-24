@@ -20,11 +20,11 @@
     },
     "./ui": {
       "en": "Browser table and SVG",
-      "ja": "ブラウザーの卓とSVG"
+      "ja": "ブラウザーのテーブルとSVG"
     },
     "./react": {
       "en": "React table",
-      "ja": "Reactの卓"
+      "ja": "Reactのテーブル"
     },
     "./dressing": {
       "en": "Dice and card dressing",
@@ -32,11 +32,11 @@
     },
     "./element": {
       "en": "Table element",
-      "ja": "卓の要素"
+      "ja": "テーブルの要素"
     },
     "./element/define": {
       "en": "Register the table",
-      "ja": "卓の登録"
+      "ja": "テーブルの登録"
     }
   }
 }

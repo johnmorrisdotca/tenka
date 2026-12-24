@@ -6,6 +6,15 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The demo has "Put it in your page": choose a map, the players, the length and a size, see the result and copy the code for HTML, an ES module, React, Vue or an iframe.
+- A tested guide to using the package in your own project, and Japanese versions of every guide.
+
+### Changed
+
+- The demo, the builder and the embed page carry the family's page header and credit line, from Kazoku UI.
+
 ## [2.5.1] - 2026-12-23
 
 ### Changed

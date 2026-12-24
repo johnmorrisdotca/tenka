@@ -3,13 +3,14 @@
 /* global familyHelp, familyLanguage */
 import { tenkaDailySeed, tenkaFromJSON, tenkaToJSON } from "./dist/index.js";
 import { mountTenka } from "./dist/ui.js";
+import { mountPanel } from "./embed-panel.js";
 
 // The page's own words, in the two languages the table speaks. Set as text, never as HTML.
 const WORDS = {
   en: {
     pageBuilder: "Build an embed",
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pitch:
       "World conquest for two to six, on a map of the real world. Tap your territories to place armies; to attack or to move, tap where from, then where to.",
     name: "Tenka (天下) is Japanese for all under heaven: the whole realm.",
@@ -39,17 +40,23 @@ const WORDS = {
     trySeed: "The same deal every time: a game from a seed",
     trySix: "Six round the table, to the last player standing",
     foot: "Every deal and die comes from the game's seed. Your game stays on this device. The map is drawn from Natural Earth, which is in the public domain.",
+    embedTitle: "Put it in your page",
+    embedText: "Choose a table, then copy the code for your page.",
+    displaySize: "Size",
+    sizeSmall: "Small",
+    sizeMedium: "Medium",
+    sizeLarge: "Large",
     seats: ["You", "Kaze", "Yama", "Umi", "Sora", "Mori"],
     people: ["Ann", "Ben", "Cho"],
   },
   ja: {
-    pageBuilder: "埋め込みを作る",
+    pageBuilder: "埋め込み",
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch:
-      "実在の世界地図で遊ぶ、2〜6人用の世界征服ゲームです。自分の領土をタップして部隊を置きます。攻撃や移動は、出発する領土、目的の領土の順にタップします。",
+      "実際の世界地図で遊ぶ、2〜6人用の世界征服ゲームです。自分の領土をタップして部隊を置きます。攻撃や移動は、出発する領土、目的の領土の順にタップします。",
     name: "「天下」は、天の下のすべて、つまり世の中全体を表す言葉です。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     players: "人数",
     length: "長さ",
     rounds10: "10ラウンド",
@@ -75,6 +82,12 @@ const WORDS = {
     trySeed: "毎回同じ配置: シードを指定したゲーム",
     trySix: "6人で、最後の1人になるまで",
     foot: "配置もダイスも、すべてゲームのシードから決まります。ゲームはこの端末にだけ保存されます。地図は Natural Earth（パブリックドメイン）をもとに描いています。",
+    embedTitle: "自分のページに入れる",
+    embedText: "テーブルを選んで、ページ用のコードをコピーできます。",
+    displaySize: "表示の大きさ",
+    sizeSmall: "小",
+    sizeMedium: "中",
+    sizeLarge: "大",
     seats: ["あなた", "風", "山", "海", "空", "森"],
     people: ["アン", "ベン", "チョウ"],
   },
@@ -284,3 +297,4 @@ function docsLink(lang) {
     ?.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink(language.lang);
+mountPanel();

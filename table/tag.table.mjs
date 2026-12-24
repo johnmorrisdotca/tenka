@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 
 import { tenkaDailySeed } from "../dist/index.js";
-import { open, ROOT, sound, tap } from "./table.mjs";
+import { open, ROOT, sound, speak, tap } from "./table.mjs";
 
 test("the table in a tag is on the page, played by the computer in turn, and speaks the page's language", async ({
   page,
@@ -14,9 +14,9 @@ test("the table in a tag is on the page, played by the computer in turn, and spe
   await expect(tag.locator('[data-testid="tk-player"]')).toHaveCount(2);
   await expect(tag.locator('[data-testid="tk-record"]')).toHaveCount(0);
   await expect(tag.locator(".tk-status")).toContainText("of 10.");
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(tag.locator(".tk-status")).toContainText("全10ラウンド");
-  await tap(page, '[data-lang="en"]');
+  await speak(page, "en");
   await expect(tag.locator(".tk-status")).toContainText("of 10.");
   await sound(page, errors);
 });
