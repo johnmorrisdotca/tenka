@@ -27,7 +27,7 @@ For a page that allows no scripts. The frame stores nothing. Its height fits the
 <!doctype html>
 <meta charset="utf-8">
 <title>Tenka in a frame</title>
-<iframe src="https://johnmorrisdotca.github.io/tenka/embed/?map=world&amp;seats=3&amp;rounds=20&amp;size=medium" title="Tenka world conquest table" width="480" height="1000" style="border:0;max-width:100%" loading="lazy"></iframe>
+<iframe src="https://johnmorrisdotca.github.io/tenka/embed/?map=world&amp;seats=3&amp;rounds=20&amp;size=medium" title="Tenka world conquest table" width="480" height="835" style="border:0;max-width:100%" loading="lazy"></iframe>
 ```
 
 ## Vite

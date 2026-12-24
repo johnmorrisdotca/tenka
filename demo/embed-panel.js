@@ -1,6 +1,6 @@
 // The demo's "Put it in your page": Kazoku UI's embed panel, filled with this table's choices and code.
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
-import { embedAddress, HEIGHTS, snippet, USUAL, WIDTHS } from "./snippets.js";
+import { embedAddress, heightFor, snippet, USUAL, WIDTHS } from "./snippets.js";
 
 export function mountPanel() {
   const panel = document.getElementById("embed-panel");
@@ -18,6 +18,8 @@ export function mountPanel() {
     for (const [key, row] of Object.entries(rows))
       for (const button of row.children)
         button.setAttribute("aria-pressed", String(button.dataset.value === choices[key]));
+    panel.setAttribute("size", String(WIDTHS[choices.size]));
+    panel.setAttribute("aspect", String(heightFor(choices) / WIDTHS[choices.size]));
     panel.openHref = embedAddress(now(), "");
     panel.update();
   };
@@ -36,7 +38,7 @@ export function mountPanel() {
     frame.src = embedAddress(now(), "");
     frame.title = "Tenka";
     frame.width = String(WIDTHS[choices.size]);
-    frame.height = String(HEIGHTS[choices.size]);
+    frame.height = String(heightFor(choices));
     frame.dataset.testid = "embed-preview";
     return frame;
   };

@@ -5,9 +5,13 @@ const CDN = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tenka@2/dist/element-
 const DEFINE = "@johnmorrisdotca/tenka/element/define";
 const TITLES = { en: "Tenka world conquest table", ja: "天下の世界征服テーブル" };
 
-/** The frame's width and height at each size, in pixels: room for the table and the credit line under it. */
+/** The frame's width at each size, in pixels. */
 export const WIDTHS = { small: 320, medium: 480, large: 640 };
-export const HEIGHTS = { small: 900, medium: 1000, large: 1100 };
+
+/** The frame's height in pixels: room for the table and the credit line, with a row for each player and a taller map of Europe. */
+export function heightFor({ map, seats, size }) {
+  return { small: 770, medium: 780, large: 840 }[size] + (seats - 2) * 55 + (map === "europe" ? 300 : 0);
+}
 
 export const USUAL = { map: "world", seats: "3", rounds: "20", size: "medium", lang: "en" };
 
@@ -62,7 +66,7 @@ ${object(choices, "    ")}
 }).mount("#world");`;
 
 const iframe = (choices, base) =>
-  `<iframe src="${escaped(embedAddress(choices, base))}" title="${TITLES[choices.lang]}" width="${WIDTHS[choices.size]}" height="${HEIGHTS[choices.size]}" style="border:0;max-width:100%" loading="lazy"></iframe>`;
+  `<iframe src="${escaped(embedAddress(choices, base))}" title="${TITLES[choices.lang]}" width="${WIDTHS[choices.size]}" height="${heightFor(choices)}" style="border:0;max-width:100%" loading="lazy"></iframe>`;
 
 const KINDS = { html, module, react, vue, iframe };
 
