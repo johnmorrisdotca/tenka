@@ -28,7 +28,10 @@ for (const { name, url, ready } of views) {
     });
 
     test("matches the desktop screenshot", async ({ page }, info) => {
-      test.skip(info.project.name !== "chromium-desk" || process.platform !== "linux", "Uses Linux Chromium fonts");
+      test.skip(
+        info.project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "x64",
+        "Uses Linux x64 Chromium fonts",
+      );
       await page.evaluate(async () => {
         await document.fonts.ready;
       });
