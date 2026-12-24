@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <!-- family:thumbnail -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23f3efe4'%3E天%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="tenka.css" />
+    <!-- page:importmap -->
+  </head>
+  <body>
+    <main>
+      <!-- family:header -->
+      <!--frame:header-->
+      <div class="setup fam-row">
+        <div class="fam-row" data-help-en="How many sit at the table: you and the computers. It takes effect when you press New game." data-help-ja="卓につく人数です（あなたとコンピューター）。「新しいゲーム」を押すと反映されます。">
+          <span class="fam-label" data-say="players"></span>
+          <div class="fam-seg" role="group" data-say-label="players">
+            <button type="button" data-players="2">2</button>
+            <button type="button" data-players="3">3</button>
+            <button type="button" data-players="4">4</button>
+            <button type="button" data-players="5">5</button>
+            <button type="button" data-players="6">6</button>
+          </div>
+        </div>
+        <div class="fam-row" data-help-en="How long a game runs: 10 rounds, 20 rounds, or until somebody takes the whole map. It takes effect when you press New game." data-help-ja="ゲームの長さです（10ラウンド、20ラウンド、または地図全体を取るまで）。「新しいゲーム」を押すと反映されます。">
+          <span class="fam-label" data-say="length"></span>
+          <div class="fam-seg" role="group" data-say-label="length">
+            <button type="button" data-rounds="10" data-say="rounds10"></button>
+            <button type="button" data-rounds="20" data-say="rounds20"></button>
+            <button type="button" data-rounds="60" data-say="rounds60"></button>
+          </div>
+        </div>
+        <div class="fam-row" data-help-en="Play on the map of the whole world, or on a map of Europe. It takes effect when you press New game." data-help-ja="世界地図か、ヨーロッパの地図で遊びます。「新しいゲーム」を押すと反映されます。">
+          <span class="fam-label" data-say="map"></span>
+          <div class="fam-seg" role="group" data-say-label="map">
+            <button type="button" data-map="world" data-say="mapWorld"></button>
+            <button type="button" data-map="europe" data-say="mapEurope"></button>
+          </div>
+        </div>
+        <button type="button" class="fam-button" data-accent="true" id="new" data-say="newGame"></button>
+        <button type="button" class="fam-button" id="daily" data-say="daily" data-help-after data-help-en="Start a game from today's seed, the same for everybody in the world today, with the players, length and map chosen above." data-help-ja="今日のシードでゲームを始めます。今日は世界中の誰でも同じシードです。人数・長さ・地図は上で選んだものになります。"></button>
+        <button type="button" class="fam-button" id="share" data-say="share" data-help-after data-help-en="Copy a link that deals this game's seed, with its players, length and map, to whoever opens it." data-help-ja="このゲームのシード、人数、長さ、地図で配るリンクをコピーします。開いた人にも同じ配置が配られます。"></button>
+      </div>
+      <div id="table"></div>
+      <!-- family:unreviewed -->
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title" data-say="moreTitle"></h2>
+        <p data-say="moreText"></p>
+        <ul>
+          <li><button type="button" data-try="duel"><code>players: [&quot;You&quot;, &quot;Kaze&quot;]</code><span data-say="tryDuel"></span></button></li>
+          <li><button type="button" data-try="pass"><code>computers: [false, false, false]</code><span data-say="tryPass"></span></button></li>
+          <li><button type="button" data-try="watch"><code>computers: [true, true, true]</code><span data-say="tryWatch"></span></button></li>
+          <li><button type="button" data-try="seed"><code>seed: 2026</code><span data-say="trySeed"></span></button></li>
+          <li><button type="button" data-try="six"><code>players: [ …six ], rounds: 60</code><span data-say="trySix"></span></button></li>
+        </ul>
+      </section>
+      <section class="more tag" aria-labelledby="tag-title">
+        <h2 id="tag-title" data-say="tagTitle"></h2>
+        <p data-say="tagText"></p>
+        <tenka-table id="tag" data-testid="tag" players="You, Kaze" rounds="10" map="europe" seed="2026" record="off"></tenka-table>
+      </section>
+      <section class="fam-panel embed-own" aria-labelledby="embed-title" id="embed">
+        <h2 id="embed-title" data-say="embedTitle"></h2>
+        <p data-say="embedText"></p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue iframe" size="480" aspect="1.8" open-href="embed/" docs-href="docs/index.html">
+          <div slot="options" class="embed-options">
+            <div class="fam-row" data-help-en="The map the table is laid on." data-help-ja="テーブルに使う地図です。">
+              <span class="fam-label" id="embed-map-label" data-say="map"></span>
+              <div class="fam-seg" id="embed-map" role="group" aria-labelledby="embed-map-label" data-testid="embed-map">
+                <button type="button" data-value="world" data-say="mapWorld"></button>
+                <button type="button" data-value="europe" data-say="mapEurope"></button>
+              </div>
+            </div>
+            <div class="fam-row" data-help-en="How many sit at the table: one person and the computers." data-help-ja="卓につく人数です（一人とコンピューター）。">
+              <span class="fam-label" id="embed-seats-label" data-say="players"></span>
+              <div class="fam-seg" id="embed-seats" role="group" aria-labelledby="embed-seats-label" data-testid="embed-seats">
+                <button type="button" data-value="2">2</button>
+                <button type="button" data-value="3">3</button>
+                <button type="button" data-value="4">4</button>
+                <button type="button" data-value="5">5</button>
+                <button type="button" data-value="6">6</button>
+              </div>
+            </div>
+            <div class="fam-row" data-help-en="How long a game runs." data-help-ja="ゲームの長さです。">
+              <span class="fam-label" id="embed-rounds-label" data-say="length"></span>
+              <div class="fam-seg" id="embed-rounds" role="group" aria-labelledby="embed-rounds-label" data-testid="embed-rounds">
+                <button type="button" data-value="10" data-say="rounds10"></button>
+                <button type="button" data-value="20" data-say="rounds20"></button>
+                <button type="button" data-value="60" data-say="rounds60"></button>
+              </div>
+            </div>
+            <div class="fam-row" data-help-en="How wide the table is drawn. The preview and the code change with it." data-help-ja="テーブルの表示の幅です。プレビューとコードがそれに合わせて変わります。">
+              <span class="fam-label" id="embed-size-label" data-say="displaySize"></span>
+              <div class="fam-seg" id="embed-size" role="group" aria-labelledby="embed-size-label" data-testid="embed-size">
+                <button type="button" data-value="small" data-say="sizeSmall"></button>
+                <button type="button" data-value="medium" data-say="sizeMedium"></button>
+                <button type="button" data-value="large" data-say="sizeLarge"></button>
+              </div>
+            </div>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <!--frame:credits-->
+      <!-- family:footer -->
+    </main>
+    <!-- family:script -->
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>
+    <script type="module" src="dist/element-define.js"></script>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

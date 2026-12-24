@@ -3,8 +3,10 @@
 // compiled library beside it.
 import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import process from "node:process";
 
-import { API_CSS, apiPage } from "./api.mjs";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
+
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -13,7 +15,11 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { build } from "esbuild";
+
+import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "tenka";
@@ -58,91 +64,40 @@ for (const [name, folder, entries] of VENDOR) {
 const ICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23f3efe4'%3E天%3C/text%3E%3C/svg%3E";
 
-const tries = [
-  ["duel", `players: ["You", "Kaze"]`],
-  ["pass", `computers: [false, false, false]`],
-  ["watch", `computers: [true, true, true]`],
-  ["seed", `seed: 2026`],
-  ["six", `players: [ …six ], rounds: 60`],
-];
-
-const page = `<!doctype html>
-<html lang="en">
-  <head>
-    ${familyHead({
-      id,
-      title: "Tenka 天下 — World conquest strategy game",
-      description:
-        "Play world conquest for two to six against the computer, on a map of the real world: place armies, attack with dice, trade cards, take the world. Free and open source, in English and Japanese.",
-      ogTitle: "Tenka 天下 — World conquest strategy game",
-      ogDescription: "World conquest for two to six, on a map of the real world.",
-    })}
-    ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}
-    <link rel="icon" href="${ICON}" />
-    <link rel="stylesheet" href="family.css" />
-    <link rel="stylesheet" href="tenka.css" />
-    <script type="importmap">${JSON.stringify({ imports })}</script>
-  </head>
-  <body>
-    <main>
-      ${familyHeader({
-        id,
-        links: [
-          { href: "docs/index.html", say: "pageDocs" },
-          { href: "api.html", say: "pageApi" },
-          { href: "builder.html", say: "pageBuilder" },
-        ],
-      })}
-      <div class="setup fam-row">
-        <div class="fam-row" data-help-en="How many sit at the table: you and the computers. It takes effect when you press New game." data-help-ja="卓につく人数です（あなたとコンピューター）。「新しいゲーム」を押すと反映されます。">
-          <span class="fam-label" data-say="players"></span>
-          <div class="fam-seg" role="group" data-say-label="players">
-            ${[2, 3, 4, 5, 6].map((count) => `<button type="button" data-players="${count}">${count}</button>`).join("")}
-          </div>
-        </div>
-        <div class="fam-row" data-help-en="How long a game runs: 10 rounds, 20 rounds, or until somebody takes the whole map. It takes effect when you press New game." data-help-ja="ゲームの長さです（10ラウンド、20ラウンド、または地図全体を取るまで）。「新しいゲーム」を押すと反映されます。">
-          <span class="fam-label" data-say="length"></span>
-          <div class="fam-seg" role="group" data-say-label="length">
-            ${[10, 20, 60].map((rounds) => `<button type="button" data-rounds="${rounds}" data-say="rounds${rounds}"></button>`).join("")}
-          </div>
-        </div>
-        <div class="fam-row" data-help-en="Play on the map of the whole world, or on a map of Europe. It takes effect when you press New game." data-help-ja="世界地図か、ヨーロッパの地図で遊びます。「新しいゲーム」を押すと反映されます。">
-          <span class="fam-label" data-say="map"></span>
-          <div class="fam-seg" role="group" data-say-label="map">
-            <button type="button" data-map="world" data-say="mapWorld"></button>
-            <button type="button" data-map="europe" data-say="mapEurope"></button>
-          </div>
-        </div>
-        <button type="button" class="fam-button" data-accent="true" id="new" data-say="newGame"></button>
-        <button type="button" class="fam-button" id="daily" data-say="daily" data-help-after data-help-en="Start a game from today's seed, the same for everybody in the world today, with the players, length and map chosen above." data-help-ja="今日のシードでゲームを始めます。今日は世界中の誰でも同じシードです。人数・長さ・地図は上で選んだものになります。"></button>
-        <button type="button" class="fam-button" id="share" data-say="share" data-help-after data-help-en="Copy a link that deals this game's seed, with its players, length and map, to whoever opens it." data-help-ja="このゲームのシード、人数、長さ、地図で配るリンクをコピーします。開いた人にも同じ配置が配られます。"></button>
-      </div>
-      <div id="table"></div>
-      ${familyUnreviewed({ id })}
-      <section class="more" aria-labelledby="more-title">
-        <h2 id="more-title" data-say="moreTitle"></h2>
-        <p data-say="moreText"></p>
-        <ul>
-          ${tries.map(([name, code]) => `<li><button type="button" data-try="${name}"><code>${code.replace(/"/g, "&quot;")}</code><span data-say="try${name[0].toUpperCase()}${name.slice(1)}"></span></button></li>`).join("\n          ")}
-        </ul>
-      </section>
-      <section class="more tag" aria-labelledby="tag-title">
-        <h2 id="tag-title" data-say="tagTitle"></h2>
-        <p data-say="tagText"></p>
-        <tenka-table id="tag" data-testid="tag" players="You, Kaze" rounds="10" map="europe" seed="2026" record="off"></tenka-table>
-      </section>
-      ${familyFooter({ id })}
-    </main>
-    <script>${FAMILY_SCRIPT}</script>
-    <script type="module" src="dist/element-define.js"></script>
-    <script type="module" src="demo.js"></script>
-  </body>
-</html>
-`;
+const HEADER = {
+  en: {
+    name: "Tenka 天下",
+    what: "World conquest",
+    description: "A strategy game for two to six on a map of the real world.",
+  },
+  ja: { name: "天下 Tenka", what: "世界征服ゲーム", description: "実在の世界地図で、2〜6人が領土を取り合います。" },
+};
+const BUILDER_HEADER = {
+  en: { name: "Tenka 天下", what: "Embed builder", description: "Choose a table and copy the code for your page." },
+  ja: {
+    name: "天下 Tenka",
+    what: "埋め込みコードの作成",
+    description: "テーブルを選んで、ページに入れるコードをコピーできます。",
+  },
+};
+const credits = () =>
+  pageCreditsHtml(
+    {
+      en: [
+        "The maps are drawn from Natural Earth data (public domain). The dice and cards are Korokoro's and Toranpu's.",
+      ],
+      ja: [
+        "地図は Natural Earth のデータ（パブリックドメイン）をもとに描いています。ダイスとカードは Korokoro と Toranpu のものです。",
+      ],
+    },
+    { href: "https://github.com/johnmorrisdotca/tenka/blob/main/docs/the-map.md" },
+  );
+const filled = (html, frame) => html.replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frame[key]);
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
+cpSync(familyCssPath(), "site/family.css");
 // The docs site also copies this built stylesheet. Keep the shared source intact.
 appendFileSync(
   "site/family.css",
@@ -159,20 +114,48 @@ for (const [from, to] of vendored) {
   mkdirSync(dirname(to), { recursive: true });
   cpSync(from, to);
 }
-writeFileSync("site/index.html", page);
+
+const parts = {
+  "<!--family:head-->": familyHead({
+    id,
+    title: "Tenka 天下 — World conquest strategy game",
+    description:
+      "Play world conquest for two to six against the computer, on a map of the real world: place armies, attack with dice, trade cards, take the world. Free and open source, in English and Japanese.",
+    ogTitle: "Tenka 天下 — World conquest strategy game",
+    ogDescription: "World conquest for two to six, on a map of the real world.",
+  }),
+  "<!-- family:thumbnail -->": thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
+  "<!-- page:importmap -->": `<script type="importmap">${JSON.stringify({ imports })}</script>`,
+  "<!-- family:header -->": familyHeader({
+    id,
+    links: [
+      { href: "docs/index.html", say: "pageDocs" },
+      { href: "api.html", say: "pageApi" },
+      { href: "builder.html", say: "pageBuilder" },
+    ],
+  }),
+  "<!-- family:unreviewed -->": familyUnreviewed({ id }),
+  "<!-- family:footer -->": familyFooter({ id }),
+  "<!-- family:script -->": `<script>${FAMILY_SCRIPT}</script>`,
+};
+let page = readFileSync("demo/index.html", "utf8");
+for (const [mark, part] of Object.entries(parts)) {
+  if (!page.includes(mark)) throw new Error(`demo/index.html has no ${mark}`);
+  page = page.replace(mark, () => part);
+}
+writeFileSync("site/index.html", filled(page, { header: pageHeaderHtml(HEADER), credits: credits() }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 // The API reference, made from the source: every export of every entry point.
 writeFileSync("site/api.css", API_CSS);
 writeFileSync("site/api.html", apiPage({ id, name: "Tenka", icon: ICON }));
-console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 writeFileSync(
   "site/family-embed-builder.js",
   `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts = {
-  builderHead: familyHead({
+  head: familyHead({
     id,
     title: "Tenka · build a table embed",
     description: "Choose a map and a seed, preview a conquest table and copy the embed code.",
@@ -187,11 +170,37 @@ const builderParts = {
   }),
   unreviewed: familyUnreviewed({ id }),
   footer: familyFooter({ id }),
-  script: `<script>${FAMILY_SCRIPT}</script>`,
+  script: `<script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>`,
 };
 writeFileSync(
   "site/builder.html",
-  readFileSync("demo/builder.html", "utf8").replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
+  filled(
+    readFileSync("demo/builder.html", "utf8").replace(
+      /<!-- ?family:([A-Za-z]+) ?-->/g,
+      (_match, key) => builderParts[key],
+    ),
+    { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() },
+  ),
 );
-cpSync("demo/embed", "site/embed", { recursive: true });
-for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
+
+// The embed page carries the small credit line.
+writeFileSync(
+  "site/embed/index.html",
+  filled(readFileSync("demo/embed/index.html", "utf8"), {
+    credits: pageCreditsHtml(
+      { en: ["Table from the Tenka package (MIT)."], ja: ["Tenka パッケージのテーブルです（MIT）。"] },
+      { href: "https://johnmorrisdotca.github.io/tenka/", embed: true },
+    ),
+  }),
+);
+
+const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
+await bundle({
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  outfile: "site/page-frame.js",
+});
+// "Put it in your page": Kazoku UI's embed panel, filled with this package's choices and code.
+await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/embed-panel.js", allowOverwrite: true });
+console.log("site/ is ready: serve it, or let the Pages workflow publish it.");

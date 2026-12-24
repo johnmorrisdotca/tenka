@@ -8,7 +8,7 @@ const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pitch: "Choose a map and a seed, preview a conquest table and copy the embed code.",
     name: "Tenka means all under heaven in Japanese.",
     nameLink: "About the name",
@@ -23,7 +23,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "地図とシードを選び、テーブルをプレビューで確認して、埋め込むコードをコピーできます。",
     name: "「天下」は、天の下のすべてを表す言葉です。",
     nameLink: "名前について",
@@ -113,6 +113,7 @@ const options = [
   row("size", "choice", ["Display size", "Small, medium or large."], ["表示の大きさ", "小・中・大を選びます。"], {
     default: "medium",
     choices: ["small", "medium", "large"],
+    choiceLabels: { ja: { small: "小", medium: "中", large: "大" } },
   }),
   row(
     "width",
@@ -139,14 +140,18 @@ const options = [
     "choice",
     ["Theme", "Light, dark or the device's preference."],
     ["配色", "明るい配色・暗い配色、または端末の設定に合わせます。"],
-    { default: "auto", choices: ["auto", "light", "dark"] },
+    {
+      default: "auto",
+      choices: ["auto", "light", "dark"],
+      choiceLabels: { ja: { auto: "自動", light: "明るい", dark: "暗い" } },
+    },
   ),
   row(
     "lang",
     "choice",
     ["Interface language", "Controls and spoken table information."],
     ["操作の言語", "操作ボタンとテーブル情報の読み上げに使います。"],
-    { choices: ["en", "ja", "fr"] },
+    { choices: ["en", "ja", "fr"], choiceLabels: { ja: { en: "英語", ja: "日本語", fr: "フランス語" } } },
   ),
   row(
     "label",
