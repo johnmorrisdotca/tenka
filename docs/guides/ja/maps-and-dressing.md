@@ -2,7 +2,7 @@
 title: 地図・SVG・装飾
 section: explanation
 order: 8
-description: ルールが読む地図の接続関係を使い、SVGで描き、KorokoroのさいころとToranpuのカードで卓を飾ります。
+description: ルールが読む地図の接続関係を使い、SVGで描き、KorokoroのさいころとToranpuのカードでテーブルを飾ります。
 ---
 
 ## ルールは接続関係を使う
@@ -18,7 +18,7 @@ console.log(tenkaMapModel(game).lands.length,continentView(null,"europe"));
 
 ## 実行中に地図を取得しない
 
-開発時にスクリプトで形を作り確認します。卓にはデータが含まれ、地図サービスは不要です。tenkaMapSvgはDOMのSVG要素を作ります。ReactのTenkaMapはReactで表示し、キーボードの選択は地図の座標と表示範囲を使います。
+開発時にスクリプトで形を作り確認します。テーブルにはデータが含まれ、地図サービスは不要です。tenkaMapSvgはDOMのSVG要素を作ります。ReactのTenkaMapはReactで表示し、キーボードの選択は地図の座標と表示範囲を使います。
 
 ## 結果を変えずに装飾する
 

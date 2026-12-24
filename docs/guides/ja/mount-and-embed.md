@@ -1,11 +1,11 @@
 ---
-title: 卓を配置し埋め込む
+title: テーブルを配置し埋め込む
 section: how-to
 order: 6
-description: 卓をDOMまたはカスタム要素として配置し、個人名をイベントやフレームに出さないようにします。
+description: テーブルをDOMまたはカスタム要素として配置し、個人名をイベントやフレームに出さないようにします。
 ---
 
-## DOMの卓を配置する
+## DOMのテーブルを配置する
 
 ```ts no-run
 import {mountTenka} from "@johnmorrisdotca/tenka/ui";
@@ -16,7 +16,7 @@ console.log(table.game().seed);
 table.destroy();
 ```
 
-取り外すときにdestroyを呼び、イベントや待機中のコンピューター処理を解放します。setGameは復元、newGameは新しい配置です。ReactのTenkaTableもこの寿命を管理します。computerDelayMsは表示の待ち時間です。
+取り外すときにdestroyを呼び、イベントや待機中のコンピューター処理を解放します。setGameは復元、newGameは新しい配置です。ReactのTenkaTableは、作成から破棄までを管理します。computerDelayMsは表示の待ち時間です。
 
 ## カスタム要素を使う
 

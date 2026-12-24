@@ -70,7 +70,7 @@ const HEADER = {
     what: "World conquest",
     description: "A strategy game for two to six on a map of the real world.",
   },
-  ja: { name: "天下 Tenka", what: "世界征服ゲーム", description: "実在の世界地図で、2〜6人が領土を取り合います。" },
+  ja: { name: "天下 Tenka", what: "世界征服ゲーム", description: "実際の世界地図で、2〜6人が領土を取り合います。" },
 };
 const BUILDER_HEADER = {
   en: { name: "Tenka 天下", what: "Embed builder", description: "Choose a table and copy the code for your page." },
