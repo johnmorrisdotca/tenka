@@ -34,18 +34,25 @@ body {
 }
 @media (max-width: 480px) {
   .setup {
-    min-height: 444px;
+    min-height: 194px;
+  }
+  .setup > .fam-row:nth-child(2) {
+    min-height: 62px;
   }
   .setup > .fam-button {
     padding-inline: 8px;
   }
-  .setup .fam-seg {
-    min-height: 100px;
-    align-content: flex-start;
-  }
   #table .tk-zoom {
     min-height: 144px;
     align-content: flex-start;
+  }
+}
+@media (max-width: 410px) {
+  .setup {
+    min-height: 270px;
+  }
+  .setup > .fam-row:nth-child(2) {
+    min-height: 94px;
   }
 }
 .setup .fam-seg button {
