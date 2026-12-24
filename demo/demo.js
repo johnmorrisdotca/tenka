@@ -50,7 +50,7 @@ const WORDS = {
     people: ["Ann", "Ben", "Cho"],
   },
   ja: {
-    pageBuilder: "埋め込みを作る",
+    pageBuilder: "埋め込み",
     pageDocs: "ドキュメント",
     pageApi: "API",
     pitch:

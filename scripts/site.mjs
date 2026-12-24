@@ -77,7 +77,7 @@ const BUILDER_HEADER = {
   ja: {
     name: "天下 Tenka",
     what: "埋め込みコードの作成",
-    description: "テーブルを選んで、ページに入れるコードをコピーできます。",
+    description: "テーブルを選んで、コードをコピーできます。",
   },
 };
 const credits = () =>
