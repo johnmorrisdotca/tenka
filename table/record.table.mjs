@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 import { TENKA_CSV_COLUMNS, tenkaFromJSON } from "../dist/index.js";
-import { open, ROOT, sound, state, tap, tapLand, WAITING } from "./table.mjs";
+import { open, ROOT, sound, speak, state, tap, tapLand, WAITING } from "./table.mjs";
 
 /** Tap a button that saves a file, and hand back the file's text. */
 async function saved(page, selector) {
@@ -40,7 +40,7 @@ test("the record is written as the game goes, and saves as JSON, text and CSV", 
   expect(csv.text.split("\r\n").length).toBe(3);
 
   // In Japanese the record is Japanese.
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   s = await sound(page, errors);
   expect(s.log).toMatch(/^天下: You、Kaze、Yama、20ラウンド、シード 7\n第1ラウンド\nYouが.+に1部隊を置く。\n$/);
 });

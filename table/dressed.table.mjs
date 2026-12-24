@@ -13,7 +13,7 @@ import {
   territoryNameIn,
 } from "../dist/index.js";
 import { TENKA_SHAPES } from "../dist/shapes.js";
-import { open, ROOT, sound, state, tap, tapLand, WAITING } from "./table.mjs";
+import { open, ROOT, sound, speak, state, tap, tapLand, WAITING } from "./table.mjs";
 
 const dealt = startTenka(20, ["You", "Kaze", "Yama"], 7);
 const KEPT = "tenka.page.game";
@@ -139,7 +139,7 @@ test("the cards in hand are Toranpu's, each its own territory with its own symbo
   expect(s.players[0]).toContain(`${hand.length} ${hand.length === 1 ? "card" : "cards"}`);
 
   // In Japanese the cards are named in Japanese.
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   const words = TENKA_STRINGS.ja;
   const territory = shown.find((one) => one.territory !== null).territory;
   await expect(

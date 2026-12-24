@@ -1,14 +1,14 @@
 // The two languages: the chooser in the header, the address, and what a device remembers.
 import { expect, test } from "@playwright/test";
 
-import { open, sound, state, tap } from "./table.mjs";
+import { open, sound, speak, state } from "./table.mjs";
 
 test("the chooser turns the page and the table to Japanese, and back", async ({ page }) => {
   const errors = await open(page);
   let s = await state(page);
   expect(s.lang).toBe("en");
   expect(s.unreviewed).toBe(false);
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   s = await sound(page, errors);
   expect(s.lang).toBe("ja");
   expect(s.unreviewed).toBe(true);
@@ -17,7 +17,7 @@ test("the chooser turns the page and the table to Japanese, and back", async ({ 
   expect(s.status).toMatch(/^第1ラウンド（全20ラウンド）。 あなた: 自分の領土に\d+部隊を置いてください。$/);
   expect(s.players[0]).toContain("領土14・部隊35・カード0枚");
   expect(s.lands[32].name).toMatch(/^日本: \d+$/);
-  await tap(page, '[data-lang="en"]');
+  await speak(page, "en");
   s = await sound(page, errors);
   expect(s.lang).toBe("en");
   expect(s.unreviewed).toBe(false);
@@ -33,12 +33,12 @@ test("the address asks for a language, and a device remembers the one chosen", a
 
   // Chosen by the button, then the page opened again with nothing in the address.
   await page.goto("/?seed=7&delay=0");
-  await tap(page, '[data-lang="ja"]');
+  await speak(page, "ja");
   await page.goto("/?seed=7&delay=0");
   await expect(page.locator("#table .tk-zoom button").first()).toHaveText("世界");
   s = await sound(page, errors);
   expect(s.lang).toBe("ja");
-  await tap(page, '[data-lang="en"]');
+  await speak(page, "en");
   await page.goto("/?seed=7&delay=0");
   await expect(page.locator("#table .tk-zoom button").first()).toHaveText("World");
 });
