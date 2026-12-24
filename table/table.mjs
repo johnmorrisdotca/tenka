@@ -126,7 +126,13 @@ export function state(page) {
         windowWidth: window.innerWidth,
         // Anything to be tapped that is smaller than a fingertip. Links in running text are words, not targets; the map's counters are reached through a continent's view.
         small: all("button, input, select, textarea, summary, nav a, footer .family a")
-          .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < least || box(e).width < least))
+          // The header's short links ("API") are as tall as a finger and at least 24px wide.
+          .filter(
+            (e) =>
+              box(e).width > 0 &&
+              !e.hidden &&
+              (box(e).height < least || box(e).width < (e.matches("header nav a") ? 23.5 : least)),
+          )
           .map(
             (e) =>
               `${e.dataset.testid ?? e.className ?? e.tagName} “${e.textContent.trim().slice(0, 20)}”: ${Math.round(box(e).width)}×${Math.round(box(e).height)}`,

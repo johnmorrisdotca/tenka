@@ -36,6 +36,9 @@ body {
   .setup {
     min-height: 444px;
   }
+  .setup > .fam-button {
+    padding-inline: 8px;
+  }
   .setup .fam-seg {
     min-height: 100px;
     align-content: flex-start;
