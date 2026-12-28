@@ -15,11 +15,11 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
-import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "tenka";
@@ -61,17 +61,6 @@ for (const [name, folder, entries] of VENDOR) {
       vendored.push([file, join("site", "vendor", folder, file.slice(dist.length + 1))]);
 }
 
-const ICON =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23f3efe4'%3E天%3C/text%3E%3C/svg%3E";
-
-const HEADER = {
-  en: {
-    name: "Tenka 天下",
-    what: "World conquest",
-    description: "A strategy game for two to six on a map of the real world.",
-  },
-  ja: { name: "天下 Tenka", what: "世界征服ゲーム", description: "実際の世界地図で、2〜6人が領土を取り合います。" },
-};
 const BUILDER_HEADER = {
   en: { name: "Tenka 天下", what: "Embed builder", description: "Choose a table and copy the code for your page." },
   ja: {
@@ -80,18 +69,8 @@ const BUILDER_HEADER = {
     description: "テーブルを選んで、コードをコピーできます。",
   },
 };
-const credits = () =>
-  pageCreditsHtml(
-    {
-      en: [
-        "The maps are drawn from Natural Earth data (public domain). The dice and cards are Korokoro's and Toranpu's.",
-      ],
-      ja: [
-        "地図は Natural Earth のデータ（パブリックドメイン）をもとに描いています。ダイスとカードは Korokoro と Toranpu のものです。",
-      ],
-    },
-    { href: "https://github.com/johnmorrisdotca/tenka/blob/main/docs/the-map.md" },
-  );
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
 const filled = (html, frame) => html.replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frame[key]);
 
 rmSync("site", { recursive: true, force: true });
@@ -131,11 +110,10 @@ const parts = {
     links: [
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
-      { href: "builder.html", say: "pageBuilder" },
     ],
   }),
   "<!-- family:unreviewed -->": familyUnreviewed({ id }),
-  "<!-- family:footer -->": familyFooter({ id }),
+  "<!-- family:footer -->": footer,
   "<!-- family:script -->": `<script>${FAMILY_SCRIPT}</script>`,
 };
 let page = readFileSync("demo/index.html", "utf8");
@@ -143,12 +121,9 @@ for (const [mark, part] of Object.entries(parts)) {
   if (!page.includes(mark)) throw new Error(`demo/index.html has no ${mark}`);
   page = page.replace(mark, () => part);
 }
-writeFileSync("site/index.html", filled(page, { header: pageHeaderHtml(HEADER), credits: credits() }));
+writeFileSync("site/index.html", withFamilyTabs(page, { id, api: "api.html" }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-// The API reference, made from the source: every export of every entry point.
-writeFileSync("site/api.css", API_CSS);
-writeFileSync("site/api.html", apiPage({ id, name: "Tenka", icon: ICON }));
 
 writeFileSync(
   "site/family-embed-builder.js",
@@ -163,13 +138,12 @@ const builderParts = {
   builderHeader: familyHeader({
     id,
     links: [
-      { href: "./", say: "toGallery" },
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: `<script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="page-frame.js"></script>`,
@@ -181,7 +155,10 @@ writeFileSync(
       /<!-- ?family:([A-Za-z]+) ?-->/g,
       (_match, key) => builderParts[key],
     ),
-    { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() },
+    {
+      header: pageHeaderHtml(BUILDER_HEADER),
+      credits: pageCreditsHtml({ en: [credits.en], ja: [credits.ja] }, { href: credits.href }),
+    },
   ),
 );
 

@@ -11,7 +11,8 @@
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
+      <!--family:tabs-->
+      <!--tab:play-->
       <div class="setup fam-row">
         <div class="fam-row" data-help-en="How many sit at the table: you and the computers. It takes effect when you press New game." data-help-ja="卓につく人数です（あなたとコンピューター）。「新しいゲーム」を押すと反映されます。">
           <span class="fam-label" data-say="players"></span>
@@ -38,12 +39,11 @@
             <button type="button" data-map="europe" data-say="mapEurope"></button>
           </div>
         </div>
-        <button type="button" class="fam-button" data-accent="true" id="new" data-say="newGame"></button>
+        <button type="button" class="fam-button" data-primary="true" id="new" data-say="newGame"></button>
         <button type="button" class="fam-button" id="daily" data-say="daily" data-help-after data-help-en="Start a game from today's seed, the same for everybody in the world today, with the players, length and map chosen above." data-help-ja="今日のシードでゲームを始めます。今日は世界中の誰でも同じシードです。人数・長さ・地図は上で選んだものになります。"></button>
         <button type="button" class="fam-button" id="share" data-say="share" data-help-after data-help-en="Copy a link that deals this game's seed, with its players, length and map, to whoever opens it." data-help-ja="このゲームのシード、人数、長さ、地図で配るリンクをコピーします。開いた人にも同じ配置が配られます。"></button>
       </div>
       <div id="table"></div>
-      <!-- family:unreviewed -->
       <section class="more" aria-labelledby="more-title">
         <h2 id="more-title" data-say="moreTitle"></h2>
         <p data-say="moreText"></p>
@@ -55,14 +55,24 @@
           <li><button type="button" data-try="six"><code>players: [ …six ], rounds: 60</code><span data-say="trySix"></span></button></li>
         </ul>
       </section>
+      <!--tab:how-->
+      <dl class="fam-facts">
+        <div><dt data-say="howGoal"></dt><dd data-say="howGoalText"></dd></div>
+        <div><dt data-say="howPlace"></dt><dd data-say="howPlaceText"></dd></div>
+        <div><dt data-say="howAttack"></dt><dd data-say="howAttackText"></dd></div>
+        <div><dt data-say="howMove"></dt><dd data-say="howMoveText"></dd></div>
+        <div><dt data-say="howCards"></dt><dd data-say="howCardsText"></dd></div>
+        <div><dt data-say="howEnd"></dt><dd data-say="howEndText"></dd></div>
+      </dl>
+      <!--tab:use-->
       <section class="more tag" aria-labelledby="tag-title">
         <h2 id="tag-title" data-say="tagTitle"></h2>
         <p data-say="tagText"></p>
         <tenka-table id="tag" data-testid="tag" players="You, Kaze" rounds="10" map="europe" seed="2026" record="off"></tenka-table>
       </section>
-      <section class="fam-panel embed-own" aria-labelledby="embed-title" id="embed">
+      <section class="embed-own" aria-labelledby="embed-title" id="embed">
         <h2 id="embed-title" data-say="embedTitle"></h2>
-        <p data-say="embedText"></p>
+        <p><span data-say="embedText"></span> <a href="builder.html" data-say="pageBuilder"></a></p>
         <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue iframe" size="480" aspect="1.74" open-href="embed/" docs-href="docs/index.html">
           <div slot="options" class="embed-options">
             <div class="fam-row" data-help-en="The map the table is laid on." data-help-ja="テーブルに使う地図です。">
@@ -101,7 +111,8 @@
           </div>
         </kazoku-embed-panel>
       </section>
-      <!--frame:credits-->
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:script -->

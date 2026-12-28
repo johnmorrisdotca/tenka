@@ -32,7 +32,7 @@ tenkaToCSV(game).split("\r\n")[1]; // → "1,1,2,Ben,place,,northwestTerritory,4
 {
   "format": 2,
   "game": "tenka",
-  "generator": "tenka 2.5.1",
+  "generator": "tenka 2.5.2",
   "seed": 2026,
   "players": [
     "Ann",

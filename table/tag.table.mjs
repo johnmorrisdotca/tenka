@@ -78,7 +78,7 @@ test("Copy link says so when the browser will not let it", async ({ page }) => {
 });
 
 test("the tag's attributes are read again when they change, and each move is an event", async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, "?seed=7&delay=0&lang=en#tag-title");
   const tag = page.locator('[data-testid="tag"]');
   await page.evaluate(() => {
     window.__moves = [];
