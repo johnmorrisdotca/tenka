@@ -44,8 +44,13 @@ export async function serve(page, missing = []) {
 /** Open the demo with a query and collect page errors. The computer moves at once unless the query says otherwise. */
 export async function open(page, query = "?seed=7&delay=0&lang=en", lands = 42, missing = []) {
   const errors = [];
-  page.on("pageerror", (error) => errors.push(String(error)));
-  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  // WebKit raises this notice when a size watcher is answered a frame later; nothing on the page is wrong.
+  const NOTICE = "ResizeObserver loop completed with undelivered notifications.";
+  page.on("pageerror", (error) => !String(error).includes(NOTICE) && errors.push(String(error)));
+  page.on(
+    "console",
+    (message) => message.type() === "error" && !message.text().includes(NOTICE) && errors.push(message.text()),
+  );
   await serve(page, missing);
   await page.goto(`/${query}`);
   await expect(page.locator(`${ROOT} .tk-land`)).toHaveCount(lands);

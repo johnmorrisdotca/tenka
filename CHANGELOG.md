@@ -18,6 +18,10 @@ All notable changes to this project are written down here. The format follows
 - The demo, the builder and the embed page carry the family's page header and credit line, from Kazoku UI.
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1.
 
+### Fixed
+
+- The map is drawn again in the frame after its width changes, which stops a resize warning in Safari.
+
 ## [2.5.1] - 2026-12-23
 
 ### Changed

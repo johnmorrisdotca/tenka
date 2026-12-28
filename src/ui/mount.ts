@@ -444,7 +444,8 @@ export function mountTenka(target: HTMLElement, options: TenkaTableOptions = {})
       : new ResizeObserver(() => {
           if (board.clientWidth === drawnWidth) return;
           drawnWidth = board.clientWidth;
-          drawMap();
+          // In the next frame: the map's new height, set in here, is a resize loop WebKit complains of.
+          requestAnimationFrame(drawMap);
         });
   resized?.observe(board);
 
