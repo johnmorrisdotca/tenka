@@ -11,8 +11,7 @@ const WORDS = {
     pageBuilder: "Build an embed",
     pageDocs: "Docs",
     pageApi: "API",
-    pitch:
-      "World conquest for two to six, on a map of the real world. Tap your territories to place armies; to attack or to move, tap where from, then where to.",
+    pitch: "World conquest for two to six, on a map of the real world.",
     name: "Tenka (天下) is Japanese for all under heaven: the whole realm.",
     nameLink: "About the name",
     players: "Players",
@@ -40,6 +39,22 @@ const WORDS = {
     trySeed: "The same deal every time: a game from a seed",
     trySix: "Six round the table, to the last player standing",
     foot: "Every deal and die comes from the game's seed. Your game stays on this device. The map is drawn from Natural Earth, which is in the public domain.",
+    howGoal: "The goal",
+    howGoalText: "Take the world. Everyone starts with a share of the map and fights for the rest.",
+    howPlace: "1. Place armies",
+    howPlaceText:
+      "Your turn begins with new armies: one for every three territories you hold, at least three, and more for each whole continent. Tap your territories to place them.",
+    howAttack: "2. Attack",
+    howAttackText:
+      "Tap a territory of yours with two armies or more, then a neighbour to attack. The highest dice are compared, and a tie goes to the defender. You may attack as often as you like, or not at all.",
+    howMove: "3. Move",
+    howMoveText:
+      "End your turn by moving armies once between two of your territories that are joined through your own land. Tap where from, then where to.",
+    howCards: "Cards",
+    howCardsText: "Take a territory and your turn ends with a card. Trade a set of three for more armies.",
+    howEnd: "The end",
+    howEndText:
+      "The game ends when one player holds the whole map, or after the last round, when the most territories win.",
     embedTitle: "Put it in your page",
     embedText: "Choose a table, then copy the code for your page.",
     displaySize: "Size",
@@ -53,8 +68,7 @@ const WORDS = {
     pageBuilder: "埋め込み",
     pageDocs: "ドキュメント",
     pageApi: "API",
-    pitch:
-      "実際の世界地図で遊ぶ、2〜6人用の世界征服ゲームです。自分の領土をタップして部隊を置きます。攻撃や移動は、出発する領土、目的の領土の順にタップします。",
+    pitch: "実際の世界地図で遊ぶ、2〜6人用の世界征服ゲームです。",
     name: "「天下」は、天の下のすべて、つまり世の中全体を表す言葉です。",
     nameLink: "名前について",
     players: "人数",
@@ -82,6 +96,21 @@ const WORDS = {
     trySeed: "毎回同じ配置: シードを指定したゲーム",
     trySix: "6人で、最後の1人になるまで",
     foot: "配置もダイスも、すべてゲームのシードから決まります。ゲームはこの端末にだけ保存されます。地図は Natural Earth（パブリックドメイン）をもとに描いています。",
+    howGoal: "目標",
+    howGoalText: "世界を手に入れるゲームです。はじめに地図の領土を分け合い、残りを取り合います。",
+    howPlace: "1. 部隊を置く",
+    howPlaceText:
+      "番の初めに新しい部隊をもらいます。領土3つにつき1部隊で、少なくとも3部隊です。大陸を全部持っていると、さらに増えます。自分の領土をタップして置きます。",
+    howAttack: "2. 攻撃する",
+    howAttackText:
+      "2部隊以上いる自分の領土をタップし、次に攻撃するとなりの領土をタップします。大きい目のダイスから順に比べ、同じ目なら守る側の勝ちです。何度攻撃しても、しなくてもかまいません。",
+    howMove: "3. 移動する",
+    howMoveText:
+      "番の終わりに、自分の領土だけを通ってつながっている2つの領土の間で、一度だけ部隊を動かせます。出発する領土、目的の領土の順にタップします。",
+    howCards: "カード",
+    howCardsText: "領土を取った番の終わりに、カードを1枚もらいます。3枚の組がそろうと、部隊と交換できます。",
+    howEnd: "終わり方",
+    howEndText: "だれかが地図全体を取ると終わりです。最後のラウンドまで続いたときは、領土がいちばん多い人の勝ちです。",
     embedTitle: "自分のページに入れる",
     embedText: "テーブルを選んで、ページ用のコードをコピーできます。",
     displaySize: "表示の大きさ",
@@ -292,9 +321,8 @@ for (const button of document.querySelectorAll("[data-try]"))
   button.addEventListener("click", () => start(TRIES[button.dataset.try]()));
 
 function docsLink(lang) {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink(language.lang);
 mountPanel();

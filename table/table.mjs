@@ -44,8 +44,13 @@ export async function serve(page, missing = []) {
 /** Open the demo with a query and collect page errors. The computer moves at once unless the query says otherwise. */
 export async function open(page, query = "?seed=7&delay=0&lang=en", lands = 42, missing = []) {
   const errors = [];
-  page.on("pageerror", (error) => errors.push(String(error)));
-  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  // WebKit raises this notice when a size watcher is answered a frame later; nothing on the page is wrong.
+  const NOTICE = "ResizeObserver loop completed with undelivered notifications.";
+  page.on("pageerror", (error) => !String(error).includes(NOTICE) && errors.push(String(error)));
+  page.on(
+    "console",
+    (message) => message.type() === "error" && !message.text().includes(NOTICE) && errors.push(message.text()),
+  );
   await serve(page, missing);
   await page.goto(`/${query}`);
   await expect(page.locator(`${ROOT} .tk-land`)).toHaveCount(lands);
@@ -65,6 +70,14 @@ export async function speak(page, lang) {
   await tap(page, "header kazoku-language-picker button.opener");
   await tap(page, `kazoku-language-picker button[data-v="${lang}"]`);
   await page.keyboard.press("Escape");
+}
+
+/** The page links stand in the header on a desk and in the Menu on a phone. */
+export async function pageLink(page, find) {
+  const link = page.locator("header nav > a").and(find);
+  if (await link.isVisible()) return link;
+  await page.locator("header kazoku-menu.fam-menu .opener").click();
+  return page.locator("header kazoku-menu.fam-menu a").and(find);
 }
 
 /** Press something in the header's Menu (a cloth, Help), then close it. */

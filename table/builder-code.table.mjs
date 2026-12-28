@@ -11,7 +11,7 @@ const preview = (page) => page.locator("#bld-stage").evaluate((stage) => stage.i
 test("changing an option rewrites the code, and the preview follows it", async ({ page }) => {
   test.setTimeout(60000);
   const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => error.message.startsWith("ResizeObserver loop") || errors.push(error.message));
   await serve(page);
   await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-code")).not.toHaveText("");

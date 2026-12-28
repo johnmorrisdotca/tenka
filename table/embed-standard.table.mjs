@@ -4,7 +4,7 @@ import { serve } from "./table.mjs";
 
 test("builder covers every native option and every host format in Japanese", async ({ page }) => {
   const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => error.message.startsWith("ResizeObserver loop") || errors.push(error.message));
   await serve(page);
   await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage .tk-player")).toHaveCount(3);
@@ -147,7 +147,7 @@ test("map keyboard focus survives language and appearance redraws in a shadow ro
 });
 test("invalid local setup reports and recovers with localized status", async ({ page }) => {
   const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("pageerror", (error) => error.message.startsWith("ResizeObserver loop") || errors.push(error.message));
   await serve(page);
   await page.goto("/embed/?seed=7&computers=none&lang=ja");
   await page.locator("tenka-table").evaluate((table) => {

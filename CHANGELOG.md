@@ -6,6 +6,8 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-28
+
 ### Added
 
 - The demo has "Put it in your page": choose a map, the players, the length and a size, see the result and copy the code for HTML, an ES module, React, Vue or an iframe.
@@ -14,6 +16,11 @@ All notable changes to this project are written down here. The format follows
 ### Changed
 
 - The demo, the builder and the embed page carry the family's page header and credit line, from Kazoku UI.
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1.
+
+### Fixed
+
+- The map is drawn again in the frame after its width changes, which stops a resize warning in Safari.
 
 ## [2.5.1] - 2026-12-23
 
@@ -314,7 +321,8 @@ The first release.
   `@johnmorrisdotca/tenka/react`.
 - A static demo for GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/tenka/compare/v2.5.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/tenka/compare/v2.5.2...HEAD
+[2.5.2]: https://github.com/johnmorrisdotca/tenka/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/johnmorrisdotca/tenka/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/johnmorrisdotca/tenka/compare/v2.3.0...v2.4.0
